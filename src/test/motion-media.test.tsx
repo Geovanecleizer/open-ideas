@@ -51,6 +51,23 @@ describe("Campaign video resilience", () => {
     expect(container.querySelector(".motion-toggle")).toBeNull();
   });
 
+  it("keeps a fallback MP4 until the selected editorial footage is uploaded", () => {
+    const { container } = render(
+      <MotionMedia
+        src="/editorial-candidate.mp4"
+        fallbackSrc="/existing-editorial.mp4"
+        poster="/poster.webp"
+        alt="Editorial"
+      />,
+    );
+    const video = container.querySelector("video");
+    expect(video).not.toHaveAttribute("src");
+    const sources = [...(video?.querySelectorAll("source") ?? [])];
+    expect(sources).toHaveLength(2);
+    expect(sources[0]).toHaveAttribute("src", "/editorial-candidate.mp4");
+    expect(sources[1]).toHaveAttribute("src", "/existing-editorial.mp4");
+  });
+
   it("uses a dedicated mobile source when one is configured", () => {
     const { container } = render(
       <MotionMedia
