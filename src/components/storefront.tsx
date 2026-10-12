@@ -606,7 +606,7 @@ export function BackLink({ to = "/" }: { to?: "/" | "/homem" | "/mulher" }) {
 
 export function ScrollCue() {
   return (
-    <a className="scroll-cue" href="#categorias">
+    <a className="scroll-cue" href="#colecao">
       DESCUBRA <ArrowDown size={16} />
     </a>
   );
