@@ -1,0 +1,485 @@
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Instagram,
+  Menu,
+  Minus,
+  Plus,
+  Search,
+  ShoppingBag,
+  UserRound,
+  X,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { formatPrice, products, shop, type Product } from "../data/store";
+import { useCart } from "../lib/cart";
+
+const nav = [
+  { label: "Homem", to: "/homem" },
+  { label: "Mulher", to: "/mulher" },
+  { label: "Sobre", to: "/sobre" },
+  { label: "Na Rua", to: "/na-rua" },
+] as const;
+
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { count, setIsOpen } = useCart();
+
+  useEffect(() => {
+    if (!menuOpen && !searchOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen, searchOpen]);
+
+  return (
+    <>
+      <div className="preview-bar">
+        PRÉVIA DA LOJA <span>·</span> PRODUTOS E PREÇOS ILUSTRATIVOS <span>·</span> COMPRAS AINDA
+        NÃO ATIVAS
+      </div>
+      <header className="site-header">
+        <button
+          className="icon-button mobile-menu-button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Abrir menu"
+        >
+          <Menu size={22} strokeWidth={1.7} />
+        </button>
+        <nav className="desktop-nav" aria-label="Navegação principal">
+          {nav.map((item) => (
+            <Link key={item.to} to={item.to} activeProps={{ className: "active" }}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <Link className="wordmark" to="/" aria-label="RUVOR, início">
+          RUVOR<span className="wordmark-dot">.</span>
+        </Link>
+        <div className="header-actions">
+          <button
+            className="icon-button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Buscar produtos"
+          >
+            <Search size={20} strokeWidth={1.7} />
+          </button>
+          <Link className="icon-button account-button" to="/conta" aria-label="Minha conta">
+            <UserRound size={20} strokeWidth={1.7} />
+          </Link>
+          <button
+            className="icon-button bag-button"
+            onClick={() => setIsOpen(true)}
+            aria-label={`Abrir sacola, ${count} itens`}
+          >
+            <ShoppingBag size={20} strokeWidth={1.7} />
+            {count > 0 && <span>{count}</span>}
+          </button>
+        </div>
+      </header>
+      {menuOpen && (
+        <div className="overlay" onClick={() => setMenuOpen(false)}>
+          <aside
+            className="mobile-menu"
+            onClick={(event) => event.stopPropagation()}
+            aria-label="Menu"
+          >
+            <div className="drawer-head">
+              <strong>RUVOR.</strong>
+              <button
+                className="icon-button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Fechar menu"
+              >
+                <X size={23} />
+              </button>
+            </div>
+            {nav.map((item) => (
+              <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
+                {item.label}
+                <ArrowRight size={19} />
+              </Link>
+            ))}
+            <p>Essenciais para viver a rua.</p>
+          </aside>
+        </div>
+      )}
+      {searchOpen && <SearchPanel close={() => setSearchOpen(false)} />}
+      <CartDrawer />
+    </>
+  );
+}
+
+function SearchPanel({ close }: { close: () => void }) {
+  const [term, setTerm] = useState("");
+  const query = term.trim().toLocaleLowerCase("pt-BR");
+  const matches = query
+    ? products.filter((product) =>
+        `${product.name} ${product.subtitle} ${product.audience} ${product.colors.map((color) => color.name).join(" ")}`
+          .toLocaleLowerCase("pt-BR")
+          .includes(query),
+      )
+    : products;
+  return (
+    <div className="overlay search-overlay" onClick={close}>
+      <section
+        className="search-panel"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Buscar produtos"
+      >
+        <div className="search-heading">
+          <span>BUSCA</span>
+          <button className="icon-button" onClick={close} aria-label="Fechar busca">
+            <X size={23} />
+          </button>
+        </div>
+        <div className="search-input-wrap">
+          <Search size={23} strokeWidth={1.5} />
+          <input
+            autoFocus
+            value={term}
+            onChange={(event) => setTerm(event.target.value)}
+            placeholder="O que você procura?"
+            aria-label="Buscar por nome, cor ou coleção"
+          />
+        </div>
+        <p className="search-caption">
+          {query
+            ? `${matches.length} resultado${matches.length === 1 ? "" : "s"} para “${term}”`
+            : "Explore a prévia da coleção"}
+        </p>
+        <div className="search-results">
+          {matches.length ? (
+            matches.map((product) => (
+              <Link
+                key={product.id}
+                to="/produto/$slug"
+                params={{ slug: product.slug }}
+                onClick={close}
+              >
+                <img src={product.images[0].src} alt={product.images[0].alt} />
+                <span>
+                  <strong>{product.name}</strong>
+                  <small>{product.subtitle}</small>
+                </span>
+                <b>{formatPrice(product.price)}</b>
+                <ArrowRight size={18} />
+              </Link>
+            ))
+          ) : (
+            <p>Nenhuma peça encontrada. Tente outra palavra.</p>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function CartDrawer() {
+  const { items, subtotal, isOpen, setIsOpen, updateQuantity, removeItem } = useCart();
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, setIsOpen]);
+  if (!isOpen) return null;
+  return (
+    <div className="overlay cart-overlay" onClick={() => setIsOpen(false)}>
+      <aside
+        className="cart-drawer"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Sacola"
+      >
+        <div className="drawer-head">
+          <div>
+            <span className="eyebrow">SUA SELEÇÃO</span>
+            <h2>
+              Sacola <em>({items.reduce((n, item) => n + item.quantity, 0)})</em>
+            </h2>
+          </div>
+          <button
+            className="icon-button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Fechar sacola"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        {items.length ? (
+          <>
+            <div className="cart-lines">
+              {items.map((item) => {
+                const product = products.find((entry) => entry.id === item.productId);
+                if (!product) return null;
+                const color = product.colors.find((entry) => entry.name === item.color);
+                return (
+                  <div className="cart-line" key={item.key}>
+                    <img src={color?.image || product.images[0].src} alt={product.name} />
+                    <div className="cart-line-info">
+                      <strong>{product.name}</strong>
+                      <small>
+                        {item.color} / {item.size}
+                      </small>
+                      <span>{formatPrice(product.price)}</span>
+                      <div className="cart-line-controls">
+                        <div className="quantity-stepper">
+                          <button
+                            onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                            aria-label="Diminuir quantidade"
+                          >
+                            <Minus size={14} />
+                          </button>
+                          <output>{item.quantity}</output>
+                          <button
+                            onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                            aria-label="Aumentar quantidade"
+                          >
+                            <Plus size={14} />
+                          </button>
+                        </div>
+                        <button className="text-link" onClick={() => removeItem(item.key)}>
+                          Remover
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="cart-bottom">
+              <div className="cart-total">
+                <span>Subtotal ilustrativo</span>
+                <strong>{formatPrice(subtotal)}</strong>
+              </div>
+              <p>Esta é uma prévia. Pagamentos, estoque e entregas ainda não estão conectados.</p>
+              <Link className="button button-dark" to="/finalizar" onClick={() => setIsOpen(false)}>
+                Ver próxima etapa <ArrowRight size={17} />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <div className="empty-cart">
+            <ShoppingBag size={42} strokeWidth={1.2} />
+            <h3>Sua sacola está vazia.</h3>
+            <p>Encontre a peça que vai com você.</p>
+            <button
+              className="button button-dark"
+              onClick={() => {
+                setIsOpen(false);
+                document.getElementById("colecao")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Explorar coleção <ArrowRight size={17} />
+            </button>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div>
+          <Link className="footer-logo" to="/">
+            RUVOR.
+          </Link>
+          <p>
+            Essenciais para viver a rua.
+            <br />
+            Belo Horizonte, Brasil.
+          </p>
+        </div>
+        <div className="footer-links">
+          <div>
+            <span>EXPLORAR</span>
+            <Link to="/homem">Homem</Link>
+            <Link to="/mulher">Mulher</Link>
+            <Link to="/na-rua">Na Rua</Link>
+          </div>
+          <div>
+            <span>INFORMAÇÕES</span>
+            <Link to="/sobre">Sobre</Link>
+            <Link to="/guia-de-medidas">Guia de medidas</Link>
+            <Link to="/entrega-e-trocas">Entrega e trocas</Link>
+            <Link to="/contato">Contato</Link>
+          </div>
+          <div>
+            <span>LEGAL</span>
+            <Link to="/privacidade">Privacidade</Link>
+            <Link to="/termos">Termos</Link>
+            {shop.instagramUrl && (
+              <a href={shop.instagramUrl} target="_blank" rel="noreferrer">
+                <Instagram size={17} /> Instagram
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} RUVOR. Marca em desenvolvimento.</span>
+        <span>Brasil · BRL R$</span>
+      </div>
+    </footer>
+  );
+}
+
+export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  return (
+    <article className="product-card">
+      <Link
+        to="/produto/$slug"
+        params={{ slug: product.slug }}
+        className="product-card-image"
+        aria-label={`Ver ${product.name}`}
+      >
+        <img
+          src={product.images[0].src}
+          alt={product.images[0].alt}
+          loading={index < 4 ? "eager" : "lazy"}
+        />
+        <span className="product-card-arrow">
+          <ArrowRight size={21} strokeWidth={1.5} />
+        </span>
+      </Link>
+      <div className="product-card-meta">
+        <div>
+          <Link to="/produto/$slug" params={{ slug: product.slug }}>
+            <strong>{product.name}</strong>
+          </Link>
+          <span>{product.subtitle}</span>
+        </div>
+        <b>{formatPrice(product.price)}</b>
+      </div>
+    </article>
+  );
+}
+
+export function QuickPurchase({
+  product,
+  compact = false,
+  onColorChange,
+}: {
+  product: Product;
+  compact?: boolean;
+  onColorChange?: (image: string) => void;
+}) {
+  const [color, setColor] = useState(product.colors[0].name);
+  const [size, setSize] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [error, setError] = useState("");
+  const { addItem } = useCart();
+  return (
+    <div className={`quick-purchase ${compact ? "compact" : ""}`}>
+      <p className="eyebrow">{compact ? "O LOOK / 01" : "PEÇA EM FOCO / 01"}</p>
+      <h3>{product.name}</h3>
+      <p className="product-subtitle">{product.subtitle}</p>
+      <p className="purchase-price">{formatPrice(product.price)}</p>
+      {!compact && <p className="purchase-description">{product.details}</p>}
+      <div className="selection-group">
+        <div className="selection-label">
+          <span>COR — {color}</span>
+        </div>
+        <div className="swatches">
+          {product.colors.map((item) => (
+            <button
+              key={item.name}
+              className={color === item.name ? "selected" : ""}
+              onClick={() => {
+                setColor(item.name);
+                onColorChange?.(item.image);
+              }}
+              aria-label={`Cor ${item.name}`}
+              title={item.name}
+            >
+              <span style={{ backgroundColor: item.hex }} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="selection-group">
+        <div className="selection-label">
+          <span>TAMANHO</span>
+          <Link to="/guia-de-medidas">Guia de medidas</Link>
+        </div>
+        <div className="size-options">
+          {product.sizes.map((item) => (
+            <button
+              key={item}
+              className={size === item ? "selected" : ""}
+              onClick={() => {
+                setSize(item);
+                setError("");
+              }}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+      <div className="purchase-actions">
+        <div className="quantity-stepper">
+          <button
+            onClick={() => setQuantity(Math.max(1, quantity - 1))}
+            aria-label="Diminuir quantidade"
+          >
+            <Minus size={14} />
+          </button>
+          <output>{quantity}</output>
+          <button onClick={() => setQuantity(quantity + 1)} aria-label="Aumentar quantidade">
+            <Plus size={14} />
+          </button>
+        </div>
+        <button
+          className="button button-dark add-button"
+          onClick={() => {
+            if (!size) {
+              setError("Escolha um tamanho antes de adicionar.");
+              return;
+            }
+            addItem(product.id, color, size, quantity);
+          }}
+        >
+          Adicionar à sacola <ArrowRight size={17} />
+        </button>
+      </div>
+      <p className="demo-note">Seleção de demonstração. Compra indisponível nesta prévia.</p>
+    </div>
+  );
+}
+
+export function BackLink({ to = "/" }: { to?: "/" | "/homem" | "/mulher" }) {
+  return (
+    <Link to={to} className="back-link">
+      <ArrowLeft size={17} /> Voltar
+    </Link>
+  );
+}
+
+export function ScrollCue() {
+  return (
+    <a className="scroll-cue" href="#colecao">
+      DESCUBRA <ArrowDown size={16} />
+    </a>
+  );
+}

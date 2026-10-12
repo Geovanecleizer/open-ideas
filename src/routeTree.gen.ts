@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PageRouteImport } from './routes/$page'
+import { Route as ContaRouteImport } from './routes/conta'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EntregaETrocasRouteImport } from './routes/entrega-e-trocas'
+import { Route as FinalizarRouteImport } from './routes/finalizar'
+import { Route as GuiaDeMedidasRouteImport } from './routes/guia-de-medidas'
+import { Route as HomemRouteImport } from './routes/homem'
+import { Route as MulherRouteImport } from './routes/mulher'
+import { Route as NaRuaRouteImport } from './routes/na-rua'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PageRoute = PageRouteImport.update({
+  id: '/$page',
+  path: '/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntregaETrocasRoute = EntregaETrocasRouteImport.update({
+  id: '/entrega-e-trocas',
+  path: '/entrega-e-trocas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalizarRoute = FinalizarRouteImport.update({
+  id: '/finalizar',
+  path: '/finalizar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaDeMedidasRoute = GuiaDeMedidasRouteImport.update({
+  id: '/guia-de-medidas',
+  path: '/guia-de-medidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomemRoute = HomemRouteImport.update({
+  id: '/homem',
+  path: '/homem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MulherRoute = MulherRouteImport.update({
+  id: '/mulher',
+  path: '/mulher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaRuaRoute = NaRuaRouteImport.update({
+  id: '/na-rua',
+  path: '/na-rua',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
+  id: '/produto/$slug',
+  path: '/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/entrega-e-trocas': typeof EntregaETrocasRoute
+  '/finalizar': typeof FinalizarRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/homem': typeof HomemRoute
+  '/mulher': typeof MulherRoute
+  '/na-rua': typeof NaRuaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/entrega-e-trocas': typeof EntregaETrocasRoute
+  '/finalizar': typeof FinalizarRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/homem': typeof HomemRoute
+  '/mulher': typeof MulherRoute
+  '/na-rua': typeof NaRuaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$page': typeof PageRoute
+  '/conta': typeof ContaRoute
+  '/contato': typeof ContatoRoute
+  '/entrega-e-trocas': typeof EntregaETrocasRoute
+  '/finalizar': typeof FinalizarRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/homem': typeof HomemRoute
+  '/mulher': typeof MulherRoute
+  '/na-rua': typeof NaRuaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$page'
+    | '/conta'
+    | '/contato'
+    | '/entrega-e-trocas'
+    | '/finalizar'
+    | '/guia-de-medidas'
+    | '/homem'
+    | '/mulher'
+    | '/na-rua'
+    | '/privacidade'
+    | '/sobre'
+    | '/termos'
+    | '/produto/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$page'
+    | '/conta'
+    | '/contato'
+    | '/entrega-e-trocas'
+    | '/finalizar'
+    | '/guia-de-medidas'
+    | '/homem'
+    | '/mulher'
+    | '/na-rua'
+    | '/privacidade'
+    | '/sobre'
+    | '/termos'
+    | '/produto/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$page'
+    | '/conta'
+    | '/contato'
+    | '/entrega-e-trocas'
+    | '/finalizar'
+    | '/guia-de-medidas'
+    | '/homem'
+    | '/mulher'
+    | '/na-rua'
+    | '/privacidade'
+    | '/sobre'
+    | '/termos'
+    | '/produto/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PageRoute: typeof PageRoute
+  ContaRoute: typeof ContaRoute
+  ContatoRoute: typeof ContatoRoute
+  EntregaETrocasRoute: typeof EntregaETrocasRoute
+  FinalizarRoute: typeof FinalizarRoute
+  GuiaDeMedidasRoute: typeof GuiaDeMedidasRoute
+  HomemRoute: typeof HomemRoute
+  MulherRoute: typeof MulherRoute
+  NaRuaRoute: typeof NaRuaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  SobreRoute: typeof SobreRoute
+  TermosRoute: typeof TermosRoute
+  ProdutoSlugRoute: typeof ProdutoSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$page': {
+      id: '/$page'
+      path: '/$page'
+      fullPath: '/$page'
+      preLoaderRoute: typeof PageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrega-e-trocas': {
+      id: '/entrega-e-trocas'
+      path: '/entrega-e-trocas'
+      fullPath: '/entrega-e-trocas'
+      preLoaderRoute: typeof EntregaETrocasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finalizar': {
+      id: '/finalizar'
+      path: '/finalizar'
+      fullPath: '/finalizar'
+      preLoaderRoute: typeof FinalizarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-de-medidas': {
+      id: '/guia-de-medidas'
+      path: '/guia-de-medidas'
+      fullPath: '/guia-de-medidas'
+      preLoaderRoute: typeof GuiaDeMedidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homem': {
+      id: '/homem'
+      path: '/homem'
+      fullPath: '/homem'
+      preLoaderRoute: typeof HomemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mulher': {
+      id: '/mulher'
+      path: '/mulher'
+      fullPath: '/mulher'
+      preLoaderRoute: typeof MulherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/na-rua': {
+      id: '/na-rua'
+      path: '/na-rua'
+      fullPath: '/na-rua'
+      preLoaderRoute: typeof NaRuaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$slug': {
+      id: '/produto/$slug'
+      path: '/produto/$slug'
+      fullPath: '/produto/$slug'
+      preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PageRoute: PageRoute,
+  ContaRoute: ContaRoute,
+  ContatoRoute: ContatoRoute,
+  EntregaETrocasRoute: EntregaETrocasRoute,
+  FinalizarRoute: FinalizarRoute,
+  GuiaDeMedidasRoute: GuiaDeMedidasRoute,
+  HomemRoute: HomemRoute,
+  MulherRoute: MulherRoute,
+  NaRuaRoute: NaRuaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  SobreRoute: SobreRoute,
+  TermosRoute: TermosRoute,
+  ProdutoSlugRoute: ProdutoSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
