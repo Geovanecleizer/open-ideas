@@ -2550,3 +2550,90 @@ h3 {
   .drop-signature__number { font-size: 50px; }
   .drop-signature__copy strong { font-size: 14px; }
 }
+
+/* Home editorial v2 — fewer repeated banners, stronger product focus */
+.preview-bar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  gap: clamp(9px, 1.5vw, 20px);
+}
+.preview-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, #ffffff19 50%, transparent 80%);
+  transform: translateX(-110%);
+  animation: preview-shimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.preview-bar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: #c4caad;
+  box-shadow: 0 0 0 4px #c4caad20;
+  animation: preview-pulse 3s ease-in-out infinite;
+}
+.preview-bar__divider {
+  color: #d0a475;
+}
+@keyframes preview-shimmer {
+  0%, 65%, 100% { transform: translateX(-110%); }
+  85% { transform: translateX(110%); }
+}
+@keyframes preview-pulse {
+  0%, 100% { opacity: .55; transform: scale(.88); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+.campaign-marquee {
+  height: 40px;
+  background: #e7e7de;
+  border-bottom: 1px solid #d7d9ce;
+}
+.campaign-marquee-group span {
+  color: #353d33;
+  font-size: 10px;
+  letter-spacing: .16em;
+  font-weight: 600;
+}
+.campaign-marquee-track {
+  animation: ruvor-ticker-to-right 28s linear infinite;
+}
+@keyframes ruvor-ticker-to-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.intro {
+  padding-top: clamp(48px, 5.5vw, 90px);
+  padding-bottom: clamp(48px, 5.5vw, 90px);
+}
+.intro h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1.07; }
+.intro p { font-size: 14px; }
+.collection {
+  padding-top: clamp(55px, 6.4vw, 105px);
+  padding-bottom: clamp(70px, 7vw, 115px);
+}
+.collection-toolbar { margin-top: 25px; }
+.editorial-photo { height: clamp(560px, 60vw, 800px); }
+.editorial-copy h2 { margin-top: 32px; }
+.look-section { padding-top: clamp(72px, 7vw, 115px); padding-bottom: clamp(72px, 7vw, 115px); }
+.street-section { min-height: 550px; }
+@media (max-width: 700px) {
+  .preview-bar { gap: 8px; font-size: 7px; letter-spacing: .065em; }
+  .preview-bar__divider { display: none; }
+  .preview-bar__dot { width: 5px; height: 5px; }
+  .campaign-marquee { height: 34px; }
+  .campaign-marquee-group span { font-size: 9px; letter-spacing: .1em; }
+  .intro { padding-top: 45px; padding-bottom: 45px; }
+  .intro h2 { font-size: clamp(31px, 8vw, 46px); }
+  .intro p { font-size: 13px; }
+  .collection { padding-top: 48px; padding-bottom: 72px; }
+  .editorial-photo { height: 510px; }
+  .look-section { padding-top: 72px; padding-bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-bar::after, .preview-bar__dot, .campaign-marquee-track { animation: none; }
+}
