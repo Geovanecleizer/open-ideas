@@ -15,7 +15,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { formatPrice, products, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
-import { PromotionCountdown } from "./campaign";
+import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
 const nav = [
   { label: "Home", to: "/" },
@@ -44,8 +44,11 @@ export function Header() {
 
   return (
     <>
-      <div className="preview-bar">
-        RUVOR / BELO HORIZONTE <span>✳</span> DROP 001 EM PREPARAÇÃO
+      <div className="preview-bar" role="status">
+        <span className="preview-bar__dot" aria-hidden="true" />
+        <span>RUVOR STUDIO · BELO HORIZONTE</span>
+        <span className="preview-bar__divider" aria-hidden="true">✳</span>
+        <span>UMA NOVA FORMA DE VESTIR O DIA</span>
       </div>
       <PromotionCountdown />
       <header className="site-header">
@@ -92,6 +95,7 @@ export function Header() {
           </button>
         </div>
       </header>
+      <CampaignMarquee />
       {menuOpen && (
         <div className="overlay" onClick={() => setMenuOpen(false)}>
           <aside
@@ -407,7 +411,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
               onError={() => setVideoReady(false)}
             />
           )}
-          <span className="product-badge">DROP 001</span>
+          <span className="product-badge">{product.audience === "unissex" ? "UNISSEX" : "RELAXED"}</span>
           <span className="product-motion-hint">
             Ver no corpo <ArrowRight size={13} />
           </span>
