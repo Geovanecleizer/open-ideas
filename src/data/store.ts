@@ -31,8 +31,8 @@ export type Product = {
   price: number;
   packshot: string;
   colors: [
-    { name: string; hex: string; image: string; video?: string },
-    ...{ name: string; hex: string; image: string; video?: string }[],
+    { name: string; hex: string; image: string; video?: string; front?: string; back?: string },
+    ...{ name: string; hex: string; image: string; video?: string; front?: string; back?: string }[],
   ];
   sizes: string[];
   images: [{ src: string; alt: string }, ...{ src: string; alt: string }[]];
@@ -189,4 +189,98 @@ export function audienceProducts(audience: "homem" | "mulher") {
 
 export function productBySlug(slug: string) {
   return products.find((product) => product.slug === slug);
+}
+
+// Galeria centralizada: todas as PDPs usam o mesmo padrão.
+// Fotos reais do verso podem ser cadastradas em product.colors[].back.
+// Enquanto não houver uma foto do verso, a abertura mostra frente + peça no corpo.
+export type ProductGalleryItem =
+  | {
+      id: "duo";
+      kind: "duo";
+      label: string;
+      front: string;
+      secondary: string;
+      secondaryLabel: string;
+      alt: string;
+    }
+  | { id: "front" | "back" | "model" | "detail"; kind: "image"; label: string; src: string; alt: string }
+  | { id: "video"; kind: "video"; label: string; src: string; poster: string; alt: string };
+
+export function resolveProductColor(product: Product, selectedColor: string) {
+  const resolved =
+    products.find(
+      (candidate) =>
+        candidate.audience === product.audience && candidate.colors[0].name === selectedColor,
+    ) ?? product;
+  const color =
+    resolved.colors.find((option) => option.name === selectedColor) ??
+    product.colors.find((option) => option.name === selectedColor) ??
+    product.colors[0];
+  return { resolved, color };
+}
+
+export function productGallery(product: Product, selectedColor: string): ProductGalleryItem[] {
+  const { resolved, color } = resolveProductColor(product, selectedColor);
+  const front = color.front ?? resolved.packshot;
+  const back = color.back;
+  const supporting = resolved.images.find(
+    (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
+  );
+  const slides: ProductGalleryItem[] = [
+    {
+      id: "duo",
+      kind: "duo",
+      label: back ? "Frente + verso" : "Frente + no corpo",
+      front,
+      secondary: back ?? color.image,
+      secondaryLabel: back ? "VERSO" : "NO CORPO",
+      alt: back
+        ? `Frente e verso de ${resolved.name} na cor ${selectedColor}`
+        : `Frente de ${resolved.name} e visualização da peça no corpo`,
+    },
+    {
+      id: "front",
+      kind: "image",
+      label: "Frente",
+      src: front,
+      alt: `Vista frontal de ${resolved.name} na cor ${selectedColor}`,
+    },
+    ...(back
+      ? ([{
+          id: "back" as const,
+          kind: "image" as const,
+          label: "Verso",
+          src: back,
+          alt: `Vista traseira de ${resolved.name} na cor ${selectedColor}`,
+        }] satisfies ProductGalleryItem[])
+      : []),
+    {
+      id: "model",
+      kind: "image",
+      label: "No corpo",
+      src: color.image,
+      alt: `Camiseta ${resolved.name} na cor ${selectedColor} no corpo`,
+    },
+    ...(supporting
+      ? ([{
+          id: "detail" as const,
+          kind: "image" as const,
+          label: supporting.src.includes("detail-") ? "Detalhe" : "Editorial",
+          src: supporting.src,
+          alt: supporting.alt,
+        }] satisfies ProductGalleryItem[])
+      : []),
+    ...(color.video || resolved.video
+      ? ([{
+          id: "video" as const,
+          kind: "video" as const,
+          label: "Em movimento",
+          src: color.video ?? resolved.video!,
+          poster: color.image,
+          alt: `Vídeo editorial de ${resolved.name}`,
+        }] satisfies ProductGalleryItem[])
+      : []),
+  ];
+  return slides;
 }
