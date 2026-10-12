@@ -2904,6 +2904,7 @@ h3 {
   color: #fff;
   filter: drop-shadow(0 2px 5px #0008);
 }
+.product-thumbnails button.active { border: 0; }
 .product-thumbnails button.active .product-thumb-photo {
   border: 2px solid #292e27;
 }
