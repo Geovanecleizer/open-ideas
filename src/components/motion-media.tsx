@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export function MotionMedia({
   src,
   mobileSrc,
+  fallbackSrc,
   poster,
   alt,
   priority = false,
@@ -11,6 +12,7 @@ export function MotionMedia({
 }: {
   src?: string | undefined;
   mobileSrc?: string;
+  fallbackSrc?: string;
   poster: string;
   alt: string;
   priority?: boolean;
@@ -18,7 +20,6 @@ export function MotionMedia({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function MotionMedia({
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
-  }, [src, mobileSrc, priority]);
+  }, [src, mobileSrc, fallbackSrc, priority]);
 
   return (
     <div className={`motion-media ${className}`}>
@@ -76,7 +77,7 @@ export function MotionMedia({
           <video
             ref={videoRef}
             className={`motion-video ${ready ? "is-ready" : ""}`}
-            src={mobileSrc ? undefined : src}
+            src={mobileSrc || fallbackSrc ? undefined : src}
             poster={poster}
             muted
             autoPlay
@@ -87,30 +88,25 @@ export function MotionMedia({
             tabIndex={-1}
             onPlaying={() => {
               setReady(true);
-              setPlaying(true);
             }}
             onPause={() => {
-              setPlaying(false);
               setReady(false);
             }}
             onWaiting={() => setReady(false)}
             onStalled={() => setReady(false)}
             onEmptied={() => {
               setReady(false);
-              setPlaying(false);
             }}
             onError={() => {
               setReady(false);
-              setPlaying(false);
               setFailed(true);
             }}
           >
             {mobileSrc && (
-              <>
-                <source src={mobileSrc} media="(max-width: 700px)" type="video/mp4" />
-                <source src={src} type="video/mp4" />
-              </>
+              <source src={mobileSrc} media="(max-width: 700px)" type="video/mp4" />
             )}
+            {(mobileSrc || fallbackSrc) && <source src={src} type="video/mp4" />}
+            {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
           </video>
         </>
       )}
