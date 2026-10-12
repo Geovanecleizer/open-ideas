@@ -209,10 +209,12 @@ export type ProductGalleryItem =
 
 export function resolveProductColor(product: Product, selectedColor: string) {
   const resolved =
-    products.find(
-      (candidate) =>
-        candidate.audience === product.audience && candidate.colors[0].name === selectedColor,
-    ) ?? product;
+    product.colors[0].name === selectedColor
+      ? product
+      : products.find(
+          (candidate) =>
+            candidate.audience === product.audience && candidate.colors[0].name === selectedColor,
+        ) ?? product;
   const color =
     resolved.colors.find((option) => option.name === selectedColor) ??
     product.colors.find((option) => option.name === selectedColor) ??
