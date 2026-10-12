@@ -45,7 +45,7 @@ Todos os arquivos MP4 devem ficar em `public/media/`. No GitHub, abra a pasta, e
 | Camiseta Core areia | `product-core-sand.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed preta | `product-relaxed-black.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed off-white | `product-relaxed-offwhite.mp4` | `video` da cor e do produto em `src/data/store.ts` |
-| Seção "Feita para se mover" | `product-core-sand.mp4` | Referência direta em `src/routes/index.tsx` |
+| Seção "Feita para se mover" | `ruvor_editorial_candidato.mp4` (fallback: `product-core-sand.mp4`) | `shop.editorialVideo` e `shop.editorialFallbackVideo` em `src/data/store.ts` |
 
 O banner usa o arquivo mobile em telas de até **700px** quando `heroVideoMobile` estiver definido; sem ele, utiliza o vídeo desktop. Por exemplo, envie `public/media/hero-mobile.mp4` e configure `heroVideoMobile: "/media/hero-mobile.mp4"`. As imagens de pôster permanecem visíveis quando o vídeo não pode ser reproduzido. Prefira MP4 H.264 compactado e imagens que correspondam às peças reais.
 
@@ -55,11 +55,11 @@ As imagens em `public/media/` foram geradas originalmente para esta prévia com 
 
 ## Refinamento visual — outubro de 2026
 
-A Home separa os dois banners de categoria da vitrine, que contém exclusivamente produtos. As camisetas isoladas aparecem em quatro colunas no computador e duas no celular. O botão + abre uma compra rápida com seleção de cor, tamanho e quantidade; as amostras de cor dos cartões também atualizam foto, nome e link. O manifesto de abertura foi reduzido e a tipografia usa pesos e espaçamentos mais leves.
+A Home prioriza a campanha principal, uma faixa animada logo abaixo da navegação, a vitrine de produtos e uma seleção editorial sem repetir banners de Homem e Mulher. As camisetas isoladas aparecem em quatro colunas no computador e duas no celular. O botão + abre uma compra rápida com seleção de cor, tamanho e quantidade; as amostras de cor dos cartões também atualizam foto, nome e link. O manifesto de abertura foi reduzido e a tipografia usa pesos e espaçamentos mais leves.
 
-O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e oferece pausa manual. A seção “Feita para se mover” usa `product-core-sand.mp4`, conforme a escolha do projeto. A mídia do produto em destaque acompanha a cor selecionada.
+O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e reproduz automaticamente sem controles manuais. A seção “Feita para se mover” usa `shop.editorialVideo`, definido em `src/data/store.ts`. Ela está preparada para o arquivo `ruvor_editorial_candidato.mp4`; enquanto o arquivo não estiver na pasta, utiliza `shop.editorialFallbackVideo` (`product-core-sand.mp4`). Para publicar a filmagem, envie o arquivo MP4 para `public/media/` no GitHub. Confira previamente a autorização de uso de cenas com terceiros.
 
-Regressões cobertas: autoplay bloqueado, falha de vídeo, buffering, pausa manual, movimento reduzido, compra rápida, seleção de tamanho e funcionamento da sacola quando o navegador bloqueia armazenamento local.
+Regressões cobertas por testes: autoplay bloqueado, falha de vídeo, buffering, vídeo mobile, ausência de controle manual, movimento reduzido, compra rápida, seleção de tamanho e funcionamento da sacola quando o navegador bloqueia armazenamento local.
 
 ## Referências criativas
 

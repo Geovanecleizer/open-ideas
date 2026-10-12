@@ -1,10 +1,10 @@
-import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 /** Keep a real image underneath the video, including when autoplay is unavailable. */
 export function MotionMedia({
   src,
   mobileSrc,
+  fallbackSrc,
   poster,
   alt,
   priority = false,
@@ -12,15 +12,14 @@ export function MotionMedia({
 }: {
   src?: string | undefined;
   mobileSrc?: string;
+  fallbackSrc?: string;
   poster: string;
   alt: string;
   priority?: boolean;
   className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false);
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -31,7 +30,7 @@ export function MotionMedia({
     let disposed = false;
     const syncPlayback = () => {
       if (disposed) return;
-      if (document.hidden || motion.matches || !visible || userPaused.current) {
+      if (document.hidden || motion.matches || !visible) {
         video.pause();
       } else {
         void video.play().catch(() => {
@@ -61,7 +60,7 @@ export function MotionMedia({
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
-  }, [src, mobileSrc, priority]);
+  }, [src, mobileSrc, fallbackSrc, priority]);
 
   return (
     <div className={`motion-media ${className}`}>
@@ -78,9 +77,10 @@ export function MotionMedia({
           <video
             ref={videoRef}
             className={`motion-video ${ready ? "is-ready" : ""}`}
-            src={mobileSrc ? undefined : src}
+            src={mobileSrc || fallbackSrc ? undefined : src}
             poster={poster}
             muted
+            autoPlay
             loop
             playsInline
             preload={priority ? "auto" : "metadata"}
@@ -88,52 +88,26 @@ export function MotionMedia({
             tabIndex={-1}
             onPlaying={() => {
               setReady(true);
-              setPlaying(true);
             }}
             onPause={() => {
-              setPlaying(false);
               setReady(false);
             }}
             onWaiting={() => setReady(false)}
             onStalled={() => setReady(false)}
             onEmptied={() => {
               setReady(false);
-              setPlaying(false);
             }}
             onError={() => {
               setReady(false);
-              setPlaying(false);
               setFailed(true);
             }}
           >
             {mobileSrc && (
-              <>
-                <source src={mobileSrc} media="(max-width: 700px)" type="video/mp4" />
-                <source src={src} type="video/mp4" />
-              </>
+              <source src={mobileSrc} media="(max-width: 700px)" type="video/mp4" />
             )}
+            {(mobileSrc || fallbackSrc) && <source src={src} type="video/mp4" />}
+            {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
           </video>
-          <button
-            type="button"
-            className="motion-toggle"
-            aria-label={`${playing ? "Pausar" : "Reproduzir"} vídeo: ${alt}`}
-            onClick={() => {
-              const video = videoRef.current;
-              if (!video) return;
-              if (!video.paused) {
-                userPaused.current = true;
-                video.pause();
-              } else {
-                userPaused.current = false;
-                void video.play().catch(() => {
-                  setReady(false);
-                  setPlaying(false);
-                });
-              }
-            }}
-          >
-            {playing ? <Pause size={15} /> : <Play size={15} />}
-          </button>
         </>
       )}
     </div>

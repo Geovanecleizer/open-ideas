@@ -16,7 +16,7 @@ export function CampaignMarquee() {
   }, []);
   const message = isOfferLive
     ? `RUVOR  /  ${promotion.label.toUpperCase()}  /  `
-    : "RUVOR  /  PRIMEIRA COLEÇÃO  /  ESSENCIAIS PARA VIVER A RUA  /  ";
+    : "MODELAGEM AMPLA   ✳   USE À SUA MANEIRA   ✳   O ESSENCIAL EM MOVIMENTO   ✳   ";
   const items = Array.from({ length: 4 }, (_, index) => <span key={index}>{message}</span>);
   return (
     <div className="campaign-marquee" aria-label={message.trim()}>
