@@ -35,7 +35,15 @@ O bloco “Na Rua” está pronto para conteúdo de clientes, porém não invent
 
 ## Imagens
 
-As nove imagens em `public/media/` foram geradas originalmente para esta prévia com o gerador de imagens da OpenAI. Direção dos prompts: campanha editorial de camisetas oversized em cidade brasileira; catálogo masculino e feminino em carvão, areia e off-white; dois modelos adicionais para a vitrine; look duplo urbano com peças identificáveis; macro de gola e textura. Sem nomes ou logotipos de marcas de referência. Se forem usadas comercialmente, confira se cada imagem representa fielmente o produto final.
+As imagens em `public/media/` foram geradas originalmente para esta prévia com o gerador de imagens da OpenAI. Direção dos prompts: campanha editorial de camisetas oversized em cidade brasileira; catálogo masculino e feminino em carvão, areia e off-white; modelos para as categorias; look duplo urbano com peças identificáveis; macro de gola e textura; quatro camisetas isoladas em fundo cinza (`packshot-*.webp`). Sem nomes ou logotipos de marcas de referência. Antes do uso comercial, confira se cada imagem representa fielmente o produto final.
+
+## Refinamento visual — outubro de 2026
+
+A Home separa os dois banners de categoria da vitrine, que contém exclusivamente produtos. As camisetas isoladas aparecem em quatro colunas no computador e duas no celular. O botão + abre uma compra rápida com seleção de cor, tamanho e quantidade; as amostras de cor dos cartões também atualizam foto, nome e link. O manifesto de abertura foi reduzido e a tipografia usa pesos e espaçamentos mais leves.
+
+O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e oferece pausa manual. A seção “Feita para se mover” usa `product-core-sand.mp4`, conforme a escolha do projeto. A mídia do produto em destaque acompanha a cor selecionada.
+
+Regressões cobertas: autoplay bloqueado, falha de vídeo, buffering, pausa manual, movimento reduzido, compra rápida, seleção de tamanho e funcionamento da sacola quando o navegador bloqueia armazenamento local.
 
 ## Referências criativas
 

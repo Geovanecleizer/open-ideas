@@ -25,6 +25,7 @@ export type Product = {
   subtitle: string;
   audience: Audience;
   price: number;
+  packshot: string;
   colors: [
     { name: string; hex: string; image: string; video?: string },
     ...{ name: string; hex: string; image: string; video?: string }[],
@@ -38,6 +39,7 @@ export type Product = {
 export const products: [Product, ...Product[]] = [
   {
     id: "rv-001",
+    packshot: "/media/packshot-core-black.webp",
     slug: "camiseta-core-preto",
     name: "Camiseta Core",
     subtitle: "Oversized · preto washed",
@@ -76,6 +78,7 @@ export const products: [Product, ...Product[]] = [
   },
   {
     id: "rv-002",
+    packshot: "/media/packshot-core-sand.webp",
     slug: "camiseta-core-areia",
     name: "Camiseta Core Areia",
     subtitle: "Oversized · areia",
@@ -106,6 +109,7 @@ export const products: [Product, ...Product[]] = [
   },
   {
     id: "rv-003",
+    packshot: "/media/packshot-relaxed-offwhite.webp",
     slug: "camiseta-relaxed-offwhite",
     name: "Camiseta Relaxed",
     subtitle: "Ampla · off-white",
@@ -136,6 +140,7 @@ export const products: [Product, ...Product[]] = [
   },
   {
     id: "rv-004",
+    packshot: "/media/packshot-relaxed-black.webp",
     slug: "camiseta-relaxed-preto",
     name: "Camiseta Relaxed Preto",
     subtitle: "Ampla · preto washed",

@@ -25,6 +25,7 @@ const storageKey = "ruvor-preview-cart-v1";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -32,13 +33,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (Array.isArray(stored))
         setItems(stored.filter((item) => item && typeof item.key === "string"));
     } catch {
-      localStorage.removeItem(storageKey);
+      // Storage may be disabled in embedded or private browsers.
+    } finally {
+      setHydrated(true);
     }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(items));
-  }, [items]);
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(items));
+    } catch {
+      /* The current session's cart remains usable without persistence. */
+    }
+  }, [items, hydrated]);
 
   const addItem = (productId: string, color: string, size: string, quantity = 1) => {
     const key = `${productId}:${color}:${size}`;

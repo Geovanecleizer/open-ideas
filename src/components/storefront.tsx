@@ -12,7 +12,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatPrice, products, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
 import { PromotionCountdown } from "./campaign";
@@ -58,7 +58,12 @@ export function Header() {
         </button>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {nav.map((item) => (
-            <Link key={item.to} to={item.to} activeProps={{ className: "active" }}>
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              activeProps={{ className: "active" }}
+            >
               {item.label}
             </Link>
           ))}
@@ -342,58 +347,146 @@ export function Footer() {
 }
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  const [color, setColor] = useState(product.colors[0].name);
+  const [videoReady, setVideoReady] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickImage, setQuickImage] = useState(product.packshot);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const active =
+    products.find((item) => item.audience === product.audience && item.colors[0].name === color) ??
+    product;
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!quickOpen || !element) return;
+    element.showModal();
+    return () => {
+      element.close();
+    };
+  }, [quickOpen]);
+
   return (
     <article className="product-card">
-      <Link
-        to="/produto/$slug"
-        params={{ slug: product.slug }}
-        className="product-card-image"
-        aria-label={`Ver ${product.name}`}
-        onMouseEnter={(event) => {
-          void event.currentTarget
-            .querySelector("video")
-            ?.play()
-            .catch(() => undefined);
-        }}
-        onMouseLeave={(event) => {
-          const video = event.currentTarget.querySelector("video");
-          if (video) {
-            video.pause();
-            video.currentTime = 0;
-          }
-        }}
-      >
-        <img
-          src={product.images[0].src}
-          alt={product.images[0].alt}
-          loading={index < 4 ? "eager" : "lazy"}
-        />
-        {product.video && (
-          <video
-            className="product-card-video"
-            src={product.video}
-            poster={product.images[0].src}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden="true"
+      <div className="product-card-media">
+        <Link
+          to="/produto/$slug"
+          params={{ slug: active.slug }}
+          className="product-card-image"
+          aria-label={`Ver ${active.name}`}
+          onMouseEnter={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            void event.currentTarget
+              .querySelector("video")
+              ?.play()
+              .catch(() => undefined);
+          }}
+          onMouseLeave={(event) => {
+            event.currentTarget.querySelector("video")?.pause();
+            setVideoReady(false);
+          }}
+        >
+          <img
+            src={active.packshot}
+            alt={`${active.name}, peça isolada em fundo cinza`}
+            loading={index < 4 ? "eager" : "lazy"}
+            width={900}
+            height={1200}
           />
-        )}
-        {product.video && <span className="product-card-video-label">VÍDEO</span>}
-        <span className="product-card-arrow">
-          <ArrowRight size={21} strokeWidth={1.5} />
-        </span>
-      </Link>
+          {active.video && (
+            <video
+              key={active.video}
+              className={`product-card-video ${videoReady ? "is-playing" : ""}`}
+              src={active.video}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              tabIndex={-1}
+              onPlaying={() => setVideoReady(true)}
+              onError={() => setVideoReady(false)}
+            />
+          )}
+          <span className="product-badge">DROP 001</span>
+          <span className="product-motion-hint">
+            Ver no corpo <ArrowRight size={13} />
+          </span>
+        </Link>
+        <button
+          className="quick-add-button"
+          onClick={() => {
+            setQuickImage(active.packshot);
+            setQuickOpen(true);
+          }}
+          aria-label={`Compra rápida: ${active.name}`}
+        >
+          <Plus size={19} strokeWidth={1.4} />
+        </button>
+      </div>
       <div className="product-card-meta">
         <div>
-          <Link to="/produto/$slug" params={{ slug: product.slug }}>
-            <strong>{product.name}</strong>
+          <Link to="/produto/$slug" params={{ slug: active.slug }}>
+            <strong>{active.name}</strong>
           </Link>
-          <span>{product.subtitle}</span>
+          <span>{active.subtitle}</span>
         </div>
-        <b>{formatPrice(product.price)}</b>
+        <b>{formatPrice(active.price)}</b>
       </div>
+      <div className="card-swatches" role="group" aria-label={`Cores de ${product.name}`}>
+        {product.colors.map((item) => (
+          <button
+            key={item.name}
+            title={item.name}
+            aria-label={`Mostrar ${item.name}`}
+            aria-pressed={color === item.name}
+            onClick={() => {
+              setColor(item.name);
+              setVideoReady(false);
+            }}
+          >
+            <span style={{ backgroundColor: item.hex }} />
+          </button>
+        ))}
+      </div>
+      {quickOpen && (
+        <dialog
+          ref={dialog}
+          className="quick-buy-dialog"
+          aria-label={`Compra rápida de ${active.name}`}
+          onCancel={() => setQuickOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setQuickOpen(false);
+          }}
+        >
+          <div className="quick-buy-layout">
+            <button
+              className="icon-button quick-buy-close"
+              onClick={() => setQuickOpen(false)}
+              aria-label="Fechar compra rápida"
+            >
+              <X size={22} />
+            </button>
+            <img className="quick-buy-image" src={quickImage} alt={active.name} />
+            <div className="quick-buy-content">
+              <QuickPurchase
+                key={active.id}
+                product={active}
+                compact
+                onColorChange={(image) => setQuickImage(image)}
+                onAdded={() => setQuickOpen(false)}
+              />
+              <Link
+                className="text-link"
+                to="/produto/$slug"
+                params={{ slug: active.slug }}
+                onClick={() => setQuickOpen(false)}
+              >
+                Ver todos os detalhes
+              </Link>
+            </div>
+          </div>
+        </dialog>
+      )}
     </article>
   );
 }
@@ -402,10 +495,12 @@ export function QuickPurchase({
   product,
   compact = false,
   onColorChange,
+  onAdded,
 }: {
   product: Product;
   compact?: boolean;
   onColorChange?: (image: string, video?: string) => void;
+  onAdded?: () => void;
 }) {
   const [color, setColor] = useState(product.colors[0].name);
   const [size, setSize] = useState("");
@@ -414,7 +509,7 @@ export function QuickPurchase({
   const { addItem } = useCart();
   return (
     <div className={`quick-purchase ${compact ? "compact" : ""}`}>
-      <p className="eyebrow">{compact ? "O LOOK / 01" : "PEÇA EM FOCO / 01"}</p>
+      <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "PEÇA EM FOCO / 01"}</p>
       <h3>{product.name}</h3>
       <p className="product-subtitle">{product.subtitle}</p>
       <p className="purchase-price">{formatPrice(product.price)}</p>
@@ -486,6 +581,7 @@ export function QuickPurchase({
               return;
             }
             addItem(product.id, color, size, quantity);
+            onAdded?.();
           }}
         >
           Adicionar à sacola <ArrowRight size={17} />
@@ -506,7 +602,7 @@ export function BackLink({ to = "/" }: { to?: "/" | "/homem" | "/mulher" }) {
 
 export function ScrollCue() {
   return (
-    <a className="scroll-cue" href="#colecao">
+    <a className="scroll-cue" href="#categorias">
       DESCUBRA <ArrowDown size={16} />
     </a>
   );

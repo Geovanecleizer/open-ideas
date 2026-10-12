@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import { Footer, Header, ProductCard, QuickPurchase } from "../../components/storefront";
 import { productBySlug, products } from "../../data/store";
+import { MotionMedia } from "../../components/motion-media";
 
 export const Route = createFileRoute("/produto/$slug")({ component: ProductPage });
 function ProductPage() {
@@ -26,6 +27,10 @@ function ProductPage() {
     );
   const effectiveVideo = variantVideo ?? product.video;
   const effectiveImage = variantImage ?? product.images[0].src;
+  const photoProduct =
+    products.find(
+      (item) => item.audience === product.audience && item.colors[0].image === effectiveImage,
+    ) ?? product;
   const photoIndex = effectiveVideo ? Math.max(0, selected - 1) : selected;
   const selectedImage =
     product.images[Math.min(photoIndex, product.images.length - 1)] ?? product.images[0];
@@ -46,16 +51,12 @@ function ProductPage() {
           <div className="product-gallery">
             <div className="product-main-media">
               {effectiveVideo && selected === 0 ? (
-                <video
+                <MotionMedia
                   key={effectiveVideo}
-                  controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
                   poster={effectiveImage}
                   src={effectiveVideo}
-                  aria-label={`Vídeo de ${product.name}`}
+                  alt={`Vídeo de ${product.name}`}
+                  priority
                 />
               ) : (
                 <img
@@ -98,7 +99,7 @@ function ProductPage() {
             {effectiveVideo && (
               <div className="product-secondary-media">
                 <img
-                  src={effectiveImage}
+                  src={photoProduct.packshot}
                   alt={`Camiseta ${product.name} na cor selecionada`}
                   loading="lazy"
                 />

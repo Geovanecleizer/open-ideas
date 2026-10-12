@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { Footer, Header, ProductCard } from "./storefront";
 import { audienceProducts, type Product } from "../data/store";
@@ -83,34 +82,10 @@ export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
               </label>
             </div>
           </div>
-          <div className="product-grid">
+          <div className="product-grid" data-count={filtered.length}>
             {filtered.map((p: Product, i) => (
               <ProductCard key={p.id} product={p} index={i} />
             ))}
-            {filtered.length > 0 && (
-              <Link className="collection-feature" to="/sobre">
-                <div className="collection-feature-image">
-                  <img
-                    src={
-                      audience === "homem"
-                        ? "/media/collection-man-editorial.webp"
-                        : "/media/collection-woman-editorial.webp"
-                    }
-                    alt={
-                      audience === "homem"
-                        ? "Modelo veste camiseta preta RUVOR em novo editorial"
-                        : "Modelo veste camiseta off-white RUVOR em novo editorial"
-                    }
-                    loading="lazy"
-                  />
-                  <span>RUVOR / EDITORIAL</span>
-                </div>
-                <div className="collection-feature-caption">
-                  <strong>Conheça o primeiro drop</strong>
-                  <ArrowUpRight size={21} />
-                </div>
-              </Link>
-            )}
           </div>
           {filtered.length === 0 && (
             <div className="empty-results">

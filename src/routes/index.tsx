@@ -3,136 +3,166 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-reac
 import { useState } from "react";
 import { featuredProduct, products, shop } from "../data/store";
 import { Footer, Header, ProductCard, QuickPurchase, ScrollCue } from "../components/storefront";
+import { MotionMedia } from "../components/motion-media";
 import { CampaignMarquee } from "../components/campaign";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  const [audience, setAudience] = useState<"homem" | "mulher">("homem");
+  const [audience, setAudience] = useState<"todos" | "homem" | "mulher">("todos");
   const [look, setLook] = useState(0);
+  const [featuredMedia, setFeaturedMedia] = useState({
+    image: featuredProduct.images[0].src,
+    video: featuredProduct.video,
+  });
   const activeLookProduct = look === 0 ? products[0] : products[2]!;
-  const shown =
-    audience === "homem"
-      ? products.filter((p) => p.audience === "unissex")
-      : products.filter((p) => p.audience === "mulher");
+  const shown = products.filter(
+    (product) =>
+      audience === "todos" ||
+      (audience === "homem" ? product.audience === "unissex" : product.audience === "mulher"),
+  );
   return (
     <>
       <Header />
       <main>
-        <section className="hero">
-          {shop.heroVideoDesktop ? (
-            <video className="hero-media" autoPlay muted playsInline loop poster={shop.heroPoster}>
-              {shop.heroVideoMobile && (
-                <source src={shop.heroVideoMobile} media="(max-width: 700px)" />
-              )}
-              <source src={shop.heroVideoDesktop} />
-            </video>
-          ) : (
-            <img
-              className="hero-media"
-              src={shop.heroPoster}
-              alt="Duas pessoas vestindo camisetas em cenário urbano"
-            />
-          )}
+        <section className="hero" aria-label="Campanha RUVOR">
+          <MotionMedia
+            className="hero-visual"
+            src={shop.heroVideoDesktop}
+            poster={shop.heroPoster}
+            alt="Campanha RUVOR em Belo Horizonte"
+            priority
+          />
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">DROP 001 / BELO HORIZONTE</span>
+            <span className="eyebrow light">BELO HORIZONTE · EST. 2026</span>
             <h1>
-              Camisetas para
+              O essencial.
               <br />
-              <em>viver a rua.</em>
+              <em>Em movimento.</em>
             </h1>
-            <p>Formas amplas. Cores que ficam. Peças para todos os seus caminhos.</p>
-            <Link to="/homem" className="button button-light">
-              Explorar coleção <ArrowUpRight size={18} />
-            </Link>
+            <p>Camisetas amplas. Presença sem esforço.</p>
+            <div className="hero-links">
+              <Link to="/homem" className="button button-light">
+                Homem <ArrowUpRight size={16} />
+              </Link>
+              <Link to="/mulher" className="button button-glass">
+                Mulher <ArrowUpRight size={16} />
+              </Link>
+            </div>
           </div>
           <ScrollCue />
-          <span className="hero-counter">RUVOR / 2026</span>
+          <span className="hero-counter">CAPÍTULO 001 / O COMEÇO</span>
         </section>
         <CampaignMarquee />
 
         <section className="intro section-shell">
-          <div className="intro-index">01 / O COMEÇO</div>
-          <div>
+          <div className="intro-heading">
+            <span className="eyebrow">A ESSÊNCIA RUVOR</span>
             <h2>
-              Menos ruído.
-              <br />
-              <em>Mais presença.</em>
+              Menos ruído. <em>Mais presença.</em>
             </h2>
-            <p>
-              Uma nova visão de streetwear começa pelo essencial: camiseta com atitude, caimento e
-              espaço para você ser quem é.
-            </p>
           </div>
-          <span className="intro-mark">R.</span>
+          <p>
+            Uma nova visão de streetwear começa pelo essencial: camiseta com atitude, caimento e
+            espaço para você ser quem é.
+          </p>
         </section>
 
-        <section className="collection section-shell" id="colecao">
+        <section
+          className="category-section section-shell"
+          id="categorias"
+          aria-labelledby="category-heading"
+        >
           <div className="section-title-row">
             <div>
-              <span className="eyebrow">02 / NOSSA SELEÇÃO</span>
-              <h2>
-                Escolha sua <em>forma.</em>
-              </h2>
+              <span className="eyebrow">DOIS OLHARES. A MESMA ESSÊNCIA.</span>
+              <h2 id="category-heading">Descubra a coleção</h2>
             </div>
-            <Link to={audience === "homem" ? "/homem" : "/mulher"} className="arrow-link">
-              Ver coleção completa <ArrowUpRight size={18} />
+            <span className="section-note">RUVOR / DROP 001</span>
+          </div>
+          <div className="category-grid">
+            <Link to="/homem" className="category-card">
+              <img
+                src="/media/collection-man-editorial.webp"
+                alt="Coleção Homem: camiseta preta em composição urbana"
+                loading="lazy"
+              />
+              <div className="category-card-shade" />
+              <div className="category-card-copy">
+                <span className="eyebrow">CAIMENTO AMPLO. ATITUDE LIVRE.</span>
+                <h3>Homem</h3>
+                <span className="category-cta">
+                  Explorar coleção <ArrowUpRight size={19} />
+                </span>
+              </div>
+            </Link>
+            <Link to="/mulher" className="category-card">
+              <img
+                src="/media/collection-woman-editorial.webp"
+                alt="Coleção Mulher: camiseta off-white em composição urbana"
+                loading="lazy"
+              />
+              <div className="category-card-shade" />
+              <div className="category-card-copy">
+                <span className="eyebrow">ESSENCIAL, À SUA MANEIRA.</span>
+                <h3>Mulher</h3>
+                <span className="category-cta">
+                  Explorar coleção <ArrowUpRight size={19} />
+                </span>
+              </div>
             </Link>
           </div>
-          <div className="collection-tabs" role="tablist" aria-label="Coleções">
-            <button
-              role="tab"
-              aria-selected={audience === "homem"}
-              className={audience === "homem" ? "selected" : ""}
-              onClick={() => setAudience("homem")}
-            >
-              HOMEM <span>01</span>
-            </button>
-            <button
-              role="tab"
-              aria-selected={audience === "mulher"}
-              className={audience === "mulher" ? "selected" : ""}
-              onClick={() => setAudience("mulher")}
-            >
-              MULHER <span>02</span>
-            </button>
+        </section>
+
+        <section
+          className="collection section-shell"
+          id="colecao"
+          aria-labelledby="collection-heading"
+        >
+          <div className="section-title-row">
+            <div>
+              <span className="eyebrow">A PRIMEIRA SELEÇÃO</span>
+              <h2 id="collection-heading">Essenciais do dia a dia</h2>
+            </div>
+            <span className="section-note">01—04 / CAMISETAS</span>
           </div>
-          <div className="product-grid">
-            {shown.map((p, i) => (
-              <ProductCard product={p} index={i} key={p.id} />
+          <div className="collection-toolbar">
+            <div className="collection-tabs" role="group" aria-label="Filtrar coleção">
+              {(
+                [
+                  ["todos", "Todos"],
+                  ["homem", "Homem"],
+                  ["mulher", "Mulher"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  aria-pressed={audience === value}
+                  className={audience === value ? "selected" : ""}
+                  onClick={() => setAudience(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <span className="collection-count" aria-live="polite">
+              {shown.length} peças
+            </span>
+          </div>
+          <div className="product-grid" data-count={shown.length}>
+            {shown.map((product, index) => (
+              <ProductCard product={product} index={index} key={product.id} />
             ))}
-            <Link className="collection-feature" to={audience === "homem" ? "/homem" : "/mulher"}>
-              <div className="collection-feature-image">
-                <img
-                  src={
-                    audience === "homem"
-                      ? "/media/collection-man-editorial.webp"
-                      : "/media/collection-woman-editorial.webp"
-                  }
-                  alt={
-                    audience === "homem"
-                      ? "Outro modelo veste camiseta preta da coleção masculina"
-                      : "Outra modelo veste camiseta off-white da coleção feminina"
-                  }
-                  loading="lazy"
-                />
-                <span>RUVOR / EDITORIAL 03</span>
-              </div>
-              <div className="collection-feature-caption">
-                <strong>Descubra a coleção</strong>
-                <ArrowUpRight size={21} />
-              </div>
-            </Link>
           </div>
         </section>
 
         <section className="editorial">
           <div className="editorial-photo">
-            <img
-              src="/media/catalog-sand-man.webp"
-              alt="Camiseta areia em visual urbano"
-              loading="lazy"
+            <MotionMedia
+              src="/media/product-core-sand.mp4"
+              poster="/media/catalog-sand-man.webp"
+              alt="Camiseta areia em movimento"
             />
             <span>FORMAS PARA O DIA A DIA · 01</span>
           </div>
@@ -204,8 +234,8 @@ function Home() {
                 </div>
               </div>
               <img
-                src={activeLookProduct.images[0].src}
-                alt={activeLookProduct.images[0].alt}
+                src={activeLookProduct.packshot}
+                alt={`Foto de produto: ${activeLookProduct.name}`}
                 loading="lazy"
               />
               <div className="look-panel-bottom">
@@ -227,28 +257,19 @@ function Home() {
 
         <section className="featured">
           <div className="featured-media">
-            {featuredProduct.video ? (
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster={featuredProduct.images[0].src}
-                src={featuredProduct.video}
-                aria-label="Prévia animada da camiseta em destaque"
-              />
-            ) : (
-              <img
-                src={featuredProduct.images[0].src}
-                alt={featuredProduct.images[0].alt}
-                loading="lazy"
-              />
-            )}
+            <MotionMedia
+              key={featuredMedia.video}
+              src={featuredMedia.video}
+              poster={featuredMedia.image}
+              alt="Camiseta em destaque"
+            />
             <span>05 / PEÇA EM FOCO</span>
           </div>
           <div className="featured-purchase">
-            <QuickPurchase product={featuredProduct} />
+            <QuickPurchase
+              product={featuredProduct}
+              onColorChange={(image, video) => setFeaturedMedia({ image, video })}
+            />
           </div>
         </section>
 
