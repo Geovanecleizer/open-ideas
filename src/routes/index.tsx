@@ -110,6 +110,7 @@ function Home() {
           <div className="editorial-photo">
             <MotionMedia
               src={shop.editorialVideo}
+              fallbackSrc={shop.editorialFallbackVideo}
               poster={shop.editorialPoster}
               alt="Camiseta areia em movimento"
             />
