@@ -1,17 +1,32 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Footer, Header, ProductCard, QuickPurchase } from "../../components/storefront";
-import { productBySlug, products } from "../../data/store";
+import {
+  formatPrice,
+  productBySlug,
+  productGallery,
+  products,
+  resolveProductColor,
+  type ProductGalleryItem,
+} from "../../data/store";
 import { MotionMedia } from "../../components/motion-media";
 
 export const Route = createFileRoute("/produto/$slug")({ component: ProductPage });
+
 function ProductPage() {
   const { slug } = Route.useParams();
   const product = productBySlug(slug);
-  const [selected, setSelected] = useState(0);
-  const [variantImage, setVariantImage] = useState<string | null>(null);
-  const [variantVideo, setVariantVideo] = useState<string | null>(null);
+  const [selectedColor, setSelectedColor] = useState(product?.colors[0].name ?? "");
+  const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("duo");
+  const featuresRef = useRef<HTMLDivElement>(null);
+
+  // A mesma rota pode permanecer montada durante a navegação entre camisetas.
+  useEffect(() => {
+    setSelectedColor(product?.colors[0].name ?? "");
+    setSelectedView("duo");
+  }, [product]);
+
   if (!product)
     return (
       <>
@@ -25,132 +40,232 @@ function ProductPage() {
         <Footer />
       </>
     );
-  const effectiveVideo = variantVideo ?? product.video;
-  const effectiveImage = variantImage ?? product.images[0].src;
-  const photoProduct =
-    products.find(
-      (item) => item.audience === product.audience && item.colors[0].image === effectiveImage,
-    ) ?? product;
-  const photoIndex = effectiveVideo ? Math.max(0, selected - 1) : selected;
-  const selectedImage =
-    product.images[Math.min(photoIndex, product.images.length - 1)] ?? product.images[0];
+
+  const { resolved: activeProduct, color: activeColor } = resolveProductColor(product, selectedColor);
+  const slides = productGallery(product, selectedColor);
+  const activeIndex = Math.max(0, slides.findIndex((slide) => slide.id === selectedView));
+  const slide = slides[activeIndex]!;
+  const switchSlide = (direction: number) => {
+    const next = (activeIndex + direction + slides.length) % slides.length;
+    setSelectedView(slides[next]!.id);
+  };
+  const front = activeColor.front ?? activeProduct.packshot;
+  const supporting = activeProduct.images.find(
+    (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
+  );
+  const highlights = [
+    {
+      image: front,
+      alt: `Camiseta ${activeProduct.name} isolada`,
+      title: "A peça por inteiro",
+      description: "Visualização limpa da silhueta e da cor selecionada.",
+    },
+    {
+      image: activeColor.image,
+      alt: `Caimento da camiseta ${activeProduct.name} no corpo`,
+      title: "Veja no corpo",
+      description: "Uma referência visual do caimento e das proporções.",
+    },
+    {
+      image: supporting?.src ?? activeProduct.images[0].src,
+      alt: supporting?.alt ?? `Editorial com ${activeProduct.name}`,
+      title: supporting?.src.includes("/detail-") ? "De perto" : "Outros ângulos",
+      description: supporting?.src.includes("/detail-")
+        ? "Imagem editorial aproximada para conhecer o acabamento."
+        : "Outra composição para descobrir possibilidades de uso.",
+    },
+  ];
+
   return (
     <>
       <Header />
       <main className="product-page">
-        <div className="breadcrumbs">
+        <nav className="breadcrumbs" aria-label="Caminho do produto">
           <Link to="/">Início</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link to={product.audience === "mulher" ? "/mulher" : "/homem"}>
-            {product.audience === "mulher" ? "Mulher" : "Homem"}
+            {product.audience === "mulher" ? "Mulher" : "Coleção"}
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <strong>{product.name}</strong>
-        </div>
-        <section className="product-detail-layout">
+        </nav>
+
+        <section className="product-detail-layout" aria-label={`Detalhes de ${product.name}`}>
           <div className="product-gallery">
-            <div className="product-main-media">
-              {effectiveVideo && selected === 0 ? (
+            <div className="product-media-head">
+              <span>RUVOR / COLEÇÃO 01</span>
+              <span>{activeColor.name}</span>
+            </div>
+            <div
+              className={`product-main-media product-main-media--${slide.kind} product-main-media--${slide.id}`}
+              aria-label={slide.kind === "duo" ? slide.alt : slide.label}
+            >
+              {slide.kind === "duo" ? (
+                <div className={`product-duo ${activeColor.back ? "has-back" : "has-model"}`}>
+                  <figure className="product-duo-front">
+                    <img src={slide.front} alt={`Frente de ${activeProduct.name}`} />
+                    <figcaption>FRENTE</figcaption>
+                  </figure>
+                  <figure className="product-duo-secondary">
+                    <img src={slide.secondary} alt={slide.secondaryLabel === "VERSO" ? `Verso de ${activeProduct.name}` : `Camiseta ${activeProduct.name} no corpo`} />
+                    <figcaption>{slide.secondaryLabel}</figcaption>
+                  </figure>
+                </div>
+              ) : slide.kind === "video" ? (
                 <MotionMedia
-                  key={effectiveVideo}
-                  poster={effectiveImage}
-                  src={effectiveVideo}
-                  alt={`Vídeo de ${product.name}`}
+                  key={slide.src}
+                  src={slide.src}
+                  poster={slide.poster}
+                  alt={slide.alt}
                   priority
                 />
               ) : (
                 <img
-                  src={photoIndex === 0 ? effectiveImage : selectedImage.src}
-                  alt={selectedImage.alt}
+                  className={slide.id === "front" || slide.id === "back" ? "product-photo-contain" : "product-photo-cover"}
+                  src={slide.src}
+                  alt={slide.alt}
                 />
               )}
-              <span>
-                {effectiveVideo && selected === 0 ? (
-                  <>
-                    <Play size={14} /> PRÉVIA EDITORIAL ANIMADA
-                  </>
-                ) : (
-                  `0${photoIndex + 1} / 0${product.images.length}`
-                )}
+              <span className="product-media-index">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+                <span aria-hidden="true">—</span>
+                {slide.label}
               </span>
-            </div>
-            <div className="product-thumbnails">
-              {effectiveVideo && (
-                <button
-                  className={selected === 0 ? "active video-thumb" : "video-thumb"}
-                  onClick={() => setSelected(0)}
-                  aria-label="Ver vídeo da peça"
-                >
-                  <img src={effectiveImage} alt="" />
-                  <Play size={20} fill="currentColor" />
+              <div className="product-stage-navigation">
+                <button type="button" onClick={() => switchSlide(-1)} aria-label="Imagem anterior">
+                  <ChevronLeft size={20} />
                 </button>
-              )}
-              {product.images.map((image, i) => (
+                <button type="button" onClick={() => switchSlide(1)} aria-label="Próxima imagem">
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
+
+            <div className="product-thumbnails" role="group" aria-label="Galeria do produto">
+              {slides.map((item) => (
                 <button
-                  key={image.src}
-                  className={selected === i + (effectiveVideo ? 1 : 0) ? "active" : ""}
-                  onClick={() => setSelected(i + (effectiveVideo ? 1 : 0))}
-                  aria-label={`Ver imagem ${i + 1}`}
+                  type="button"
+                  key={item.id}
+                  className={selectedView === item.id ? "active" : ""}
+                  aria-pressed={slide.id === item.id}
+                  aria-label={`Mostrar ${item.label.toLowerCase()}`}
+                  onClick={() => setSelectedView(item.id)}
                 >
-                  <img src={i === 0 ? effectiveImage : image.src} alt={image.alt} />
+                  <span className="product-thumb-photo">
+                    {item.kind === "duo" ? (
+                      <>
+                        <img src={item.front} alt="" />
+                        <img src={item.secondary} alt="" />
+                      </>
+                    ) : (
+                      <img src={item.kind === "video" ? item.poster : item.src} alt="" />
+                    )}
+                    {item.kind === "video" && <Play size={16} fill="currentColor" aria-hidden="true" />}
+                  </span>
+                  <span className="product-thumb-label">{item.label}</span>
                 </button>
               ))}
             </div>
-            {effectiveVideo && (
-              <div className="product-secondary-media">
-                <img
-                  src={photoProduct.packshot}
-                  alt={`Camiseta ${product.name} na cor selecionada`}
-                  loading="lazy"
-                />
-                <span>FOTO DA PEÇA / 01</span>
-              </div>
-            )}
+            <p className="product-gallery-caption">Imagens ilustrativas da coleção. Confira o produto físico antes da venda.</p>
           </div>
-          <div className="product-buy">
+
+          <div className="product-buy" id="opcoes-produto">
+            <Link className="product-back-link" to={product.audience === "mulher" ? "/mulher" : "/homem"}>
+              <ArrowLeft size={15} /> Voltar à coleção
+            </Link>
             <QuickPurchase
+              key={product.id}
               product={product}
-              onColorChange={(image, video) => {
-                setSelected(0);
-                setVariantImage(image);
-                setVariantVideo(video ?? null);
+              onColorChange={(image) => {
+                const nextColor = product.colors.find((option) => option.image === image);
+                setSelectedColor(nextColor?.name ?? product.colors[0].name);
+                setSelectedView("duo");
               }}
             />
+            <div className="product-trust-row" aria-label="Informações da prévia">
+              <span>Modelagem ampla</span>
+              <span>Guia de medidas</span>
+              <span>Prévia da coleção</span>
+            </div>
             <div className="product-accordions">
               <details open>
-                <summary>Detalhes da peça</summary>
-                <p>{product.details}</p>
+                <summary>Descrição da peça</summary>
+                <p>{activeProduct.details}</p>
               </details>
               <details>
-                <summary>Caimento e tamanhos</summary>
-                <p>
-                  A tabela final de medidas deve ser cadastrada após validar a modelagem física.
-                  Consulte o guia antes da compra.
-                </p>
-                <Link to="/guia-de-medidas">Ver guia de medidas →</Link>
+                <summary>Caimento e medidas</summary>
+                <p>A modelagem é ampla. A tabela definitiva será confirmada após validação das peças físicas.</p>
+                <Link to="/guia-de-medidas">Consultar guia de medidas →</Link>
               </details>
               <details>
                 <summary>Entrega e trocas</summary>
-                <p>As condições finais serão publicadas antes da abertura das vendas.</p>
-                <Link to="/entrega-e-trocas">Ler informações →</Link>
+                <p>A loja ainda está em prévia. As políticas comerciais serão publicadas antes das vendas.</p>
+                <Link to="/entrega-e-trocas">Saiba mais →</Link>
               </details>
             </div>
           </div>
         </section>
+
+        <section className="product-highlights section-shell" aria-labelledby="highlights-heading">
+          <div className="product-highlights-head">
+            <div>
+              <span className="eyebrow">A PEÇA EM DETALHE</span>
+              <h2 id="highlights-heading">Mais de perto<span>.</span></h2>
+            </div>
+            <div className="product-highlights-arrows">
+              <button
+                type="button"
+                aria-label="Ver características anteriores"
+                onClick={() => featuresRef.current?.scrollBy({ left: -340, behavior: "smooth" })}
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                aria-label="Ver próximas características"
+                onClick={() => featuresRef.current?.scrollBy({ left: 340, behavior: "smooth" })}
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
+          <div className="product-highlights-track" ref={featuresRef}>
+            {highlights.map((feature, index) => (
+              <article className="product-highlight-card" key={feature.title}>
+                <div className={index === 0 ? "product-highlight-photo is-packshot" : "product-highlight-photo"}>
+                  <img src={feature.image} alt={feature.alt} loading="lazy" />
+                </div>
+                <div className="product-highlight-description">
+                  <span>0{index + 1}</span>
+                  <div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="related section-shell">
-          <span className="eyebrow">CONTINUE EXPLORANDO</span>
-          <h2>
-            Vai com <em>você.</em>
-          </h2>
+          <span className="eyebrow">PARA COMBINAR</span>
+          <h2>Continue <em>explorando.</em></h2>
           <div className="product-grid">
             {products
-              .filter((p) => p.id !== product.id)
+              .filter((entry) => entry.id !== activeProduct.id)
               .slice(0, 3)
-              .map((p, i) => (
-                <ProductCard key={p.id} product={p} index={i} />
+              .map((entry, index) => (
+                <ProductCard key={entry.id} product={entry} index={index} />
               ))}
           </div>
         </section>
+        <div className="product-mobile-action">
+          <div>
+            <span>{activeProduct.name}</span>
+            <strong>{formatPrice(activeProduct.price)}</strong>
+          </div>
+          <a href="#opcoes-produto">Escolher tamanho <ArrowRight size={16} /></a>
+        </div>
       </main>
       <Footer />
     </>
