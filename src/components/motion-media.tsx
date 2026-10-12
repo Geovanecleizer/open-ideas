@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 /** Keep a real image underneath the video, including when autoplay is unavailable. */
 export function MotionMedia({
   src,
+  mobileSrc,
   poster,
   alt,
   priority = false,
   className = "",
 }: {
   src?: string | undefined;
+  mobileSrc?: string;
   poster: string;
   alt: string;
   priority?: boolean;
@@ -59,7 +61,7 @@ export function MotionMedia({
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
-  }, [src, priority]);
+  }, [src, mobileSrc, priority]);
 
   return (
     <div className={`motion-media ${className}`}>
@@ -76,7 +78,7 @@ export function MotionMedia({
           <video
             ref={videoRef}
             className={`motion-video ${ready ? "is-ready" : ""}`}
-            src={src}
+            src={mobileSrc ? undefined : src}
             poster={poster}
             muted
             loop
@@ -103,7 +105,14 @@ export function MotionMedia({
               setPlaying(false);
               setFailed(true);
             }}
-          />
+          >
+            {mobileSrc && (
+              <>
+                <source src={mobileSrc} media="(max-width: 700px)" type="video/mp4" />
+                <source src={src} type="video/mp4" />
+              </>
+            )}
+          </video>
           <button
             type="button"
             className="motion-toggle"
