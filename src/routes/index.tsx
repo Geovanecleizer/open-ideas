@@ -31,37 +31,24 @@ function Home() {
           />
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">BELO HORIZONTE · EST. 2026</span>
+            <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
             <h1>
-              O essencial.
+              Forma livre.
               <br />
-              <em>Em movimento.</em>
+              <em>Presença real.</em>
             </h1>
-            <p>Camisetas amplas. Presença sem esforço.</p>
+            <p>O que você veste acompanha o seu movimento.</p>
             <div className="hero-links">
-              <Link to="/homem" className="button button-light">
-                Homem <ArrowUpRight size={16} />
-              </Link>
-              <Link to="/mulher" className="button button-glass">
-                Mulher <ArrowUpRight size={16} />
+              <a href="#colecao" className="button button-light">
+                Explorar coleção <ArrowUpRight size={17} />
+              </a>
+              <Link to="/sobre" className="hero-secondary-link">
+                Nossa essência <ArrowRight size={16} />
               </Link>
             </div>
           </div>
           <ScrollCue />
-          <span className="hero-counter">CAPÍTULO 001 / O COMEÇO</span>
-        </section>
-
-        <section className="intro section-shell">
-          <div className="intro-heading">
-            <span className="eyebrow">RUVOR / PRIMEIRA EDIÇÃO</span>
-            <h2>
-              Seu básico, <em>sem regras.</em>
-            </h2>
-          </div>
-          <p>
-            Camisetas de modelagem ampla, cores versáteis e espaço para criar seu próprio estilo.
-            Descubra as peças e escolha o seu caimento.
-          </p>
+          <span className="hero-counter">RUVOR / ESSENCIAIS PARA VIVER A RUA</span>
         </section>
 
         <section
