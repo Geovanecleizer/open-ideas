@@ -19,7 +19,7 @@ function Home() {
   const shown = products.filter(
     (product) =>
       audience === "todos" ||
-      (audience === "homem" ? product.audience === "unissex" : product.audience === "mulher"),
+      product.audience === "unissex" || product.audience === audience,
   );
   return (
     <>
@@ -29,6 +29,7 @@ function Home() {
           <MotionMedia
             className="hero-visual"
             src={shop.heroVideoDesktop}
+            mobileSrc={shop.heroVideoMobile || undefined}
             poster={shop.heroPoster}
             alt="Campanha RUVOR em Belo Horizonte"
             priority

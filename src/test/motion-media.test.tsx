@@ -55,6 +55,25 @@ describe("Campaign video resilience", () => {
     expect(screen.getByRole("img", { name: "Campanha" })).toBeInTheDocument();
   });
 
+  it("uses a dedicated mobile source when one is configured", () => {
+    const { container } = render(
+      <MotionMedia
+        src="/hero-desktop.mp4"
+        mobileSrc="/hero-mobile.mp4"
+        poster="/poster.webp"
+        alt="Campanha"
+      />,
+    );
+    const video = container.querySelector("video");
+    const sources = [...(video?.querySelectorAll("source") ?? [])];
+    expect(video).not.toHaveAttribute("src");
+    expect(sources).toHaveLength(2);
+    expect(sources[0]).toHaveAttribute("src", "/hero-mobile.mp4");
+    expect(sources[0]).toHaveAttribute("media", "(max-width: 700px)");
+    expect(sources[1]).toHaveAttribute("src", "/hero-desktop.mp4");
+    expect(screen.getByRole("img", { name: "Campanha" })).toBeInTheDocument();
+  });
+
   it("does not automatically play when the visitor requests reduced motion", () => {
     const original = window.matchMedia;
     vi.spyOn(window, "matchMedia").mockImplementation((query) => ({

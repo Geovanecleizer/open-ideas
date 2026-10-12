@@ -33,6 +33,22 @@ A faixa de texto em movimento está ativa. O contador de oferta fica oculto até
 
 O bloco “Na Rua” está pronto para conteúdo de clientes, porém não inventa publicações ou perfis. Fotos e identificação de clientes devem ser adicionadas somente com autorização.
 
+## Como inserir vídeos de produto e campanha
+
+Todos os arquivos MP4 devem ficar em `public/media/`. No GitHub, abra a pasta, escolha **Add file → Upload files**, envie os vídeos e faça commit na branch `main`. Se mantiver os nomes existentes, basta substituir os arquivos; outros nomes exigem editar as referências no código.
+
+| Exibição | Arquivo atual | Configuração |
+| --- | --- | --- |
+| Banner principal (desktop) | `hero-motion.mp4` | `shop.heroVideoDesktop` em `src/data/store.ts` |
+| Banner principal (celular) | Sem arquivo específico | `shop.heroVideoMobile` em `src/data/store.ts` |
+| Camiseta Core preta | `product-core-black.mp4` | `video` da cor e do produto em `src/data/store.ts` |
+| Camiseta Core areia | `product-core-sand.mp4` | `video` da cor e do produto em `src/data/store.ts` |
+| Camiseta Relaxed preta | `product-relaxed-black.mp4` | `video` da cor e do produto em `src/data/store.ts` |
+| Camiseta Relaxed off-white | `product-relaxed-offwhite.mp4` | `video` da cor e do produto em `src/data/store.ts` |
+| Seção "Feita para se mover" | `product-core-sand.mp4` | Referência direta em `src/routes/index.tsx` |
+
+O banner usa o arquivo mobile em telas de até **700px** quando `heroVideoMobile` estiver definido; sem ele, utiliza o vídeo desktop. Por exemplo, envie `public/media/hero-mobile.mp4` e configure `heroVideoMobile: "/media/hero-mobile.mp4"`. As imagens de pôster permanecem visíveis quando o vídeo não pode ser reproduzido. Prefira MP4 H.264 compactado e imagens que correspondam às peças reais.
+
 ## Imagens
 
 As imagens em `public/media/` foram geradas originalmente para esta prévia com o gerador de imagens da OpenAI. Direção dos prompts: campanha editorial de camisetas oversized em cidade brasileira; catálogo masculino e feminino em carvão, areia e off-white; modelos para as categorias; look duplo urbano com peças identificáveis; macro de gola e textura; quatro camisetas isoladas em fundo cinza (`packshot-*.webp`). Sem nomes ou logotipos de marcas de referência. Antes do uso comercial, confira se cada imagem representa fielmente o produto final.
