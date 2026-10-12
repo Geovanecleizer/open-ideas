@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { formatPrice, products, shop, type Product } from "../data/store";
+import { formatPrice, products, resolveProductColor, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
@@ -513,7 +513,7 @@ export function QuickPurchase({
   const { addItem } = useCart();
   return (
     <div className={`quick-purchase ${compact ? "compact" : ""}`}>
-      <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "PEÇA EM FOCO / 01"}</p>
+      <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "RUVOR / SELECIONE SUA PEÇA"}</p>
       <h3>{product.name}</h3>
       <p className="product-subtitle">{product.subtitle}</p>
       <p className="purchase-price">{formatPrice(product.price)}</p>
@@ -584,7 +584,7 @@ export function QuickPurchase({
               setError("Escolha um tamanho antes de adicionar.");
               return;
             }
-            addItem(product.id, color, size, quantity);
+            addItem(resolveProductColor(product, color).resolved.id, color, size, quantity);
             onAdded?.();
           }}
         >

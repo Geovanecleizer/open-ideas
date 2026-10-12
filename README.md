@@ -49,6 +49,31 @@ Todos os arquivos MP4 devem ficar em `public/media/`. No GitHub, abra a pasta, e
 
 O banner usa o arquivo mobile em telas de até **700px** quando `heroVideoMobile` estiver definido; sem ele, utiliza o vídeo desktop. Por exemplo, envie `public/media/hero-mobile.mp4` e configure `heroVideoMobile: "/media/hero-mobile.mp4"`. As imagens de pôster permanecem visíveis quando o vídeo não pode ser reproduzido. Prefira MP4 H.264 compactado e imagens que correspondam às peças reais.
 
+## Apresentação dos produtos — galeria frente/verso
+
+A página `src/routes/produto/$slug.tsx` é compartilhada por **todos** os produtos Homem, Mulher e Unissex. A abertura mostra duas vistas reais lado a lado. Como o catálogo atual ainda não possui fotos reais do verso, ela exibe **frente da peça + peça no corpo**, com etiquetas fiéis ao que está sendo mostrado. Não espelha a frente para simular as costas.
+
+Para ativar **frente + verso** em uma cor:
+
+1. Envie a foto verdadeira de costas (idealmente WEBP, fundo neutro) para `public/media/`, por exemplo `packshot-core-black-back.webp`.
+2. Abra `src/data/store.ts`, encontre o produto e, dentro da entrada `colors` da cor correspondente, adicione:
+
+```ts
+{
+  name: "Preto washed",
+  hex: "#2c2a29",
+  image: "/media/catalog-charcoal-man.webp",
+  video: "/media/product-core-black.mp4",
+  back: "/media/packshot-core-black-back.webp",
+}
+```
+
+3. Repita para cada cor que tiver uma foto do verso. Se também houver um novo packshot frontal específico da cor, adicione `front: "/media/nome-do-frontal.webp"`.
+
+O visual muda automaticamente para **Frente + verso** e surge a miniatura “Verso” na galeria. A galeria inclui vídeo automático sem botão de pausa, além das fotos no corpo e imagens editoriais. O bloco “Mais de perto” apresenta até três vistas com cartões horizontais e navegação. Não adicionar imagens de costas de outra peça ou marca, pois isso pode representar incorretamente o produto vendido.
+
+**Atenção:** estoque, composição, medidas, frete, checkout e dados de produtos continuam demonstrativos enquanto não forem confirmados com as peças físicas. O botão de compra adiciona à sacola de demonstração; não processa pagamento.
+
 ## Imagens
 
 As imagens em `public/media/` foram geradas originalmente para esta prévia com o gerador de imagens da OpenAI. Direção dos prompts: campanha editorial de camisetas oversized em cidade brasileira; catálogo masculino e feminino em carvão, areia e off-white; modelos para as categorias; look duplo urbano com peças identificáveis; macro de gola e textura; quatro camisetas isoladas em fundo cinza (`packshot-*.webp`). Sem nomes ou logotipos de marcas de referência. Antes do uso comercial, confira se cada imagem representa fielmente o produto final.
