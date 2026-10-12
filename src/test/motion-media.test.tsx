@@ -22,7 +22,8 @@ describe("Campaign video resilience", () => {
     await act(async () => {});
     expect(screen.getByRole("img", { name: "Campanha" })).toHaveAttribute("src", "/poster.webp");
     expect(container.querySelector("video")).not.toHaveClass("is-ready");
-    expect(screen.getByRole("button", { name: "Reproduzir vídeo: Campanha" })).toBeInTheDocument();
+    expect(container.querySelector("video")).toHaveAttribute("autoplay");
+    expect(container.querySelector(".motion-toggle")).toBeNull();
   });
 
   it("reveals decoded video only after playback and restores the image on an error", () => {
@@ -41,18 +42,13 @@ describe("Campaign video resilience", () => {
     expect(screen.getByRole("img", { name: "Campanha" })).toBeInTheDocument();
   });
 
-  it("preserves a user's pause when the page becomes visible again", () => {
+  it("does not render manual playback controls", () => {
     const { container } = render(
       <MotionMedia src="/hero.mp4" poster="/poster.webp" alt="Campanha" priority />,
     );
-    const video = container.querySelector("video")!;
-    Object.defineProperty(video, "paused", { configurable: true, value: false });
-    fireEvent.playing(video);
-    fireEvent.click(screen.getByRole("button", { name: "Pausar vídeo: Campanha" }));
-    vi.mocked(HTMLMediaElement.prototype.play).mockClear();
-    fireEvent(document, new Event("visibilitychange"));
-    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
-    expect(screen.getByRole("img", { name: "Campanha" })).toBeInTheDocument();
+    expect(container.querySelector("video")).toHaveAttribute("autoplay");
+    expect(container.querySelector("video")).not.toHaveAttribute("controls");
+    expect(container.querySelector(".motion-toggle")).toBeNull();
   });
 
   it("uses a dedicated mobile source when one is configured", () => {
