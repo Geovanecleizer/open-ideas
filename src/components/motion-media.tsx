@@ -1,4 +1,3 @@
-import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 /** Keep a real image underneath the video, including when autoplay is unavailable. */
@@ -18,7 +17,6 @@ export function MotionMedia({
   className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -31,7 +29,7 @@ export function MotionMedia({
     let disposed = false;
     const syncPlayback = () => {
       if (disposed) return;
-      if (document.hidden || motion.matches || !visible || userPaused.current) {
+      if (document.hidden || motion.matches || !visible) {
         video.pause();
       } else {
         void video.play().catch(() => {
@@ -81,6 +79,7 @@ export function MotionMedia({
             src={mobileSrc ? undefined : src}
             poster={poster}
             muted
+            autoPlay
             loop
             playsInline
             preload={priority ? "auto" : "metadata"}
@@ -113,27 +112,6 @@ export function MotionMedia({
               </>
             )}
           </video>
-          <button
-            type="button"
-            className="motion-toggle"
-            aria-label={`${playing ? "Pausar" : "Reproduzir"} vídeo: ${alt}`}
-            onClick={() => {
-              const video = videoRef.current;
-              if (!video) return;
-              if (!video.paused) {
-                userPaused.current = true;
-                video.pause();
-              } else {
-                userPaused.current = false;
-                void video.play().catch(() => {
-                  setReady(false);
-                  setPlaying(false);
-                });
-              }
-            }}
-          >
-            {playing ? <Pause size={15} /> : <Play size={15} />}
-          </button>
         </>
       )}
     </div>
