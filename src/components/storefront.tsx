@@ -15,8 +15,10 @@ import {
 import { useEffect, useState } from "react";
 import { formatPrice, products, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
+import { PromotionCountdown } from "./campaign";
 
 const nav = [
+  { label: "Home", to: "/" },
   { label: "Homem", to: "/homem" },
   { label: "Mulher", to: "/mulher" },
   { label: "Sobre", to: "/sobre" },
@@ -43,9 +45,9 @@ export function Header() {
   return (
     <>
       <div className="preview-bar">
-        PRÉVIA DA LOJA <span>·</span> PRODUTOS E PREÇOS ILUSTRATIVOS <span>·</span> COMPRAS AINDA
-        NÃO ATIVAS
+        RUVOR / BELO HORIZONTE <span>✳</span> DROP 001 EM PREPARAÇÃO
       </div>
+      <PromotionCountdown />
       <header className="site-header">
         <button
           className="icon-button mobile-menu-button"
@@ -347,12 +349,38 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         params={{ slug: product.slug }}
         className="product-card-image"
         aria-label={`Ver ${product.name}`}
+        onMouseEnter={(event) => {
+          void event.currentTarget
+            .querySelector("video")
+            ?.play()
+            .catch(() => undefined);
+        }}
+        onMouseLeave={(event) => {
+          const video = event.currentTarget.querySelector("video");
+          if (video) {
+            video.pause();
+            video.currentTime = 0;
+          }
+        }}
       >
         <img
           src={product.images[0].src}
           alt={product.images[0].alt}
           loading={index < 4 ? "eager" : "lazy"}
         />
+        {product.video && (
+          <video
+            className="product-card-video"
+            src={product.video}
+            poster={product.images[0].src}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+          />
+        )}
+        {product.video && <span className="product-card-video-label">VÍDEO</span>}
         <span className="product-card-arrow">
           <ArrowRight size={21} strokeWidth={1.5} />
         </span>
@@ -377,7 +405,7 @@ export function QuickPurchase({
 }: {
   product: Product;
   compact?: boolean;
-  onColorChange?: (image: string) => void;
+  onColorChange?: (image: string, video?: string) => void;
 }) {
   const [color, setColor] = useState(product.colors[0].name);
   const [size, setSize] = useState("");
@@ -402,7 +430,7 @@ export function QuickPurchase({
               className={color === item.name ? "selected" : ""}
               onClick={() => {
                 setColor(item.name);
-                onColorChange?.(item.image);
+                onColorChange?.(item.image, item.video);
               }}
               aria-label={`Cor ${item.name}`}
               title={item.name}

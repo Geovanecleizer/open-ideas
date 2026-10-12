@@ -10,6 +10,7 @@ function ProductPage() {
   const product = productBySlug(slug);
   const [selected, setSelected] = useState(0);
   const [variantImage, setVariantImage] = useState<string | null>(null);
+  const [variantVideo, setVariantVideo] = useState<string | null>(null);
   if (!product)
     return (
       <>
@@ -23,8 +24,11 @@ function ProductPage() {
         <Footer />
       </>
     );
+  const effectiveVideo = variantVideo ?? product.video;
+  const effectiveImage = variantImage ?? product.images[0].src;
+  const photoIndex = effectiveVideo ? Math.max(0, selected - 1) : selected;
   const selectedImage =
-    product.images[Math.min(selected, product.images.length - 1)] ?? product.images[0];
+    product.images[Math.min(photoIndex, product.images.length - 1)] ?? product.images[0];
   return (
     <>
       <Header />
@@ -41,49 +45,74 @@ function ProductPage() {
         <section className="product-detail-layout">
           <div className="product-gallery">
             <div className="product-main-media">
-              {product.video && selected === 0 ? (
+              {effectiveVideo && selected === 0 ? (
                 <video
+                  key={effectiveVideo}
                   controls
+                  autoPlay
+                  muted
+                  loop
                   playsInline
-                  poster={selectedImage.src}
-                  src={product.video}
+                  poster={effectiveImage}
+                  src={effectiveVideo}
                   aria-label={`Vídeo de ${product.name}`}
                 />
               ) : (
                 <img
-                  src={selected === 0 && variantImage ? variantImage : selectedImage.src}
+                  src={photoIndex === 0 ? effectiveImage : selectedImage.src}
                   alt={selectedImage.alt}
                 />
               )}
               <span>
-                {product.video && selected === 0 ? (
+                {effectiveVideo && selected === 0 ? (
                   <>
-                    <Play size={14} /> VÍDEO DA PEÇA
+                    <Play size={14} /> PRÉVIA EDITORIAL ANIMADA
                   </>
                 ) : (
-                  `0${selected + 1} / 0${product.images.length}`
+                  `0${photoIndex + 1} / 0${product.images.length}`
                 )}
               </span>
             </div>
             <div className="product-thumbnails">
+              {effectiveVideo && (
+                <button
+                  className={selected === 0 ? "active video-thumb" : "video-thumb"}
+                  onClick={() => setSelected(0)}
+                  aria-label="Ver vídeo da peça"
+                >
+                  <img src={effectiveImage} alt="" />
+                  <Play size={20} fill="currentColor" />
+                </button>
+              )}
               {product.images.map((image, i) => (
                 <button
                   key={image.src}
-                  className={selected === i ? "active" : ""}
-                  onClick={() => setSelected(i)}
+                  className={selected === i + (effectiveVideo ? 1 : 0) ? "active" : ""}
+                  onClick={() => setSelected(i + (effectiveVideo ? 1 : 0))}
                   aria-label={`Ver imagem ${i + 1}`}
                 >
-                  <img src={image.src} alt={image.alt} />
+                  <img src={i === 0 ? effectiveImage : image.src} alt={image.alt} />
                 </button>
               ))}
             </div>
+            {effectiveVideo && (
+              <div className="product-secondary-media">
+                <img
+                  src={effectiveImage}
+                  alt={`Camiseta ${product.name} na cor selecionada`}
+                  loading="lazy"
+                />
+                <span>FOTO DA PEÇA / 01</span>
+              </div>
+            )}
           </div>
           <div className="product-buy">
             <QuickPurchase
               product={product}
-              onColorChange={(image) => {
+              onColorChange={(image, video) => {
                 setSelected(0);
                 setVariantImage(image);
+                setVariantVideo(video ?? null);
               }}
             />
             <div className="product-accordions">

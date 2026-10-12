@@ -1,7 +1,35 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/bodoni-moda-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/bodoni-moda-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Manrope", Arial, sans-serif;
   color: #24251f;
   background: #f4f1e9;
   font-synthesis: none;
@@ -34,8 +62,9 @@ video {
   width: 100%;
 }
 em {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Bodoni Moda", Georgia, serif;
   font-weight: 400;
+  font-style: italic;
 }
 h1,
 h2,
@@ -46,7 +75,9 @@ p {
 h1,
 h2,
 h3 {
-  font-weight: 500;
+  font-family: "Archivo", Arial, sans-serif;
+  font-weight: 700;
+  text-wrap: balance;
 }
 ::selection {
   background: #cbd3be;
@@ -123,29 +154,63 @@ h3 {
   font-size: 12px;
 }
 .preview-bar {
-  height: 25px;
-  background: #292d28;
+  height: 31px;
+  background: #262922;
   color: #eee9dd;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
   text-align: center;
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.19em;
   font-weight: 700;
 }
 .preview-bar span {
-  opacity: 0.55;
+  color: #d0a475;
+  opacity: 1;
+}
+.promotion-countdown {
+  background: #cbd4bf;
+  color: #252820;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 43px;
+  padding: 7px 14px;
+  text-align: center;
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.promotion-clock {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.promotion-clock b {
+  background: #252820;
+  color: white;
+  padding: 5px 7px;
+  min-width: 30px;
+}
+.promotion-clock i {
+  font-style: normal;
+  font-size: 16px;
 }
 .site-header {
-  height: 75px;
+  height: 79px;
   background: #f6f4ed;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 5.6vw;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   border-bottom: 1px solid #dedbd2;
 }
@@ -157,8 +222,10 @@ h3 {
   width: 35%;
 }
 .desktop-nav a {
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
   transition: opacity 0.2s;
 }
 .desktop-nav a:hover,
@@ -183,9 +250,10 @@ h3 {
   opacity: 0.5;
 }
 .wordmark {
-  font-weight: 700;
-  font-size: 29px;
-  letter-spacing: -0.08em;
+  font-family: "Archivo", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 31px;
+  letter-spacing: -0.09em;
   line-height: 1;
 }
 .wordmark-dot {
@@ -235,9 +303,10 @@ h3 {
   max-width: 700px;
 }
 .hero-content h1 {
-  font-size: clamp(65px, 8.1vw, 132px);
-  line-height: 0.9;
-  letter-spacing: -0.085em;
+  font-size: clamp(65px, 8.1vw, 130px);
+  line-height: 0.89;
+  letter-spacing: -0.075em;
+  font-weight: 800;
   margin: 22px 0 24px;
 }
 .hero-content h1 em {
@@ -265,6 +334,44 @@ h3 {
   bottom: 31px;
   font-size: 11px;
   letter-spacing: 0.2em;
+}
+.campaign-marquee {
+  height: 70px;
+  background: #ccd5c2;
+  color: #22271f;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #afbaa9;
+}
+.campaign-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ruvor-marquee 30s linear infinite;
+  will-change: transform;
+}
+.campaign-marquee:hover .campaign-marquee-track {
+  animation-play-state: paused;
+}
+.campaign-marquee-group {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+}
+.campaign-marquee-group span {
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  padding-right: 50px;
+}
+.campaign-marquee-group span::first-letter {
+  color: #8b6f54;
+}
+@keyframes ruvor-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .intro {
   padding-top: 108px;
@@ -299,7 +406,7 @@ h3 {
   margin: 0;
 }
 .intro-mark {
-  font-family: "Instrument Serif";
+  font-family: "Bodoni Moda";
   font-size: 110px;
   line-height: 0.7;
   color: #acb49e;
@@ -369,10 +476,34 @@ h3 {
   object-fit: cover;
   transition: transform 0.5s;
 }
+.product-card-video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.product-card:hover .product-card-video {
+  opacity: 1;
+}
+.product-card-video-label {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  z-index: 1;
+  background: rgba(246, 244, 237, 0.9);
+  padding: 7px 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
 .product-card:hover img {
   transform: scale(1.035);
 }
 .product-card-arrow {
+  z-index: 2;
   position: absolute;
   right: 15px;
   bottom: 15px;
@@ -408,33 +539,52 @@ h3 {
   margin-top: 5px;
 }
 .collection-feature {
-  position: relative;
   display: block;
+  min-width: 0;
+}
+.collection-feature-image {
+  position: relative;
   aspect-ratio: 3/4;
-  background: #333;
+  background: #d7d3c8;
   overflow: hidden;
 }
-.collection-feature img {
+.collection-feature-image img {
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.72);
   transition: transform 0.5s;
 }
-.collection-feature:hover img {
-  transform: scale(1.03);
-}
-.collection-feature span {
+.collection-feature-image span {
   position: absolute;
-  color: #fff;
-  bottom: 25px;
-  left: 23px;
-  right: 23px;
-  font-size: 12px;
+  left: 15px;
+  top: 15px;
+  background: #f5f2ea;
+  padding: 8px 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.11em;
+}
+.collection-feature-caption {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
+  padding: 15px 0 8px;
+  border-bottom: 1px solid #aaada0;
+}
+.collection-feature-caption strong {
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.collection-feature-caption svg {
+  transition: transform 0.25s;
+}
+.collection-feature:hover .collection-feature-caption svg {
+  transform: translate(3px, -3px);
+}
+.collection-feature:hover img {
+  transform: scale(1.035);
 }
 .editorial {
   display: grid;
@@ -590,7 +740,8 @@ h3 {
   height: 780px;
   position: relative;
 }
-.featured-media img {
+.featured-media img,
+.featured-media video {
   height: 100%;
   object-fit: cover;
 }
@@ -1156,7 +1307,7 @@ h3 {
   justify-content: space-between;
 }
 .collection-outro p {
-  font-family: "Instrument Serif";
+  font-family: "Bodoni Moda";
   font-size: 33px;
 }
 .empty-results {
@@ -1206,8 +1357,12 @@ h3 {
   display: flex;
   gap: 11px;
   margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 .product-thumbnails button {
+  position: relative;
+  flex: none;
   padding: 0;
   border: 2px solid transparent;
   background: none;
@@ -1220,6 +1375,41 @@ h3 {
 .product-thumbnails img {
   height: 100%;
   object-fit: cover;
+}
+.video-thumb:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 17, 15, 0.27);
+}
+.video-thumb svg {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+.product-secondary-media {
+  position: relative;
+  margin-top: 18px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #e3e0d7;
+}
+.product-secondary-media img {
+  height: 100%;
+  object-fit: cover;
+}
+.product-secondary-media span {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: #f5f2e9;
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 .product-buy {
   padding-top: 45px;
@@ -1398,12 +1588,12 @@ h3 {
   align-items: end;
   justify-content: space-between;
   padding: 22px;
-  font-family: "Instrument Serif";
+  font-family: "Bodoni Moda";
   font-size: 26px;
 }
 .community-placeholder span {
   align-self: start;
-  font: 700 10px "DM Sans";
+  font: 700 10px "Manrope";
   letter-spacing: 0.14em;
 }
 @media (max-width: 1000px) {
@@ -1435,9 +1625,21 @@ h3 {
 }
 @media (max-width: 700px) {
   .preview-bar {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.1em;
     padding: 0 5px;
+  }
+  .promotion-countdown {
+    flex-wrap: wrap;
+    gap: 5px 14px;
+    font-size: 9px;
+  }
+  .campaign-marquee {
+    height: 50px;
+  }
+  .campaign-marquee-group span {
+    font-size: 16px;
+    padding-right: 28px;
   }
   .site-header {
     height: 62px;
@@ -1549,8 +1751,14 @@ h3 {
   .product-card-meta span {
     font-size: 10px;
   }
-  .collection-feature span {
-    font-size: 9px;
+  .collection-feature-image span {
+    font-size: 7px;
+    left: 7px;
+    top: 7px;
+    padding: 6px;
+  }
+  .collection-feature-caption strong {
+    font-size: 12px;
   }
   .editorial {
     grid-template-columns: 1fr;
@@ -1795,5 +2003,11 @@ h3 {
   *:after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .campaign-marquee-track {
+    animation: none;
+  }
+  .product-card-video {
+    display: none;
   }
 }

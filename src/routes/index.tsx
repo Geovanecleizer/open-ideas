@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-reac
 import { useState } from "react";
 import { featuredProduct, products, shop } from "../data/store";
 import { Footer, Header, ProductCard, QuickPurchase, ScrollCue } from "../components/storefront";
+import { CampaignMarquee } from "../components/campaign";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -21,6 +22,9 @@ function Home() {
         <section className="hero">
           {shop.heroVideoDesktop ? (
             <video className="hero-media" autoPlay muted playsInline loop poster={shop.heroPoster}>
+              {shop.heroVideoMobile && (
+                <source src={shop.heroVideoMobile} media="(max-width: 700px)" />
+              )}
               <source src={shop.heroVideoDesktop} />
             </video>
           ) : (
@@ -32,7 +36,7 @@ function Home() {
           )}
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
+            <span className="eyebrow light">DROP 001 / BELO HORIZONTE</span>
             <h1>
               Camisetas para
               <br />
@@ -44,8 +48,9 @@ function Home() {
             </Link>
           </div>
           <ScrollCue />
-          <span className="hero-counter">01 / 04</span>
+          <span className="hero-counter">RUVOR / 2026</span>
         </section>
+        <CampaignMarquee />
 
         <section className="intro section-shell">
           <div className="intro-index">01 / O COMEÇO</div>
@@ -98,10 +103,26 @@ function Home() {
               <ProductCard product={p} index={i} key={p.id} />
             ))}
             <Link className="collection-feature" to={audience === "homem" ? "/homem" : "/mulher"}>
-              <img src="/media/detail-collar.webp" alt="Detalhe de textura e gola de camiseta" />
-              <span>
-                DESCUBRA A COLEÇÃO <ArrowUpRight size={24} />
-              </span>
+              <div className="collection-feature-image">
+                <img
+                  src={
+                    audience === "homem"
+                      ? "/media/collection-man-editorial.webp"
+                      : "/media/collection-woman-editorial.webp"
+                  }
+                  alt={
+                    audience === "homem"
+                      ? "Outro modelo veste camiseta preta da coleção masculina"
+                      : "Outra modelo veste camiseta off-white da coleção feminina"
+                  }
+                  loading="lazy"
+                />
+                <span>RUVOR / EDITORIAL 03</span>
+              </div>
+              <div className="collection-feature-caption">
+                <strong>Descubra a coleção</strong>
+                <ArrowUpRight size={21} />
+              </div>
             </Link>
           </div>
         </section>
@@ -206,11 +227,24 @@ function Home() {
 
         <section className="featured">
           <div className="featured-media">
-            <img
-              src={featuredProduct.images[0].src}
-              alt={featuredProduct.images[0].alt}
-              loading="lazy"
-            />
+            {featuredProduct.video ? (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={featuredProduct.images[0].src}
+                src={featuredProduct.video}
+                aria-label="Prévia animada da camiseta em destaque"
+              />
+            ) : (
+              <img
+                src={featuredProduct.images[0].src}
+                alt={featuredProduct.images[0].alt}
+                loading="lazy"
+              />
+            )}
             <span>05 / PEÇA EM FOCO</span>
           </div>
           <div className="featured-purchase">
