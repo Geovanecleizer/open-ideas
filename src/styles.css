@@ -2637,3 +2637,8 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .preview-bar::after, .preview-bar__dot, .campaign-marquee-track { animation: none; }
 }
+
+/* The compact collection now follows the intro directly. */
+#colecao { scroll-margin-top: 125px; }
+.preview-bar span:not(.preview-bar__divider):not(.preview-bar__dot) { color: inherit; }
+@media (max-width: 700px) { #colecao { scroll-margin-top: 105px; } }
