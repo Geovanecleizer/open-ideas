@@ -511,13 +511,14 @@ export function QuickPurchase({
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState("");
   const { addItem } = useCart();
+  const activeProduct = resolveProductColor(product, color).resolved;
   return (
     <div className={`quick-purchase ${compact ? "compact" : ""}`}>
       <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "RUVOR / SELECIONE SUA PEÇA"}</p>
-      <h3>{product.name}</h3>
-      <p className="product-subtitle">{product.subtitle}</p>
-      <p className="purchase-price">{formatPrice(product.price)}</p>
-      {!compact && <p className="purchase-description">{product.details}</p>}
+      <h3>{activeProduct.name}</h3>
+      <p className="product-subtitle">{activeProduct.subtitle}</p>
+      <p className="purchase-price">{formatPrice(activeProduct.price)}</p>
+      {!compact && <p className="purchase-description">{activeProduct.details}</p>
       <div className="selection-group">
         <div className="selection-label">
           <span>COR — {color}</span>
@@ -584,7 +585,7 @@ export function QuickPurchase({
               setError("Escolha um tamanho antes de adicionar.");
               return;
             }
-            addItem(resolveProductColor(product, color).resolved.id, color, size, quantity);
+            addItem(activeProduct.id, color, size, quantity);
             onAdded?.();
           }}
         >

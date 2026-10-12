@@ -62,6 +62,7 @@ describe("Catalog quick purchase", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core Areia" }));
     const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: "Camiseta Core Areia" })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: /Adicionar à sacola/ }));
     expect(within(dialog).getByRole("alert")).toHaveTextContent("Escolha um tamanho");
     expect(screen.getByTestId("cart")).toHaveTextContent("[]");

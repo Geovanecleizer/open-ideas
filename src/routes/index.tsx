@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { products, shop } from "../data/store";
-import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
+import { featuredProduct, products, resolveProductColor, shop } from "../data/store";
+import { Footer, Header, ProductCard, QuickPurchase, ScrollCue } from "../components/storefront";
 import { MotionMedia } from "../components/motion-media";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -10,6 +10,12 @@ export const Route = createFileRoute("/")({ component: Home });
 function Home() {
   const [audience, setAudience] = useState<"todos" | "homem" | "mulher">("todos");
   const [look, setLook] = useState(0);
+  const [spotlightColor, setSpotlightColor] = useState(featuredProduct.colors[0].name);
+  const [spotlightView, setSpotlightView] = useState<"studio" | "body">("studio");
+  const { resolved: spotlightProduct, color: spotlightVariant } = resolveProductColor(
+    featuredProduct,
+    spotlightColor,
+  );
   const activeLookProduct = look === 0 ? products[0] : products[2]!;
   const shown = products.filter(
     (product) =>
@@ -93,6 +99,74 @@ function Home() {
           </div>
         </section>
 
+        <section className="home-spotlight section-shell" aria-labelledby="spotlight-heading">
+          <div className="home-spotlight-heading">
+            <div>
+              <span className="eyebrow">UMA PEÇA, MUITAS FORMAS DE USAR</span>
+              <h2 id="spotlight-heading">
+                Destaque da <em>coleção.</em>
+              </h2>
+            </div>
+            <span className="section-note">RUVOR / CAMISETA CORE</span>
+          </div>
+          <div className="home-spotlight-grid">
+            <div className="home-spotlight-stage">
+              <img
+                key={spotlightView === "studio" ? spotlightProduct.packshot : spotlightVariant.image}
+                className={spotlightView === "studio" ? "is-studio" : "is-body"}
+                src={spotlightView === "studio" ? spotlightProduct.packshot : spotlightVariant.image}
+                alt={
+                  spotlightView === "studio"
+                    ? `Camiseta ${spotlightProduct.name} na cor ${spotlightColor}, vista isolada`
+                    : `Camiseta ${spotlightProduct.name} na cor ${spotlightColor} vestida no corpo`
+                }
+                loading="lazy"
+              />
+              <span className="home-spotlight-stage-caption">
+                {spotlightView === "studio" ? "VISTA DA PEÇA" : "NO CORPO"} / {spotlightColor.toUpperCase()}
+              </span>
+              <div className="home-spotlight-switch" role="group" aria-label="Visualizar produto em destaque">
+                <button
+                  type="button"
+                  className={spotlightView === "studio" ? "active" : ""}
+                  aria-pressed={spotlightView === "studio"}
+                  onClick={() => setSpotlightView("studio")}
+                >
+                  Peça
+                </button>
+                <button
+                  type="button"
+                  className={spotlightView === "body" ? "active" : ""}
+                  aria-pressed={spotlightView === "body"}
+                  onClick={() => setSpotlightView("body")}
+                >
+                  No corpo
+                </button>
+              </div>
+            </div>
+            <div className="home-spotlight-purchase">
+              <span className="eyebrow">ENCONTRE SEU CAIMENTO</span>
+              <p className="home-spotlight-intro">
+                Veja a peça com mais atenção, compare cores e escolha seu tamanho.
+              </p>
+              <QuickPurchase
+                product={featuredProduct}
+                onColorChange={(image) => {
+                  const chosen = featuredProduct.colors.find((option) => option.image === image);
+                  setSpotlightColor(chosen?.name ?? featuredProduct.colors[0].name);
+                }}
+              />
+              <Link
+                to="/produto/$slug"
+                params={{ slug: spotlightProduct.slug }}
+                className="home-spotlight-details-link"
+              >
+                Ver fotos e detalhes desta peça <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section className="editorial">
           <div className="editorial-photo">
             <MotionMedia
@@ -122,6 +196,52 @@ function Home() {
               alt="Detalhe editorial de gola e tecido"
               loading="lazy"
             />
+          </div>
+        </section>
+
+        <section className="home-details section-shell" aria-labelledby="home-details-heading">
+          <div className="section-title-row">
+            <div>
+              <span className="eyebrow">PEQUENOS DETALHES, OUTROS OLHARES</span>
+              <h2 id="home-details-heading">
+                A peça mais <em>de perto.</em>
+              </h2>
+            </div>
+            <Link className="arrow-link" to="/guia-de-medidas">
+              Entenda o caimento <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="home-details-grid">
+            <article className="home-detail-card">
+              <div className="home-detail-image">
+                <img src="/media/detail-collar.webp" alt="Imagem editorial aproximada da gola de uma camiseta" loading="lazy" />
+              </div>
+              <div className="home-detail-caption">
+                <span>01 / ACABAMENTO</span>
+                <h3>Olhe de perto.</h3>
+                <p>Textura, gola e detalhes apresentados em imagens editoriais da prévia.</p>
+              </div>
+            </article>
+            <article className="home-detail-card">
+              <div className="home-detail-image">
+                <img src="/media/catalog-charcoal-woman.webp" alt="Modelo vestindo camiseta ampla em preto washed" loading="lazy" />
+              </div>
+              <div className="home-detail-caption">
+                <span>02 / SILHUETA</span>
+                <h3>Caimento em movimento.</h3>
+                <p>Veja como a modelagem ampla aparece em diferentes composições.</p>
+              </div>
+            </article>
+            <article className="home-detail-card">
+              <div className="home-detail-image is-packshot">
+                <img src="/media/packshot-core-sand.webp" alt="Camiseta Core areia isolada em fundo neutro" loading="lazy" />
+              </div>
+              <div className="home-detail-caption">
+                <span>03 / PALETA</span>
+                <h3>Cor que combina.</h3>
+                <p>Comece pelas cores essenciais e construa um look do seu jeito.</p>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -222,6 +342,33 @@ function Home() {
             </p>
             <Link className="button button-light" to="/na-rua">
               Conheça o espaço <ArrowUpRight size={18} />
+            </Link>
+          </div>
+        </section>
+        <section className="home-service section-shell" aria-labelledby="service-heading">
+          <div className="home-service-heading">
+            <span className="eyebrow">ANTES DE ESCOLHER</span>
+            <h2 id="service-heading">O que você precisa <em>saber.</em></h2>
+            <p>Informações para explorar a coleção com clareza. A operação de vendas ainda está em preparação.</p>
+          </div>
+          <div className="home-service-grid">
+            <Link to="/guia-de-medidas" className="home-service-item">
+              <span>01 / TAMANHOS</span>
+              <h3>Qual é o meu caimento?</h3>
+              <p>Como medir sua camiseta e onde consultar orientações de tamanho.</p>
+              <ArrowUpRight size={22} />
+            </Link>
+            <Link to="/entrega-e-trocas" className="home-service-item">
+              <span>02 / INFORMAÇÕES DE COMPRA</span>
+              <h3>Entrega e trocas.</h3>
+              <p>Veja o que já está definido e o que será divulgado antes da abertura.</p>
+              <ArrowUpRight size={22} />
+            </Link>
+            <Link to="/contato" className="home-service-item">
+              <span>03 / RUVOR</span>
+              <h3>Entre em contato.</h3>
+              <p>Acompanhe a preparação dos canais oficiais de atendimento.</p>
+              <ArrowUpRight size={22} />
             </Link>
           </div>
         </section>

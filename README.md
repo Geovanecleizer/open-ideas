@@ -1,5 +1,11 @@
 # RUVOR — loja virtual em prévia
 
+## Reestruturação da Home — outubro de 2026
+
+Após revisão da página inicial, foram recuperadas três áreas diferentes da vitrine padrão: um **produto em destaque interativo** (peça isolada/no corpo, troca de cores, tamanhos e acesso à PDP), um **tríptico editorial** mostrando detalhe, caimento e cor, e uma **área de informações úteis** com links para medidas, entrega/trocas e contato. Permanecem a Hero, catálogo com filtros, vídeo editorial, shop the look, guia de medidas e comunidade Na Rua. Não retornaram os dois grandes banners repetidos de Homem/Mulher nem a faixa de assinatura “001”.
+
+O conteúdo informa somente o que se conhece nesta prévia. Foto do verso, composição real, medidas finais, frete, prazos, canais de atendimento e pagamento **ainda não estão cadastrados**. Para publicar essa informação será necessário validar os dados das peças físicas e da operação comercial.
+
 Loja editorial de streetwear para a RUVOR, com coleções Homem e Mulher, páginas de produto, busca, filtros, sacola de demonstração, seção interativa “shop the look” e páginas institucionais. O projeto usa TanStack Start e mantém a estrutura compatível com o repositório conectado ao Lovable.
 
 ## Rodar
@@ -45,7 +51,7 @@ Todos os arquivos MP4 devem ficar em `public/media/`. No GitHub, abra a pasta, e
 | Camiseta Core areia | `product-core-sand.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed preta | `product-relaxed-black.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed off-white | `product-relaxed-offwhite.mp4` | `video` da cor e do produto em `src/data/store.ts` |
-| Seção "Feita para se mover" | `ruvor_editorial_candidato.mp4` (fallback: `product-core-sand.mp4`) | `shop.editorialVideo` e `shop.editorialFallbackVideo` em `src/data/store.ts` |
+| Seção "Feita para se mover" | `product-core-sand.mp4` | `shop.editorialVideo` em `src/data/store.ts` |
 
 O banner usa o arquivo mobile em telas de até **700px** quando `heroVideoMobile` estiver definido; sem ele, utiliza o vídeo desktop. Por exemplo, envie `public/media/hero-mobile.mp4` e configure `heroVideoMobile: "/media/hero-mobile.mp4"`. As imagens de pôster permanecem visíveis quando o vídeo não pode ser reproduzido. Prefira MP4 H.264 compactado e imagens que correspondam às peças reais.
 
@@ -82,7 +88,7 @@ As imagens em `public/media/` foram geradas originalmente para esta prévia com 
 
 A Home prioriza a campanha principal, uma faixa animada logo abaixo da navegação, a vitrine de produtos e uma seleção editorial sem repetir banners de Homem e Mulher. As camisetas isoladas aparecem em quatro colunas no computador e duas no celular. O botão + abre uma compra rápida com seleção de cor, tamanho e quantidade; as amostras de cor dos cartões também atualizam foto, nome e link. O manifesto de abertura foi reduzido e a tipografia usa pesos e espaçamentos mais leves.
 
-O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e reproduz automaticamente sem controles manuais. A seção “Feita para se mover” usa `shop.editorialVideo`, definido em `src/data/store.ts`. Ela está preparada para o arquivo `ruvor_editorial_candidato.mp4`; enquanto o arquivo não estiver na pasta, utiliza `shop.editorialFallbackVideo` (`product-core-sand.mp4`). Para publicar a filmagem, envie o arquivo MP4 para `public/media/` no GitHub. Confira previamente a autorização de uso de cenas com terceiros.
+O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e reproduz automaticamente sem controles manuais. A seção “Feita para se mover” usa `shop.editorialVideo`, definido em `src/data/store.ts`, atualmente `product-core-sand.mp4`. Para substituir por uma filmagem própria, envie o arquivo a `public/media/`, confirme a autorização de uso e atualize `editorialVideo`.
 
 Regressões cobertas por testes: autoplay bloqueado, falha de vídeo, buffering, vídeo mobile, ausência de controle manual, movimento reduzido, compra rápida, seleção de tamanho e funcionamento da sacola quando o navegador bloqueia armazenamento local.
 
