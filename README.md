@@ -1,10 +1,10 @@
+# RUVOR — loja virtual em prévia
+
 ## Reestruturação da Home — outubro de 2026
 
 Após revisão da página inicial, foram recuperadas três áreas diferentes da vitrine padrão: um **produto em destaque interativo** (peça isolada/no corpo, troca de cores, tamanhos e acesso à PDP), um **tríptico editorial** mostrando detalhe, caimento e cor, e uma **área de informações úteis** com links para medidas, entrega/trocas e contato. Permanecem a Hero, catálogo com filtros, vídeo editorial, shop the look, guia de medidas e comunidade Na Rua. Não retornaram os dois grandes banners repetidos de Homem/Mulher nem a faixa de assinatura “001”.
 
 O conteúdo informa somente o que se conhece nesta prévia. Foto do verso, composição real, medidas finais, frete, prazos, canais de atendimento e pagamento **ainda não estão cadastrados**. Para publicar essa informação será necessário validar os dados das peças físicas e da operação comercial.
-
-# RUVOR — loja virtual em prévia
 
 Loja editorial de streetwear para a RUVOR, com coleções Homem e Mulher, páginas de produto, busca, filtros, sacola de demonstração, seção interativa “shop the look” e páginas institucionais. O projeto usa TanStack Start e mantém a estrutura compatível com o repositório conectado ao Lovable.
 
