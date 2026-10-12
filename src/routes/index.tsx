@@ -69,6 +69,14 @@ function Home() {
           </p>
         </section>
 
+        <div className="drop-signature" aria-label="Drop 001, edição inaugural RUVOR">
+          <span className="drop-signature__number" aria-hidden="true">001.</span>
+          <div className="drop-signature__copy">
+            <strong>Uma nova forma de ocupar a rua.</strong>
+            <span>EDIÇÃO INAUGURAL / BELO HORIZONTE / 2026</span>
+          </div>
+        </div>
+
         <section
           className="category-section section-shell"
           id="categorias"
