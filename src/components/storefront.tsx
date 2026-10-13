@@ -494,7 +494,7 @@ export function QuickPurchase({
   const { resolved: selectedProduct } = resolveProductColor(product, color);
   return (
     <div className={`quick-purchase ${compact ? "compact" : ""}`}>
-      <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "RUVOR / SELECIONE SUA PEÇA"}</p>
+      {compact && <p className="eyebrow">COMPRA RÁPIDA</p>}
       <h3>{selectedProduct.name}</h3>
       <p className="product-subtitle">{selectedProduct.subtitle}</p>
       <p className="purchase-price">{formatPrice(selectedProduct.price)}</p>
@@ -576,7 +576,7 @@ export function QuickPurchase({
           Adicionar à sacola <ArrowRight size={17} />
         </button>
       </div>
-      <p className="demo-note">Seleção de demonstração. Compra indisponível nesta prévia.</p>
+      <p className="demo-note">Prévia demonstrativa: a sacola não realiza pagamentos.</p>
     </div>
   );
 }

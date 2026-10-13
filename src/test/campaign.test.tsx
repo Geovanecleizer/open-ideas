@@ -1,7 +1,17 @@
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { PromotionCountdown } from "../components/campaign";
+import { CampaignMarquee, PromotionCountdown } from "../components/campaign";
 import { promotion } from "../data/store";
+
+describe("RUVOR moving banner", () => {
+  it("keeps two identical groups for a seamless continuous ticker", () => {
+    const { container } = render(<CampaignMarquee />);
+    const groups = container.querySelectorAll(".campaign-marquee-group");
+    expect(groups).toHaveLength(2);
+    expect(groups[0].textContent).toBe(groups[1].textContent);
+    expect(screen.getByLabelText(/PRETO WASHED/)).toBeInTheDocument();
+  });
+});
 
 describe("Promotion countdown", () => {
   it("does not advertise an offer that has not been configured", () => {

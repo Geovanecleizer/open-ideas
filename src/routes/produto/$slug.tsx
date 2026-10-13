@@ -21,6 +21,8 @@ function ProductPage() {
   const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("front");
   const featuresRef = useRef<HTMLDivElement>(null);
   const relatedRef = useRef<HTMLDivElement>(null);
+  const buyPanelRef = useRef<HTMLDivElement>(null);
+  const [buyPanelVisible, setBuyPanelVisible] = useState(false);
   const moveFeatures = (direction: -1 | 1) => {
     const track = featuresRef.current;
     if (!track) return;
@@ -31,6 +33,18 @@ function ProductPage() {
     if (!track) return;
     track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: "smooth" });
   };
+
+  // No celular a chamada fixa desaparece quando as opções de compra estão visíveis.
+  useEffect(() => {
+    const panel = buyPanelRef.current;
+    if (!panel || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setBuyPanelVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0.15 },
+    );
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [product]);
 
   // A mesma rota pode permanecer montada durante a navegação entre camisetas.
   useEffect(() => {
@@ -185,10 +199,9 @@ function ProductPage() {
                 </button>
               ))}
             </div>
-            <p className="product-gallery-caption">Imagens ilustrativas da coleção. Confira o produto físico antes da venda.</p>
           </div>
 
-          <div className="product-buy" id="opcoes-produto">
+          <div className="product-buy" id="opcoes-produto" ref={buyPanelRef}>
             <Link className="product-back-link" to={product.audience === "mulher" ? "/mulher" : "/homem"}>
               <ArrowLeft size={15} /> Voltar à coleção
             </Link>
@@ -201,11 +214,6 @@ function ProductPage() {
                 setSelectedView("front");
               }}
             />
-            <div className="product-trust-row" aria-label="Informações da prévia">
-              <span>Modelagem ampla</span>
-              <span>Guia de medidas</span>
-              <span>Prévia da coleção</span>
-            </div>
             <div className="product-accordions">
               <details open>
                 <summary>Descrição da peça</summary>
@@ -296,62 +304,15 @@ function ProductPage() {
           </div>
         </section>
 
-        <section className="complete-look section-shell" aria-labelledby="complete-look-heading">
-          <div className="complete-look-heading">
-            <span className="eyebrow">CURADORIA RUVOR</span>
-            <h2 id="complete-look-heading">Complete seu <em>look.</em></h2>
-            <p>Comece pela sua camiseta favorita e explore outras cores e modelagens da coleção.</p>
-          </div>
-          <div className="complete-look-layout">
-            <Link
-              className="complete-look-feature"
-              to="/produto/$slug"
-              params={{ slug: activeProduct.slug }}
-              aria-label={`Ver ${activeProduct.name}, a peça principal`}
-            >
-              <div className="complete-look-feature-image">
-                <img src={front} alt={`Camiseta ${activeProduct.name} na cor ${activeColor.name}`} loading="lazy" />
-                <span>PEÇA PRINCIPAL</span>
-              </div>
-              <div className="complete-look-product-info">
-                <div><strong>{activeProduct.name}</strong><span>{activeColor.name}</span></div>
-                <b>{formatPrice(activeProduct.price)}</b>
-              </div>
-            </Link>
-            <div className="complete-look-options">
-              {products.filter((entry) => entry.id !== activeProduct.id).map((entry) => (
-                <Link
-                  key={entry.id}
-                  to="/produto/$slug"
-                  params={{ slug: entry.slug }}
-                  className="complete-look-option"
-                  aria-label={`Conhecer ${entry.name}`}
-                >
-                  <div className="complete-look-option-photo">
-                    <img src={entry.packshot} alt={`${entry.name} isolada`} loading="lazy" />
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </div>
-                  <div className="complete-look-product-info">
-                    <div><strong>{entry.name}</strong><span>{entry.subtitle}</span></div>
-                    <b>{formatPrice(entry.price)}</b>
-                  </div>
-                </Link>
-              ))}
-              <div className="complete-look-note">
-                <span className="eyebrow">ENCONTRE SEU CAIMENTO</span>
-                <p>Por enquanto, a coleção reúne camisetas. Outras peças serão apresentadas quando estiverem disponíveis.</p>
-                <Link to="/guia-de-medidas" className="arrow-link">Ver guia de medidas <ArrowRight size={16}/></Link>
-              </div>
+        {!buyPanelVisible && (
+          <div className="product-mobile-action">
+            <div>
+              <span>{activeProduct.name}</span>
+              <strong>{formatPrice(activeProduct.price)}</strong>
             </div>
+            <a href="#opcoes-produto">Escolher tamanho <ArrowRight size={16} /></a>
           </div>
-        </section>
-        <div className="product-mobile-action">
-          <div>
-            <span>{activeProduct.name}</span>
-            <strong>{formatPrice(activeProduct.price)}</strong>
-          </div>
-          <a href="#opcoes-produto">Escolher tamanho <ArrowRight size={16} /></a>
-        </div>
+        )}
       </main>
       <Footer />
     </>

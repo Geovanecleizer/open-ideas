@@ -206,7 +206,11 @@ function Home() {
 
         <section className="street-section">
           <div className="street-image">
-            <img src="/media/look-city.webp" alt="Streetwear em cenário urbano" loading="lazy" />
+            <img
+              src="/media/collection-man-editorial.webp"
+              alt="Editorial de camiseta preta em composição urbana"
+              loading="lazy"
+            />
           </div>
           <div className="street-content">
             <span className="eyebrow light">RUVOR / NA RUA</span>
