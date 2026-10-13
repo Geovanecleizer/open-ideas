@@ -31,13 +31,13 @@ function Home() {
           />
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
+            <span className="eyebrow light">BELO HORIZONTE — EST. 2026</span>
             <h1>
-              Forma livre.
+              Vestir é
               <br />
-              <em>Presença real.</em>
+              <em>se expressar.</em>
             </h1>
-            <p>O que você veste acompanha o seu movimento.</p>
+            <p>Uma coleção de essenciais para quem faz seu próprio caminho.</p>
             <div className="hero-links">
               <a href="#colecao" className="button button-light">
                 Explorar coleção <ArrowUpRight size={17} />
@@ -48,7 +48,7 @@ function Home() {
             </div>
           </div>
           <ScrollCue />
-          <span className="hero-counter">RUVOR / ESSENCIAIS PARA VIVER A RUA</span>
+          <span className="hero-counter">RUVOR / DROP 001</span>
         </section>
 
         <section
