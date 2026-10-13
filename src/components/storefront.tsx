@@ -44,12 +44,6 @@ export function Header() {
 
   return (
     <>
-      <div className="preview-bar" role="status">
-        <span className="preview-bar__dot" aria-hidden="true" />
-        <span>RUVOR STUDIO · BELO HORIZONTE</span>
-        <span className="preview-bar__divider" aria-hidden="true">✳</span>
-        <span>UMA NOVA FORMA DE VESTIR O DIA</span>
-      </div>
       <PromotionCountdown />
       <header className="site-header">
         <button
