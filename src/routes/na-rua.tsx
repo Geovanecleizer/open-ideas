@@ -2,7 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Header } from "../components/storefront";
 import { CommunityGallery } from "../components/street-lookbook";
 
-export const Route = createFileRoute("/na-rua")({ component: CommunityPage });
+export const Route = createFileRoute("/na-rua")({
+  component: CommunityPage,
+  head: () => ({
+    meta: [
+      { title: "Na Rua — Comunidade RUVOR" },
+      { name: "description", content: "Conheça o espaço Na Rua da RUVOR, com uma prévia da galeria de looks e futuras marcações de clientes autorizadas." },
+    ],
+  }),
+});
 
 function CommunityPage() {
   return (
