@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { products, shop } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
 import { MotionMedia } from "../components/motion-media";
+import { SocialShopSection } from "../components/social-shop";
 import { StreetLookbook } from "../components/street-lookbook";
 import { FeaturedCoreSection } from "../components/featured-core";
 
@@ -11,12 +12,16 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   const [audience, setAudience] = useState<"todos" | "homem" | "mulher">("todos");
-  const [look, setLook] = useState(0);
-  const activeLookProduct = look === 0 ? products[0] : products[2]!;
-  const shown = products.filter(
+  // Only four visual representatives belong on the Home.
+  // All products and conceptual colour studies remain available through the collection pages.
+  const homeSelection = products.filter((product) =>
+    ["rv-001", "rv-002", "rv-003", "rv-004"].includes(product.id),
+  );
+  const shown = homeSelection.filter(
     (product) =>
       audience === "todos" ||
-      product.audience === "unissex" || product.audience === audience,
+      product.audience === "unissex" ||
+      product.audience === audience,
   );
   return (
     <>
@@ -92,121 +97,18 @@ function Home() {
               <ProductCard product={product} index={index} key={product.id} />
             ))}
           </div>
+          <div className="collection-more">
+            <p>Uma seleção enxuta para conhecer a proposta. As demais cores continuam nas coleções.</p>
+            <div>
+              <Link to="/homem">Explorar Homem <ArrowUpRight size={15} /></Link>
+              <Link to="/mulher">Explorar Mulher <ArrowUpRight size={15} /></Link>
+            </div>
+          </div>
         </section>
 
         <FeaturedCoreSection />
 
-        <section className="editorial">
-          <div className="editorial-photo">
-            <MotionMedia
-              src={shop.editorialVideo}
-              poster={shop.editorialPoster}
-              alt="Camiseta areia em movimento"
-            />
-            <span>FORMAS PARA O DIA A DIA · 01</span>
-          </div>
-          <div className="editorial-copy">
-            <span className="eyebrow">ALÉM DO BÁSICO</span>
-            <h2>
-              Feita para
-              <br />
-              <em>se mover.</em>
-            </h2>
-            <p>
-              O básico tem força quando o corte, a cor e o jeito de usar fazem sentido. Uma coleção
-              inicial enxuta para construir muitas combinações.
-            </p>
-            <Link className="arrow-link" to="/sobre">
-              Conheça a RUVOR <ArrowUpRight size={18} />
-            </Link>
-            <img
-              src="/media/detail-collar.webp"
-              alt="Detalhe editorial de gola e tecido"
-              loading="lazy"
-            />
-          </div>
-        </section>
-
-        <section className="look-section section-shell">
-          <div className="section-title-row">
-            <div>
-              <span className="eyebrow">COMBINE COMO QUISER</span>
-              <h2>
-                O look em <em>movimento.</em>
-              </h2>
-            </div>
-            <p>Toque nos pontos da foto para descobrir cada peça.</p>
-          </div>
-          <div className="look-layout">
-            <div className="look-image">
-              <img
-                src="/media/look-city.webp"
-                alt="Duas pessoas com camisetas preta e off-white em cenário urbano"
-                loading="lazy"
-              />
-              <button
-                className={`hotspot hotspot-one ${look === 0 ? "active" : ""}`}
-                onClick={() => setLook(0)}
-                aria-label="Selecionar camiseta preta"
-              >
-                +
-              </button>
-              <button
-                className={`hotspot hotspot-two ${look === 1 ? "active" : ""}`}
-                onClick={() => setLook(1)}
-                aria-label="Selecionar camiseta off-white"
-              >
-                +
-              </button>
-              <span className="image-caption">RUVOR / IN THE CITY</span>
-            </div>
-            <div className="look-panel">
-              <div className="look-panel-top">
-                <span>LOOK 0{look + 1} / 02</span>
-                <div>
-                  <button onClick={() => setLook((look + 1) % 2)} aria-label="Look anterior">
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button onClick={() => setLook((look + 1) % 2)} aria-label="Próximo look">
-                    <ChevronRight size={18} />
-                  </button>
-                </div>
-              </div>
-              <img
-                src={activeLookProduct.packshot}
-                alt={`Foto de produto: ${activeLookProduct.name}`}
-                loading="lazy"
-              />
-              <div className="look-panel-bottom">
-                <div>
-                  <span>PEÇA DO LOOK</span>
-                  <h3>{activeLookProduct.name}</h3>
-                </div>
-                <Link
-                  to="/produto/$slug"
-                  params={{ slug: activeLookProduct.slug }}
-                  aria-label="Ver peça do look"
-                >
-                  <ArrowUpRight size={24} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="size-banner section-shell">
-          <span className="eyebrow">TUDO NO SEU CAIMENTO</span>
-          <h2>
-            Vista do <em>seu jeito.</em>
-          </h2>
-          <p>
-            Encontre o tamanho ideal antes de decidir. Modelagem, medidas e transparência fazem
-            parte da experiência.
-          </p>
-          <Link className="button button-outline" to="/guia-de-medidas">
-            Ver guia de medidas <ArrowRight size={18} />
-          </Link>
-        </section>
+        <SocialShopSection />
 
         <StreetLookbook />
       </main>
