@@ -15,6 +15,7 @@ import {
   Share2,
 } from "lucide-react";
 import { useState } from "react";
+import { MotionMedia } from "./motion-media";
 import { formatPrice, products } from "../data/store";
 
 // These are RUVOR-owned example creatives, not embedded Instagram posts or published ads.
@@ -23,6 +24,8 @@ const socialLooks = [
   {
     product: products[2]!,
     headline: "O essencial em off-white.",
+    video: "/media/product-relaxed-offwhite.mp4",
+    videoPoster: "/media/catalog-bone-woman.webp",
     pictures: [
       { src: "/media/packshot-relaxed-offwhite.webp", alt: "Camiseta Relaxed RUVOR off-white isolada" },
       { src: "/media/catalog-bone-woman.webp", alt: "Camiseta Relaxed RUVOR off-white no corpo" },
@@ -32,6 +35,8 @@ const socialLooks = [
   {
     product: products[0]!,
     headline: "Essencial em preto washed.",
+    video: "/media/product-core-black.mp4",
+    videoPoster: "/media/catalog-charcoal-man.webp",
     pictures: [
       { src: "/media/packshot-core-black.webp", alt: "Camiseta Core RUVOR preto washed isolada" },
       { src: "/media/catalog-charcoal-man.webp", alt: "Camiseta Core RUVOR preta no corpo" },
@@ -102,10 +107,24 @@ export function SocialShopSection() {
           <span className="eyebrow">RUVOR / SOCIAL COMMERCE</span>
           <h2 id="social-shop-heading">Viu no feed? <em>Encontre aqui.</em></h2>
         </div>
-        <p>Do post ao produto, sem perder o estilo. Acesse a peça que chamou sua atenção.</p>
+        <span className="social-shop-head-note">RUVOR / CAMPANHA DIGITAL 001</span>
       </div>
 
       <div className="social-ig-layout section-shell" data-look={lookIndex}>
+        <div className="social-ig-film" aria-label="Vídeo editorial RUVOR">
+          <MotionMedia
+            key={look.video}
+            src={look.video}
+            poster={look.videoPoster}
+            alt={`Campanha em vídeo para ${product.name}`}
+            className="social-ig-film-media"
+          />
+          <div className="social-ig-film-caption">
+            <span>RUVOR / SOCIAL CAMPAIGN</span>
+            <strong>Do vídeo ao <em>seu estilo.</em></strong>
+            <span>VISUALIZAÇÃO EDITORIAL</span>
+          </div>
+        </div>
         <article className="social-ig-post" aria-label="Prévia de publicação vertical inspirada no Instagram">
           <div className="social-ig-appbar" aria-hidden="true">
             <Camera size={19} strokeWidth={1.7} />
