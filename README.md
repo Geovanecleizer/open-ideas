@@ -27,7 +27,7 @@ As fontes da direção visual são **Archivo** (títulos e wordmark), **Manrope*
 
 Esta versão é uma **prévia navegável**, não uma operação comercial. A sacola funciona localmente no navegador, mas o checkout mostra um aviso e não cobra nada. Os quatro produtos, preços, medidas e imagens demonstram a direção criativa e precisam ser conferidos com as peças físicas. É necessário cadastrar catálogo definitivo, estoque, frete, meios de pagamento, canais de atendimento e políticas comerciais reais.
 
-O banner e cada página de produto já têm vídeos MP4 curtos. São **animações editoriais criadas a partir das imagens**, não filmagens de peças físicas. Substitua-os por filmagens reais nas mesmas rotas ou altere os campos `heroVideoDesktop`, `heroVideoMobile` e `video` de cada produto em `src/data/store.ts`. A galeria mostra o vídeo antes das fotos, e os cards exibem o vídeo ao passar o cursor.
+O banner e cada página de produto já têm vídeos MP4 curtos. São **animações editoriais criadas a partir das imagens**, não filmagens de peças físicas. Substitua-os por filmagens reais nas mesmas rotas ou altere os campos `heroVideoDesktop`, `heroVideoMobile` e `video` de cada produto em `src/data/store.ts`. A galeria inclui o vídeo como uma das vistas e os cards exibem a foto da peça no corpo ao passar o cursor, preservando o packshot como imagem principal.
 
 A faixa de texto em movimento está ativa. O contador de oferta fica oculto até existir uma promoção verdadeira: preencha `promotion.label` e `promotion.endsAt` (data e hora com fuso, por exemplo `-03:00`) e marque `promotion.enabled: true` em `src/data/store.ts`. Ele desaparece automaticamente ao chegar ao prazo; não há desconto ou urgência fictícia.
 
@@ -89,3 +89,10 @@ Regressões cobertas por testes: autoplay bloqueado, falha de vídeo, buffering,
 ## Referências criativas
 
 O projeto combina uma abertura editorial forte, catálogo em fundo neutro, seleção de looks por pontos clicáveis, bloco para vídeo na página de produto e espaço futuro para fotos reais da comunidade. A composição e as imagens são próprias da RUVOR; não reproduzem os sites de referência.
+
+
+## Experiência de compra editorial V3
+
+A página de produto compartilhada entre Homem, Mulher e Unissex oferece vista de frente/verso quando houver fotos reais, vista da peça no corpo, vídeo, miniaturas, seleção de tamanho e cor, seções detalhadas, características em carrossel, recomendações horizontais e um quadro **Complete seu look**. Como o catálogo demonstrativo contém apenas camisetas, o quadro exibe combinações de cores/modelagens, sem inventar calças ou acessórios.
+
+Nos cards da Home e das coleções, o packshot muda para uma fotografia com modelo ao passar o mouse (ou focar com teclado). Essa foto vem de `product.colors[].image`; a peça isolada vem de `product.packshot`. Em celulares, a foto do produto continua visível sem exigir hover. A faixa sob o menu corre continuamente da esquerda para a direita, exceto quando o visitante prefere movimento reduzido.
