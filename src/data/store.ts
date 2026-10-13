@@ -7,9 +7,8 @@ export const shop = {
   heroVideoDesktop: "/media/hero-motion.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
-  // Troque os dois caminhos abaixo por vídeos próprios da RUVOR em public/media.
-  editorialVideo: "/media/ruvor_editorial_candidato.mp4",
-  editorialFallbackVideo: "/media/product-core-sand.mp4",
+  // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
+  editorialVideo: "/media/product-core-sand.mp4",
   editorialPoster: "/media/catalog-sand-man.webp",
 } as const;
 
