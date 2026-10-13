@@ -280,15 +280,14 @@ export function CartDrawer() {
             <ShoppingBag size={42} strokeWidth={1.2} />
             <h3>Sua sacola está vazia.</h3>
             <p>Encontre a peça que vai com você.</p>
-            <button
+            <Link
               className="button button-dark"
-              onClick={() => {
-                setIsOpen(false);
-                document.getElementById("colecao")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              to="/"
+              hash="colecao"
+              onClick={() => setIsOpen(false)}
             >
               Explorar coleção <ArrowRight size={17} />
-            </button>
+            </Link>
           </div>
         )}
       </aside>
@@ -344,8 +343,20 @@ export function Footer() {
   );
 }
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
-  const [color, setColor] = useState(product.colors[0].name);
+export function ProductCard({
+  product,
+  index = 0,
+  initialColor,
+}: {
+  product: Product;
+  index?: number;
+  initialColor?: string;
+}) {
+  const [color, setColor] = useState(
+    initialColor && product.colors.some((option) => option.name === initialColor)
+      ? initialColor
+      : product.colors[0].name,
+  );
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
   const dialog = useRef<HTMLDialogElement>(null);
