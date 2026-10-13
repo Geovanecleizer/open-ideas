@@ -73,6 +73,25 @@ describe("Catalog quick purchase", () => {
     ]);
   });
 
+  it("keeps the selected variant consistent throughout quick purchase", () => {
+    render(<StoreFixture />);
+    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: "Camiseta Core" })).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cor Areia" }));
+    expect(within(dialog).getByRole("heading", { name: "Camiseta Core Areia" })).toBeInTheDocument();
+    expect(within(dialog).getByText("Oversized · areia")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Cor Areia" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(within(dialog).getByRole("button", { name: /^G$/ }));
+    expect(within(dialog).getByRole("button", { name: /^G$/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(within(dialog).getByRole("button", { name: /Adicionar à sacola/ }));
+    expect(JSON.parse(screen.getByTestId("cart").textContent!)).toEqual([
+      expect.objectContaining({ productId: "rv-002", color: "Areia", size: "G" }),
+    ]);
+  });
+
   it("shows an on-model photo on hover and changes it with the selected color", () => {
     const { container } = render(<StoreFixture />);
     const card = container.querySelector(".product-card")!;
