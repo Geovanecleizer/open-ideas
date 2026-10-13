@@ -352,7 +352,6 @@ export function Footer() {
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const [color, setColor] = useState(product.colors[0].name);
-  const [videoReady, setVideoReady] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -377,43 +376,27 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           params={{ slug: active.slug }}
           className="product-card-image"
           aria-label={`Ver ${active.name}`}
-          onMouseEnter={(event) => {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            void event.currentTarget
-              .querySelector("video")
-              ?.play()
-              .catch(() => undefined);
-          }}
-          onMouseLeave={(event) => {
-            event.currentTarget.querySelector("video")?.pause();
-            setVideoReady(false);
-          }}
         >
           <img
+            className="product-card-packshot"
             src={active.packshot}
-            alt={`${active.name}, peça isolada em fundo cinza`}
+            alt={`${active.name}, peça isolada`}
             loading={index < 4 ? "eager" : "lazy"}
             width={900}
             height={1200}
           />
-          {active.video && (
-            <video
-              key={active.video}
-              className={`product-card-video ${videoReady ? "is-playing" : ""}`}
-              src={active.video}
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden="true"
-              tabIndex={-1}
-              onPlaying={() => setVideoReady(true)}
-              onError={() => setVideoReady(false)}
-            />
-          )}
+          <img
+            className="product-card-model"
+            src={active.colors.find((item) => item.name === color)?.image ?? active.colors[0].image}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            width={900}
+            height={1200}
+          />
           <span className="product-badge">{product.audience === "unissex" ? "UNISSEX" : "RELAXED"}</span>
-          <span className="product-motion-hint">
-            Ver no corpo <ArrowRight size={13} />
+          <span className="product-motion-hint" aria-hidden="true">
+            Veja no corpo <ArrowRight size={13} />
           </span>
         </Link>
         <button
@@ -445,7 +428,6 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             aria-pressed={color === item.name}
             onClick={() => {
               setColor(item.name);
-              setVideoReady(false);
             }}
           >
             <span style={{ backgroundColor: item.hex }} />

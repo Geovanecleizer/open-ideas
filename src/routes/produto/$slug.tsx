@@ -20,6 +20,12 @@ function ProductPage() {
   const [selectedColor, setSelectedColor] = useState(product?.colors[0].name ?? "");
   const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("duo");
   const featuresRef = useRef<HTMLDivElement>(null);
+  const relatedRef = useRef<HTMLDivElement>(null);
+  const moveRelated = (direction: -1 | 1) => {
+    const track = relatedRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: "smooth" });
+  };
 
   // A mesma rota pode permanecer montada durante a navegação entre camisetas.
   useEffect(() => {
@@ -209,8 +215,8 @@ function ProductPage() {
         <section className="product-highlights section-shell" aria-labelledby="highlights-heading">
           <div className="product-highlights-head">
             <div>
-              <span className="eyebrow">A PEÇA EM DETALHE</span>
-              <h2 id="highlights-heading">Mais de perto<span>.</span></h2>
+              <span className="eyebrow">TECIDO, CAIMENTO E ACABAMENTO</span>
+              <h2 id="highlights-heading">Principais <em>características.</em></h2>
             </div>
             <div className="product-highlights-arrows">
               <button
@@ -247,16 +253,83 @@ function ProductPage() {
           </div>
         </section>
 
-        <section className="related section-shell">
-          <span className="eyebrow">PARA COMBINAR</span>
-          <h2>Continue <em>explorando.</em></h2>
-          <div className="product-grid">
+        <section className="related related-carousel section-shell" aria-labelledby="related-heading">
+          <div className="related-heading">
+            <div>
+              <span className="eyebrow">SUA PRÓXIMA ESCOLHA</span>
+              <h2 id="related-heading">Você também pode <em>gostar.</em></h2>
+            </div>
+            <div className="related-controls">
+              <button
+                type="button"
+                aria-label="Produtos anteriores"
+                onClick={() => moveRelated(-1)}
+              ><ChevronLeft size={20} /></button>
+              <button
+                type="button"
+                aria-label="Próximos produtos"
+                onClick={() => moveRelated(1)}
+              ><ChevronRight size={20} /></button>
+            </div>
+          </div>
+          <div className="related-track" ref={relatedRef}>
             {products
               .filter((entry) => entry.id !== activeProduct.id)
-              .slice(0, 3)
               .map((entry, index) => (
-                <ProductCard key={entry.id} product={entry} index={index} />
+                <div className="related-slide" key={entry.id}>
+                  <ProductCard product={entry} index={index} />
+                </div>
               ))}
+          </div>
+        </section>
+
+        <section className="complete-look section-shell" aria-labelledby="complete-look-heading">
+          <div className="complete-look-heading">
+            <span className="eyebrow">CURADORIA RUVOR</span>
+            <h2 id="complete-look-heading">Complete seu <em>look.</em></h2>
+            <p>Comece pela sua camiseta favorita e explore outras cores e modelagens da coleção.</p>
+          </div>
+          <div className="complete-look-layout">
+            <Link
+              className="complete-look-feature"
+              to="/produto/$slug"
+              params={{ slug: activeProduct.slug }}
+              aria-label={`Ver ${activeProduct.name}, a peça principal`}
+            >
+              <div className="complete-look-feature-image">
+                <img src={front} alt={`Camiseta ${activeProduct.name} na cor ${activeColor.name}`} loading="lazy" />
+                <span>PEÇA PRINCIPAL</span>
+              </div>
+              <div className="complete-look-product-info">
+                <div><strong>{activeProduct.name}</strong><span>{activeColor.name}</span></div>
+                <b>{formatPrice(activeProduct.price)}</b>
+              </div>
+            </Link>
+            <div className="complete-look-options">
+              {products.filter((entry) => entry.id !== activeProduct.id).map((entry) => (
+                <Link
+                  key={entry.id}
+                  to="/produto/$slug"
+                  params={{ slug: entry.slug }}
+                  className="complete-look-option"
+                  aria-label={`Conhecer ${entry.name}`}
+                >
+                  <div className="complete-look-option-photo">
+                    <img src={entry.packshot} alt={`${entry.name} isolada`} loading="lazy" />
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </div>
+                  <div className="complete-look-product-info">
+                    <div><strong>{entry.name}</strong><span>{entry.subtitle}</span></div>
+                    <b>{formatPrice(entry.price)}</b>
+                  </div>
+                </Link>
+              ))}
+              <div className="complete-look-note">
+                <span className="eyebrow">ENCONTRE SEU CAIMENTO</span>
+                <p>Por enquanto, a coleção reúne camisetas. Outras peças serão apresentadas quando estiverem disponíveis.</p>
+                <Link to="/guia-de-medidas" className="arrow-link">Ver guia de medidas <ArrowRight size={16}/></Link>
+              </div>
+            </div>
           </div>
         </section>
         <div className="product-mobile-action">
