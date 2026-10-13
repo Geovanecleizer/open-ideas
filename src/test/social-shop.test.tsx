@@ -153,9 +153,9 @@ describe("Point section and lighter Home", () => {
   it("renders the wide promotional film with a real video and poster fallback", () => {
     const { container } = render(<VideoCampaignBanner />);
     const video = container.querySelector(".video-campaign-banner video");
-    expect(video).toHaveAttribute("autoplay");
-    expect(video).toHaveAttribute("muted");
-    expect(video).toHaveAttribute("loop");
+    expect(video).toHaveProperty("autoplay", true);
+    expect(video).toHaveProperty("muted", true);
+    expect(video).toHaveProperty("loop", true);
     expect(video).toHaveAttribute("src", "/media/product-core-sand.mp4");
     expect(container.querySelector(".video-campaign-banner img")).toHaveAttribute(
       "src", "/media/catalog-sand-man.webp",
