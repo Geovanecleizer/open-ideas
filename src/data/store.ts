@@ -288,3 +288,41 @@ export function productGallery(product: Product, selectedColor: string): Product
   ];
   return slides;
 }
+
+/** Filter collection cards by their selected variant, not by the default thumbnail.
+ *  Avoid two cards showing the same resolved colour when the collection contains
+ *  separately listed colour variants of a single cut.
+ */
+export function filteredCollectionProducts(
+  audience: "homem" | "mulher",
+  color: string,
+  size: string,
+  sort: "featured" | "price-asc" | "price-desc",
+): Product[] {
+  const seen = new Set<string>();
+  const matching = audienceProducts(audience).filter((product) => {
+    if (color !== "todas" && !product.colors.some((option) => option.name === color)) {
+      return false;
+    }
+    if (size !== "todos" && !product.sizes.includes(size)) return false;
+    if (color !== "todas") {
+      const variantId = resolveProductColor(product, color).resolved.id;
+      if (seen.has(variantId)) return false;
+      seen.add(variantId);
+    }
+    return true;
+  });
+  if (sort === "price-asc") {
+    return matching.sort(
+      (a, b) =>
+        resolveProductColor(a, color).resolved.price - resolveProductColor(b, color).resolved.price,
+    );
+  }
+  if (sort === "price-desc") {
+    return matching.sort(
+      (a, b) =>
+        resolveProductColor(b, color).resolved.price - resolveProductColor(a, color).resolved.price,
+    );
+  }
+  return matching;
+}
