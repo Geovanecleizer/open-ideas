@@ -229,7 +229,15 @@ export function productGallery(product: Product, selectedColor: string): Product
   const supporting = resolved.images.find(
     (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
   );
+  // Abra a galeria pela foto frontal; mantenha a composição dupla como segunda vista.
   const slides: ProductGalleryItem[] = [
+    {
+      id: "front",
+      kind: "image",
+      label: "Frente",
+      src: front,
+      alt: `Vista frontal de ${resolved.name} na cor ${selectedColor}`,
+    },
     {
       id: "duo",
       kind: "duo",
@@ -240,13 +248,6 @@ export function productGallery(product: Product, selectedColor: string): Product
       alt: back
         ? `Frente e verso de ${resolved.name} na cor ${selectedColor}`
         : `Frente de ${resolved.name} e visualização da peça no corpo`,
-    },
-    {
-      id: "front",
-      kind: "image",
-      label: "Frente",
-      src: front,
-      alt: `Vista frontal de ${resolved.name} na cor ${selectedColor}`,
     },
     ...(back
       ? ([{
