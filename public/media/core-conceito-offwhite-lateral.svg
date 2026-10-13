@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" role="img" aria-label="Estudo ilustrativo Camiseta Core OFF-WHITE — LATERAL">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f4f0"/><stop offset=".5" stop-color="#e7e6e0"/><stop offset="1" stop-color="#eeeae4"/></linearGradient>
+<linearGradient id="fabric" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#f5f0e8"/><stop offset=".25" stop-color="#e8e2d8"/><stop offset=".8" stop-color="#e8e2d8"/><stop offset="1" stop-color="#bcb6ae"/></linearGradient>
+<filter id="drop"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1000" height="1200" fill="url(#bg)"/>
+<circle cx="840" cy="200" r="360" fill="#fff" opacity=".17"/>
+<ellipse cx="500" cy="1001" rx="275" ry="30" fill="#696b67" opacity=".14" filter="url(#drop)"/>
+<g><path d="M463 230 Q510 214 551 230 L595 264 L677 346 L626 422 L578 392 L604 975 Q533 1002 450 973 L433 407 L399 426 L367 337 Z" fill="url(#fabric)" stroke="#bcb6ae" stroke-width="4"/><path d="M476 226 Q524 259 558 230" fill="none" stroke="#bcb6ae" stroke-width="18"/><path d="M474 408 Q483 680 472 964" fill="none" stroke="#f5f0e8" stroke-width="5" opacity=".5" stroke-dasharray="6 8"/><path d="M579 404 Q560 659 589 970" fill="none" stroke="#bcb6ae" stroke-width="3" opacity=".23"/></g>
+<text x="68" y="77" fill="#50544b" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">RUVOR / CONCEITO VISUAL</text>
+<text x="68" y="1125" fill="#666b63" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">OFF-WHITE  /  LATERAL</text>
+<text x="68" y="1157" fill="#777b72" font-family="Arial,sans-serif" font-size="14">SIMULAÇÃO DIGITAL — NÃO É FOTO DA PEÇA FINAL</text>
+</svg>
