@@ -188,7 +188,7 @@ O critério da revisão foi reduzir a repetição visual, especialmente para que
 4. “Do feed para o site”, dois looks editoriais selecionáveis com **Ver peça no site** e compartilhamento nativo do link;
 5. “Na Rua”, área de comunidade ainda identificada como prévia, e rodapé.
 
-Os blocos anteriores “Feita para se mover”, “O look em movimento” e “Vista do seu jeito” foram retirados **somente da Home** porque repetiam demonstrações de produtos, slogans ou links de medidas já presentes no catálogo, na Peça em Destaque e no rodapé. As coleções, produtos, galeria, guia de medidas e comunidade foram preservados.
+Os blocos “Feita para se mover” e “Vista do seu jeito” foram retirados **somente da Home**. A seção **Point / O look em movimento** foi restaurada por ter uma função interativa própria: dois pontos sobre o look abrem as peças correspondentes. As coleções, produtos, galeria, guia de medidas e comunidade foram preservados.
 
 ### Bloco de venda pensado para redes
 
@@ -205,3 +205,13 @@ O arquivo `src/styles.css` continha dois bloqueios conflitantes que tornavam o l
 - “Na Rua” exige fotos autorizadas com prova de uso das peças; as quatro fotos atuais são exemplos rotulados.
 - A inspeção de código e da captura fornecida pelo usuário não substitui um teste real no navegador. Executar `pnpm test`, `pnpm build` e testar a Home em 375px, 768px e 1440px antes de considerar a entrega visual encerrada.
 - Nenhum prompt ou crédito de geração do Lovable foi acionado nesta edição, feita apenas no GitHub.
+
+## Atualização — Point restaurado e criativos para redes (13/10/2026)
+
+**Nome mantido: RUVOR.** A Home preserva quatro cards demonstrativos e a mini PDP, mas agora também inclui **Point / O look em movimento**, com a imagem `look-city.webp` e dois pontos acessíveis que alternam entre Camiseta Core preta e Relaxed off-white. O bloco **“Vista do seu jeito” permanece excluído** por ser repetitivo; o guia de medidas continua disponível nas páginas de produto. A seção “Feita para se mover” também permanece fora da Home.
+
+A seção **“Viu no feed? Encontre aqui.”** agora possui **dois formatos lado a lado em desktop**: um modelo de publicação vertical, com cabeçalho, foto da camiseta, carrossel de três vistas, indicadores, ações, salvar e botão **Ver no site**; e um criativo de catálogo maior, com a mesma camiseta isolada, informações do produto, CTA **Comprar agora**, barra de ações e navegação entre peças. O mobile empilha os cards em uma coluna, com controles adequados para toque. Todas as fotos de produto são mídias RUVOR existentes (`packshot-core-black.webp`, `packshot-relaxed-offwhite.webp` e as fotos complementares). A troca de peça sincroniza os dois exemplos e seus links para a PDP correta.
+
+**Transparência:** a seção é uma **simulação visual criada para o site**, não incorpora a API do Instagram, não utiliza identidade de anúncio realmente patrocinado, nem simula selo de verificação, curtidas ou comentários publicados. Curtir/salvar demonstram estado local; comentar explica que não há publicação real; compartilhar usa o compartilhamento nativo do navegador ou copia o link se disponível. Os botões de compra levam à PDP demonstrativa da RUVOR, sem cobrança.
+
+**Validação pendente:** rodar `pnpm test` e `pnpm build`, além de conferir visualmente em desktop e celular no preview do Lovable. O site continua com catálogo, preços e sacola demonstrativos. A implementação foi realizada exclusivamente pelo GitHub, sem usar créditos de geração do Lovable.
