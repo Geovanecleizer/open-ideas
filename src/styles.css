@@ -4752,3 +4752,342 @@ h3 {
     animation-duration: 23s !important;
   }
 }
+
+
+/* 2026 / HOME SOCIAL & MOTION — intentionally focused: 3 products, social,
+   interactive Point, films, community. Product catalog itself is unchanged. */
+@media (min-width: 901px) {
+  .collection .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.3vw, 22px);
+  }
+}
+.collection .product-card-image {
+  aspect-ratio: 4 / 4.8;
+}
+.collection .collection-more { margin-top: 38px; }
+
+/* Social creatives: close to the reference's deep-blue, translucent mockup.
+   Product photographs, labels and functional links remain RUVOR originals. */
+.social-shop {
+  background: radial-gradient(ellipse at 80% 20%, #29344c 0%, #20283e 45%, #171f32 100%);
+  border: 0;
+  color: #f7f7fb;
+  padding-top: clamp(68px, 7vw, 116px);
+  padding-bottom: clamp(65px, 7vw, 114px);
+}
+.social-shop .social-shop-head {
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+.social-shop .social-shop-head h2 { color: #fff; }
+.social-shop .social-shop-head .eyebrow { color: #aebdd8; }
+.social-shop .social-shop-head > p { color: #bfc8dd; }
+.social-shop .social-ig-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 4.5vw, 76px);
+}
+.social-shop .social-ig-post,
+.social-shop .social-ig-ad {
+  color: #f8f8ff;
+  background: linear-gradient(145deg, #626a7d 0%, #40485f 42%, #2e3753 100%);
+  box-shadow: 0 26px 62px #03091442;
+  border: 1px solid #c5cbe44f;
+}
+.social-shop .social-ig-post {
+  max-width: 515px;
+  width: 100%;
+  justify-self: end;
+  border-radius: 23px;
+}
+.social-shop .social-ig-ad {
+  margin-top: 36px;
+  border-radius: 15px;
+  width: 100%;
+}
+.social-shop .social-ig-appbar {
+  height: 53px;
+  margin: 13px 14px 10px;
+  padding-inline: 17px;
+  border: 1px solid #b9c2d44d;
+  border-radius: 18px;
+  color: #f6f7ff;
+  background: #c0c8df12;
+}
+.social-shop .social-ig-appbar > span { color: #fff; }
+.social-shop .social-ig-profile {
+  min-height: 66px;
+  margin-inline: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #c2c9da45;
+  border-radius: 18px;
+  padding: 9px 14px;
+  background: #bcc4d711;
+}
+.social-shop .social-ig-avatar {
+  background: #3389f0;
+  border-color: #677793;
+  box-shadow: none;
+}
+.social-shop .social-ig-profile-copy strong,
+.social-shop .social-ig-ad-header strong { color: #fff; }
+.social-shop .social-ig-profile-copy small,
+.social-shop .social-ig-ad-header small { color: #c2c8ed; }
+.social-shop .social-ig-post-image {
+  aspect-ratio: 1.04;
+  margin-inline: 18px;
+  border-radius: 27px;
+  border: 1px solid #d7dded5c;
+  background: radial-gradient(circle at 47% 37%, #989fb1 0%, #707b90 54%, #515e78 100%);
+}
+.social-shop .social-ig-post-image img {
+  object-fit: contain;
+  padding: 0;
+  transform: scale(1.18);
+}
+.social-shop .social-ig-ad-visual {
+  aspect-ratio: 1.12;
+  margin-inline: clamp(16px, 2.5vw, 32px);
+  border-radius: 12px;
+  background: radial-gradient(circle at 48% 38%, #949cab 0%, #737e92 65%, #616c83 100%);
+}
+.social-shop .social-ig-ad-visual img {
+  padding: 0;
+  object-fit: contain;
+  transform: scale(1.13);
+}
+.social-shop .social-ig-ad-visual:hover img { transform: scale(1.17); }
+.social-shop .social-ig-layout[data-look="1"] .social-ig-post-image,
+.social-shop .social-ig-layout[data-look="1"] .social-ig-ad-visual {
+  background: radial-gradient(circle at 48% 40%, #c3c7cf, #9098a7 65%, #646e82);
+}
+.social-shop .social-ig-count { background: #111727dc; }
+.social-shop .social-ig-photo-arrows button {
+  background: #ebedf6d9;
+  color: #323c56;
+  box-shadow: 0 3px 12px #10172d35;
+}
+.social-shop .social-ig-actions button,
+.social-shop .social-ig-ad-actionbar button { color: #f5f5ff; }
+.social-shop .social-ig-actions button[aria-pressed="true"],
+.social-shop .social-ig-ad-actionbar button[aria-pressed="true"] { color: #ff9fae; }
+.social-shop .social-ig-dots button::after { background: #aeb6d1; }
+.social-shop .social-ig-dots button.active::after { background: #48a3ff; }
+.social-shop .social-ig-post-copy {
+  padding: 9px 20px 15px;
+}
+.social-shop .social-ig-post-copy p,
+.social-shop .social-ig-price { color: #fff; }
+.social-shop .social-ig-post-copy .social-ig-disclosure { color: #c6cee4; }
+.social-shop .social-ig-post-cta {
+  margin: 0 17px 17px;
+  border-radius: 19px;
+  min-height: 51px;
+  background: #3b94f1;
+  color: #fff;
+  letter-spacing: .02em;
+}
+.social-shop .social-ig-post-cta:hover { background: #247ed6; }
+.social-shop .social-ig-ad-header {
+  min-height: 98px;
+  padding-block: 19px;
+}
+.social-shop .social-ig-ad-product h3 { color: #fff; }
+.social-shop .social-ig-ad-product p { color: #c4cbde; }
+.social-shop .social-ig-ad-cta {
+  background: #f4f5fa;
+  color: #202737;
+  min-height: 49px;
+}
+.social-shop .social-ig-ad-cta:hover { background: #dce6fa; color: #1b2438; }
+.social-shop .social-ig-ad-actionbar {
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 11px;
+  margin-inline: clamp(14px, 2.2vw, 30px);
+  background: #c6d0ed21;
+}
+.social-shop .social-ig-ad-actionbar button:hover { background: #f7f8ff17; }
+.social-shop .social-ig-look-switch > span { color: #bdc8df; }
+.social-shop .social-ig-look-switch button {
+  color: #fff;
+  background: #b7c4df1c;
+  border-color: #e3e9fb55;
+}
+.social-shop .social-ig-look-switch button:hover { background: #d3dcf440; }
+.social-shop .social-ig-feedback { color: #e4eefb; }
+.social-shop .social-shop-footer { align-items: center; }
+.social-shop .social-shop-footer > span { color: #c8d1e4; }
+.social-shop .social-shop-footer a { color: #fff; }
+/* This is a site simulation, not the actual Instagram interface. */
+.social-shop .social-ig-post-image,
+.social-shop .social-ig-ad-visual { isolation: isolate; }
+
+/* Continuous brand ribbons: the same text appears twice, so -50% loops cleanly. */
+.brand-ribbon {
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  border-block: 1px solid #222c2940;
+}
+.brand-ribbon--ink { background: #202b27; color: #f0f0e8; }
+.brand-ribbon--sage { background: #d8e0d2; color: #2a3329; }
+.brand-ribbon-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  flex: 0 0 auto;
+  animation: ruvor-brand-ribbon-left 25s linear infinite !important;
+  animation-duration: 25s !important;
+  will-change: transform;
+}
+.brand-ribbon-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+.brand-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(27px, 3vw, 53px);
+  padding-right: clamp(29px, 3.5vw, 58px);
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: clamp(11px, 1.25vw, 15px);
+  font-weight: 650;
+  letter-spacing: .18em;
+  white-space: nowrap;
+}
+.brand-ribbon-star { font-weight: 400; font-size: 17px; opacity: .6; }
+@keyframes ruvor-brand-ribbon-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Two films after Point add motion without adding another catalog of products. */
+.moving-editorial {
+  background: #f1f1eb;
+  padding-top: clamp(68px, 7vw, 112px);
+  padding-bottom: clamp(70px, 7vw, 115px);
+}
+.moving-editorial-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: clamp(26px, 3vw, 44px);
+}
+.moving-editorial-header h2 {
+  max-width: 950px;
+  margin: 15px 0 0;
+  font-size: clamp(41px, 5.8vw, 85px);
+  font-weight: 550;
+  line-height: .96;
+  letter-spacing: -.066em;
+}
+.moving-editorial-header h2 em { font-weight: 400; }
+.moving-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 9px;
+}
+.moving-editorial-filmstrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, .73fr);
+  gap: clamp(8px, 1.3vw, 22px);
+  padding: 0 clamp(10px, 2.3vw, 36px);
+}
+.moving-editorial-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #b9bbb1;
+  min-height: 360px;
+}
+.moving-editorial-frame--main { aspect-ratio: 1.16; }
+.moving-editorial-frame--secondary { aspect-ratio: .72; }
+.moving-editorial-media { position: absolute; inset: 0; }
+.moving-editorial-media .motion-poster,
+.moving-editorial-media .motion-video { object-fit: cover; }
+.moving-editorial-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, #1216126b);
+  pointer-events: none;
+}
+.moving-editorial-stamp {
+  position: absolute;
+  z-index: 3;
+  color: #fff;
+  bottom: 24px;
+  left: 24px;
+  font-size: 10px;
+  letter-spacing: .18em;
+  font-weight: 700;
+}
+.moving-editorial-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 19px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  color: #657063;
+}
+@media (max-width: 900px) {
+  .social-shop .social-ig-layout { grid-template-columns: 1fr 1fr; gap: 15px; }
+  .social-shop .social-ig-ad { margin-top: 18px; }
+  .social-shop .social-ig-post-image { aspect-ratio: .87; margin-inline: 12px; }
+  .social-shop .social-ig-ad-visual { aspect-ratio: .94; }
+  .moving-editorial-frame { min-height: 300px; }
+}
+@media (max-width: 700px) {
+  .social-shop .social-ig-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+  .social-shop .social-ig-post,
+  .social-shop .social-ig-ad {
+    max-width: 510px;
+    width: 100%;
+    justify-self: center;
+    margin-top: 0;
+  }
+  .social-shop .social-ig-post-image {
+    aspect-ratio: 1.06;
+    margin-inline: 13px;
+  }
+  .social-shop .social-ig-ad-visual { aspect-ratio: 1.12; }
+  .social-shop .social-shop-footer { align-items: flex-start; }
+  .brand-ribbon { min-height: 48px; }
+  .brand-ribbon-track { animation-duration: 19s !important; }
+  .brand-ribbon-item { font-size: 11px; letter-spacing: .13em; }
+  .moving-editorial { padding-block: 63px 75px; }
+  .moving-editorial-header { align-items: start; flex-direction: column; gap: 20px; }
+  .moving-editorial-header h2 { font-size: clamp(37px, 9vw, 57px); }
+  .moving-editorial-filmstrip { grid-template-columns: minmax(0, 1fr); padding-inline: 10px; }
+  .moving-editorial-frame--main { aspect-ratio: 1 / 1.06; min-height: 0; }
+  .moving-editorial-frame--secondary { aspect-ratio: 1 / .76; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Brand letter ribbons mirror the requested always-on campaign ribbon. */
+  .brand-ribbon-track {
+    animation: ruvor-brand-ribbon-left 32s linear infinite !important;
+    animation-duration: 32s !important;
+  }
+  .social-shop .social-ig-ad-visual img { transition: none; }
+}
