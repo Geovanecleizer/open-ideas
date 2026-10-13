@@ -4374,8 +4374,8 @@ h3 {
   display: grid;
   place-items: center;
   flex: none;
-  width: 43px;
-  height: 43px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid #9ea79b;
   border-radius: 50%;
@@ -4525,13 +4525,13 @@ h3 {
   .social-shop-product-visual { aspect-ratio: 1.36; }
   .social-shop-product-bottom { flex-direction: row; align-items: center; }
   .social-shop-cta { min-height: 52px; padding-inline: 13px; }
-  .social-shop-nav button { min-height: 52px; width: 43px; }
+  .social-shop-nav button { min-height: 52px; width: 46px; }
   .social-shop-footer { align-items: start; flex-direction: column; font-size: 11px; }
 }
 @media (max-width: 380px) {
   .social-shop-post-head small { letter-spacing: 0; font-size: 8px; }
   .social-shop-cta { font-size: 10px; letter-spacing: .025em; }
-  .social-shop-nav button { width: 39px; }
+  .social-shop-nav button { width: 44px; }
   .social-shop-product-bottom h3 { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
