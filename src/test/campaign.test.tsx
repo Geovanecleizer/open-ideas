@@ -1,9 +1,18 @@
+import { readFileSync } from "node:fs";
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CampaignMarquee, PromotionCountdown } from "../components/campaign";
 import { promotion } from "../data/store";
 
 describe("RUVOR moving banner", () => {
+  it("scrolls from right to left using the seamless -50% loop", () => {
+    const css = readFileSync("src/styles.css", "utf8");
+    expect(css).toContain("animation-name: ruvor-ticker-left-v6 !important;");
+    expect(css).toMatch(
+      /@keyframes ruvor-ticker-left-v6\s*\{\s*0%\s*\{\s*transform:\s*translate3d\(0, 0, 0\);\s*\}\s*100%\s*\{\s*transform:\s*translate3d\(-50%, 0, 0\);\s*\}/,
+    );
+  });
+
   it("does not show any manual animation control, even with reduced-motion enabled", () => {
     const original = window.matchMedia;
     window.matchMedia = vi.fn().mockImplementation(() => ({
