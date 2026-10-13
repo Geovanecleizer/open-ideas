@@ -1,42 +1,139 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
-import { products, shop } from "../data/store";
+import { products, shop, type Product } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
-import { MotionMedia } from "../components/motion-media";
 import { SocialShopSection } from "../components/social-shop";
 import { LookPointSection } from "../components/look-point";
 import { StreetLookbook } from "../components/street-lookbook";
-import { BrandRibbon, VideoCampaignBanner } from "../components/home-editorial";
 
 export const Route = createFileRoute("/")({ component: Home });
 
+// Editorial looks curated from the existing preview assortment. The same unisex
+// silhouettes can appear in both categories; no extra stock is implied.
+type PreviewLook = { product: Product; color: string };
+const menLooks: PreviewLook[] = [
+  { product: products[0]!, color: "Preto washed" },
+  { product: products[1]!, color: "Areia" },
+  { product: products[2]!, color: "Off-white" },
+  { product: products[3]!, color: "Chumbo" },
+  { product: products[5]!, color: "Preto washed" },
+];
+const womenLooks: PreviewLook[] = [
+  { product: products[4]!, color: "Off-white" },
+  { product: products[5]!, color: "Preto washed" },
+  { product: products[2]!, color: "Off-white" },
+  { product: products[3]!, color: "Chumbo" },
+  { product: products[1]!, color: "Areia" },
+];
+
+function CollectionShelf({
+  title,
+  audience,
+  subtitle,
+  items,
+}: {
+  title: string;
+  audience: "homem" | "mulher";
+  subtitle: string;
+  items: PreviewLook[];
+}) {
+  return (
+    <section
+      className={`home-collection-shelf home-collection-shelf--${audience} section-shell`}
+      aria-labelledby={`home-${audience}-heading`}
+    >
+      <div className="home-shelf-top">
+        <div>
+          <span className="eyebrow">RUVOR / COLEÇÃO EM DESTAQUE</span>
+          <h3 id={`home-${audience}-heading`}>{title}<em>.</em></h3>
+        </div>
+        <div className="home-shelf-aside">
+          <p>{subtitle}</p>
+          <Link to={audience === "homem" ? "/homem" : "/mulher"}>
+            Ver coleção {audience === "homem" ? "masculina" : "feminina"}
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </div>
+      <div className="home-shelf-grid" aria-label={`Cinco looks da seleção ${title}`}>
+        {items.map(({ product, color }, index) => (
+          <ProductCard
+            key={`${audience}-${product.slug}-${color}`}
+            product={product}
+            initialColor={color}
+            index={index}
+          />
+        ))}
+      </div>
+      <p className="home-shelf-caption">
+        Cinco referências visuais da coleção demonstrativa. Cores e imagens não representam estoque confirmado.
+      </p>
+    </section>
+  );
+}
+
+function CollectionInterlude() {
+  return (
+    <section className="home-collection-interlude" aria-label="Manifesto visual da coleção">
+      <div className="home-collection-interlude-copy">
+        <span className="eyebrow">RUVOR / DUAS PERSPECTIVAS</span>
+        <p>O mesmo ritmo.<br /><em>Infinitas formas.</em></p>
+        <span className="home-interlude-detail">CRIADA PARA QUEM VESTE A PRÓPRIA HISTÓRIA.</span>
+      </div>
+      <div className="home-collection-interlude-image">
+        <img
+          src="/media/look-city.webp"
+          loading="lazy"
+          alt="Editorial RUVOR em cenário urbano com duas pessoas"
+          width={1100}
+          height={1200}
+        />
+        <span>RUVOR / BELO HORIZONTE</span>
+      </div>
+    </section>
+  );
+}
+
+function CollaborationBand() {
+  return (
+    <aside className="ruvor-collaboration-band" aria-label="Faixa institucional da RUVOR">
+      <div className="ruvor-collaboration-inner section-shell">
+        <span className="ruvor-collaboration-brand">RUVOR<span>.</span></span>
+        <span>MODA AUTORAL</span>
+        <span>BELO HORIZONTE</span>
+        <span>CULTURA DE RUA</span>
+        <Link to="/sobre">COLABORAÇÕES ABERTAS <ArrowUpRight size={15} /></Link>
+      </div>
+    </aside>
+  );
+}
+
 function Home() {
-  const [audience, setAudience] = useState<"todos" | "homem" | "mulher">("todos");
-  // Three representative products keep the Home editorial rather than repetitive.
-  // All products and conceptual colour studies remain available through the collection pages.
-  const homeSelection = products.filter((product) =>
-    ["rv-001", "rv-002", "rv-003"].includes(product.id),
-  );
-  const shown = homeSelection.filter(
-    (product) =>
-      audience === "todos" ||
-      product.audience === "unissex" ||
-      product.audience === audience,
-  );
   return (
     <>
       <Header />
       <main>
-        <section className="hero" aria-label="Campanha RUVOR">
-          <MotionMedia
-            className="hero-visual"
-            src={shop.heroVideoDesktop}
-            mobileSrc={shop.heroVideoMobile || undefined}
-            poster={shop.heroPoster}
-            alt="Campanha RUVOR em Belo Horizonte"
-            priority
-          />
+        <section className="hero" aria-label="Campanha RUVOR em vídeo">
+          <div className="hero-visual hero-cinema">
+            <img
+              src={shop.heroPoster}
+              className="hero-cinema-poster"
+              alt="Campanha RUVOR em Belo Horizonte"
+              fetchPriority="high"
+            />
+            <video
+              className="hero-cinema-video"
+              src={shop.heroVideoDesktop}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={shop.heroPoster}
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          </div>
           <div className="hero-shade" />
           <div className="hero-content">
             <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
@@ -58,70 +155,35 @@ function Home() {
           <ScrollCue />
         </section>
 
-        <VideoCampaignBanner />
-
-        <section
-          className="collection section-shell"
-          id="colecao"
-          aria-labelledby="collection-heading"
-        >
-          <div className="section-title-row">
+        <div className="home-collections" id="colecao">
+          <div className="home-collection-heading section-shell">
             <div>
-              <span className="eyebrow">ESCOLHA SUA PEÇA</span>
-              <h2 id="collection-heading">Explore a coleção</h2>
+              <span className="eyebrow">ESCOLHA A SUA DIREÇÃO</span>
+              <h2>Explore a <em>coleção.</em></h2>
             </div>
-            <span className="section-note">CAIMENTO LIVRE / CORES ESSENCIAIS</span>
+            <p>Uma prévia de looks para encontrar seu caimento. Os detalhes estão em cada peça.</p>
           </div>
-          <div className="collection-toolbar">
-            <div className="collection-tabs" role="group" aria-label="Filtrar coleção">
-              {(
-                [
-                  ["homem", "Homem"],
-                  ["mulher", "Mulher"],
-                  ["todos", "Todos"],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  aria-pressed={audience === value}
-                  className={audience === value ? "selected" : ""}
-                  onClick={() => setAudience(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <span className="collection-count" aria-live="polite">
-              {shown.length} peças
-            </span>
-          </div>
-          <div className="product-grid" data-count={shown.length}>
-            {shown.map((product, index) => (
-              <ProductCard product={product} index={index} key={product.id} />
-            ))}
-          </div>
-          <div className="collection-more">
-            <p>Três referências da coleção. Explore as demais versões em Homem e Mulher.</p>
-            <div>
-              <Link to="/homem">Explorar Homem <ArrowUpRight size={15} /></Link>
-              <Link to="/mulher">Explorar Mulher <ArrowUpRight size={15} /></Link>
-            </div>
-          </div>
-        </section>
 
-        <BrandRibbon
-          tone="ink"
-          phrases={["RUVOR EM MOVIMENTO", "SEM UNIFORME", "A RUA É O PONTO DE PARTIDA"]}
-        />
+          <CollectionShelf
+            title="Homem"
+            audience="homem"
+            subtitle="Essenciais em tons neutros, caimento livre e atitude urbana."
+            items={menLooks}
+          />
+          <CollectionInterlude />
+          <CollectionShelf
+            title="Mulher"
+            audience="mulher"
+            subtitle="Formas amplas e versáteis para vestir do seu jeito."
+            items={womenLooks}
+          />
+        </div>
+
+        <CollaborationBand />
 
         <SocialShopSection />
 
         <LookPointSection />
-
-        <BrandRibbon
-          tone="sage"
-          phrases={["DENTRO DA RUA", "VOLUME & ATITUDE", "SEU RITMO, SUA HISTÓRIA"]}
-        />
 
         <StreetLookbook />
       </main>
