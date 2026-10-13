@@ -253,3 +253,20 @@ O bloco **Fora do feed. Dentro da rua.** (`MovingEditorial`) foi retirado da Hom
 A versão desktop da seção social divide a largura em três colunas; telas intermediárias usam vídeo à esquerda e os dois criativos empilhados à direita, enquanto o celular apresenta vídeo, post e anúncio na vertical. Os testes estáticos/de interface foram atualizados, mas build e verificação visual em navegador precisam ser executados separadamente.
 
 **Sincronização Lovable:** conforme `AGENTS.md`, commits na branch conectada ao projeto sincronizam com o editor Lovable. Nenhuma geração, chamada à IA ou uso de créditos do Lovable foi feito para esta alteração. Sincronização visual e eventual publicação externa são etapas a verificar, não garantias desta edição via GitHub.
+
+
+## Nova direção visual da Home — 13/10/2026
+
+A Home foi reformulada para **priorizar a Hero em vídeo**, separar **cinco looks de Homem** e **cinco looks de Mulher** (sem alterar estoque nem afirmar que são dez produtos distintos), incluir uma transição editorial entre os dois grupos e trazer a área social à mesma paleta neutra do site.
+
+- **Hero:** agora utiliza diretamente `<video src={shop.heroVideoDesktop} autoPlay muted loop playsInline>` com `campaign-hero.webp` somente como poster/fallback. O clipe `/media/hero-motion.mp4` já existia, mas o antigo `MotionMedia` podia pausar quando havia preferência por redução de movimento. O vídeo agora é a mídia principal da Hero, não o banner abaixo dela. A reprodução automática continua dependente das permissões e configurações de cada navegador.
+- **Removido da Home:** o banner `VideoCampaignBanner` com inscrição RUVOR / 001, bem como as duas faixas animadas secundárias `BrandRibbon`. A faixa superior do cabeçalho foi preservada.
+- **Duas seleções separadas:** uma prateleira **Homem** com 5 looks e outra **Mulher** com 5 looks, usando variantes Core e Relaxed do catálogo de prévia. Os looks são **curadoria visual com alguma sobreposição**, não dez SKUs exclusivos nem comprovação de estoque. Todas as páginas de produto continuam com etiquetas de conceitos quando aplicável.
+- **Transição central:** seção de manifesto “O mesmo ritmo. Infinitas formas.” com fotografia editorial já existente.
+- **Faixa estática institucional:** RUVOR / Moda autoral / Belo Horizonte / Cultura de rua / Colaborações abertas. **Não há logotipos nem alegações de patrocínio da Adidas, Nike ou terceiros**. Patrocinadores só podem ser divulgados depois de parceria confirmada e autorização de uso de marca. O próprio usuário pode apresentar propostas a possíveis empresas parceiras.
+- **Instagram:** foi reformulada `SocialShopSection` com vídeo editorial à esquerda, prévia de publicação no centro e card de catálogo à direita. Retirados o logotipo artificial imitando a palavra Instagram, a aparência de conta verificada e o “patrocinado” não confirmado. Cores agora acompanham o sistema de design: `#F6F5F1` (chumbo claro), `#292E29` (grafite), `#D8DDD2` (sálvia), `#BCA792` (areia). Os cliques de compartilhar e os links de produto estão conectados à prévia. Curtir/salvar são locais, sem alegação de engajamento real.
+- **Responsividade:** cinco produtos em linha no desktop largo, três no tablet e dois no celular; a área social vira duas colunas no tablet e uma no celular.
+- **Point e Na Rua:** mantidos.
+- **Dependências de lançamento:** fotos reais, medidas, preços definitivos, estoque, política de envio, checkout e autorização para posts de clientes ainda são pendências.
+
+**Validação:** GitHub foi a única interface alterada. O `AGENTS.md` informa sincronização de commits conectados com o Lovable, mas a publicação efetiva e o visual no navegador não foram verificados por esta edição. Os testes foram atualizados; ainda é necessário rodar `pnpm test` e `pnpm build` em um ambiente de execução disponível. Nenhum crédito de IA do Lovable foi utilizado.
