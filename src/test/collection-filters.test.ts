@@ -8,11 +8,11 @@ describe("Collection color and size filters", () => {
     expect(resolveProductColor(cards[0]!, "Areia").resolved.slug).toBe("camiseta-core-areia");
   });
 
-  it("shows only one off-white variant in the women's collection", () => {
+  it("shows each available silhouette once in the off-white filter", () => {
     const cards = filteredCollectionProducts("mulher", "Off-white", "todos", "featured");
-    expect(cards).toHaveLength(1);
-    expect(resolveProductColor(cards[0]!, "Off-white").resolved.slug).toBe(
-      "camiseta-relaxed-offwhite",
+    expect(cards).toHaveLength(2);
+    expect(cards.map((product) => resolveProductColor(product, "Off-white").resolved.slug)).toEqual(
+      ["camiseta-core-offwhite", "camiseta-relaxed-offwhite"],
     );
   });
 
@@ -28,8 +28,8 @@ describe("Collection color and size filters", () => {
     const all = filteredCollectionProducts("mulher", "todas", "todos", "featured");
     const ascending = filteredCollectionProducts("mulher", "todas", "todos", "price-asc");
     const unavailable = filteredCollectionProducts("homem", "Areia", "XGG", "featured");
-    expect(all).toHaveLength(4);
-    expect(ascending.map((product) => product.price)).toEqual([139, 139, 149, 149]);
+    expect(all).toHaveLength(6);
+    expect(ascending.map((product) => product.price)).toEqual([139, 139, 149, 149, 149, 149]);
     expect(unavailable).toHaveLength(0);
   });
 });

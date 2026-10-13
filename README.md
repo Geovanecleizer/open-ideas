@@ -151,3 +151,29 @@ Exemplo de entrada futura (**dados abaixo são fictícios apenas para documenta�
 - A galeria social, as informações de medidas, estoque, frete e checkout permanecem demonstrativas enquanto não houver conteúdo e dados reais autorizados. Nenhum perfil social, preço definitivo ou integração de pagamento foi inventado.
 
 Alterações feitas diretamente no GitHub; a sincronização Lovable e os testes de navegador dependem de validação separada. Nenhuma geração do Lovable foi invocada.
+
+
+## Peça em Destaque — Camiseta Core (Home)
+
+A Home tem uma seção de **mini PDP** logo após "Explore a coleção", inspirada na apresentação editorial do vídeo de referência Prestige, sem copiar sua identidade. Inclui galeria grande, miniaturas clicáveis, setas, navegação por teclado, mudança de cor, tamanhos, quantidade, `Adicionar à sacola` e `Ver todos os detalhes` com rota da cor selecionada. Reutiliza a sacola local demonstrativa, que **não realiza pagamentos**.
+
+**Três cores apresentadas:** `Preto washed`, `Off-white`, `Chumbo`. A cor areia continua no catálogo anterior, mas não faz parte da vitrine especial. A Camiseta Core tem agora dois registros **conceituais** adicionais com URLs próprias: `/produto/camiseta-core-offwhite` e `/produto/camiseta-core-chumbo`. Todos os preços continuam ilustrativos, **sem estoque confirmado** para as cores novas.
+
+### Mídias digitais criadas
+
+Foram criados 12 desenhos vetoriais SVG otimizados (sem imagens externas) em `public/media/` para testar composição e troca de ângulos:
+
+- `core-conceito-preto-washed-costas.svg` e `core-conceito-preto-washed-lateral.svg`;
+- `core-conceito-offwhite-{frente,costas,lateral,no-corpo}.svg` e `detail-core-offwhite-concept.svg`;
+- `core-conceito-chumbo-{frente,costas,lateral,no-corpo}.svg` e `detail-core-chumbo-concept.svg`.
+
+**Importante:** os SVGs são **ilustrações conceituais**, não fotografias geradas da peça física, e estão identificados no próprio arquivo e na interface. A foto frontal, o vídeo editorial e a imagem no corpo do preto washed usam a mídia já existente. Para apresentar os produtos como reais, substituir cada SVG por fotografia autorizada do item produzido, com frente, costas, lateral, peça no corpo e close de acabamento. Só configurar `back` em `Product.colors` quando existir fotografia real das costas. Os campos `conceptBack` e `conceptSide` só existem para ângulos provisórios identificados como conceito.
+
+### Evolução para o lançamento
+
+1. Receber fotografias físicas das três cores e validar tecido, composição, tamanhos, caimento e estoque.
+2. Substituir os arquivos ilustrativos por fotografias ou vídeos reais e retirar os rótulos "conceito" quando comprovadamente adequado.
+3. Integrar checkout, estoque, frete, formas de pagamento e políticas finais com dados comerciais reais.
+4. Rodar `pnpm test` e `pnpm build`, além de validar a Home e as páginas de produto no Lovable, em desktop e celular.
+
+A implementação foi feita pelo **GitHub** sem acionar geração, publicação ou créditos do Lovable.

@@ -32,8 +32,8 @@ export type Product = {
   price: number;
   packshot: string;
   colors: [
-    { name: string; hex: string; image: string; video?: string; front?: string; back?: string },
-    ...{ name: string; hex: string; image: string; video?: string; front?: string; back?: string }[],
+    { name: string; hex: string; image: string; video?: string; front?: string; back?: string; conceptBack?: string; conceptSide?: string },
+    ...{ name: string; hex: string; image: string; video?: string; front?: string; back?: string; conceptBack?: string; conceptSide?: string }[],
   ];
   sizes: string[];
   images: [{ src: string; alt: string }, ...{ src: string; alt: string }[]];
@@ -56,12 +56,30 @@ export const products: [Product, ...Product[]] = [
         hex: "#2c2a29",
         image: "/media/catalog-charcoal-man.webp",
         video: "/media/product-core-black.mp4",
+        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
+        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
       },
       {
         name: "Areia",
         hex: "#c8b9a4",
         image: "/media/catalog-sand-man.webp",
         video: "/media/product-core-sand.mp4",
+      },
+      {
+        name: "Off-white",
+        hex: "#ebe6dd",
+        image: "/media/core-conceito-offwhite-no-corpo.svg",
+        front: "/media/core-conceito-offwhite-frente.svg",
+        conceptBack: "/media/core-conceito-offwhite-costas.svg",
+        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
+      },
+      {
+        name: "Chumbo",
+        hex: "#51545a",
+        image: "/media/core-conceito-chumbo-no-corpo.svg",
+        front: "/media/core-conceito-chumbo-frente.svg",
+        conceptBack: "/media/core-conceito-chumbo-costas.svg",
+        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
       },
     ],
     sizes: ["P", "M", "G", "GG"],
@@ -102,6 +120,23 @@ export const products: [Product, ...Product[]] = [
         image: "/media/catalog-charcoal-man.webp",
         video: "/media/product-core-black.mp4",
       },
+
+      {
+        name: "Off-white",
+        hex: "#ebe6dd",
+        image: "/media/core-conceito-offwhite-no-corpo.svg",
+        front: "/media/core-conceito-offwhite-frente.svg",
+        conceptBack: "/media/core-conceito-offwhite-costas.svg",
+        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
+      },
+      {
+        name: "Chumbo",
+        hex: "#51545a",
+        image: "/media/core-conceito-chumbo-no-corpo.svg",
+        front: "/media/core-conceito-chumbo-frente.svg",
+        conceptBack: "/media/core-conceito-chumbo-costas.svg",
+        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
+      },
     ],
     sizes: ["P", "M", "G", "GG"],
     images: [
@@ -111,6 +146,100 @@ export const products: [Product, ...Product[]] = [
     video: "/media/product-core-sand.mp4",
     details:
       "Tom neutro e modelagem solta para uma proposta de uso diário. Imagens, valores e medidas desta prévia são ilustrativos.",
+  },
+  {
+    id: "rv-005",
+    packshot: "/media/core-conceito-offwhite-frente.svg",
+    slug: "camiseta-core-offwhite",
+    name: "Camiseta Core Off-white",
+    subtitle: "Oversized · off-white · visual conceitual",
+    audience: "unissex",
+    price: 149,
+    colors: [
+      {
+        name: "Off-white",
+        hex: "#ebe6dd",
+        image: "/media/core-conceito-offwhite-no-corpo.svg",
+        front: "/media/core-conceito-offwhite-frente.svg",
+        conceptBack: "/media/core-conceito-offwhite-costas.svg",
+        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
+      },
+      {
+        name: "Preto washed",
+        hex: "#2c2a29",
+        image: "/media/catalog-charcoal-man.webp",
+        video: "/media/product-core-black.mp4",
+        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
+        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
+      },
+      {
+        name: "Areia",
+        hex: "#c8b9a4",
+        image: "/media/catalog-sand-man.webp",
+        video: "/media/product-core-sand.mp4",
+      },
+      {
+        name: "Chumbo",
+        hex: "#51545a",
+        image: "/media/core-conceito-chumbo-no-corpo.svg",
+        front: "/media/core-conceito-chumbo-frente.svg",
+        conceptBack: "/media/core-conceito-chumbo-costas.svg",
+        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
+      },
+    ],
+    sizes: ["P", "M", "G", "GG"],
+    images: [
+      { src: "/media/core-conceito-offwhite-no-corpo.svg", alt: "Simulação ilustrativa de camiseta Core off-white no corpo" },
+      { src: "/media/detail-core-offwhite-concept.svg", alt: "Ilustração conceitual de acabamento e gola em off-white" },
+    ],
+    details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
+  },
+  {
+    id: "rv-006",
+    packshot: "/media/core-conceito-chumbo-frente.svg",
+    slug: "camiseta-core-chumbo",
+    name: "Camiseta Core Chumbo",
+    subtitle: "Oversized · chumbo · visual conceitual",
+    audience: "unissex",
+    price: 149,
+    colors: [
+      {
+        name: "Chumbo",
+        hex: "#51545a",
+        image: "/media/core-conceito-chumbo-no-corpo.svg",
+        front: "/media/core-conceito-chumbo-frente.svg",
+        conceptBack: "/media/core-conceito-chumbo-costas.svg",
+        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
+      },
+      {
+        name: "Preto washed",
+        hex: "#2c2a29",
+        image: "/media/catalog-charcoal-man.webp",
+        video: "/media/product-core-black.mp4",
+        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
+        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
+      },
+      {
+        name: "Areia",
+        hex: "#c8b9a4",
+        image: "/media/catalog-sand-man.webp",
+        video: "/media/product-core-sand.mp4",
+      },
+      {
+        name: "Off-white",
+        hex: "#ebe6dd",
+        image: "/media/core-conceito-offwhite-no-corpo.svg",
+        front: "/media/core-conceito-offwhite-frente.svg",
+        conceptBack: "/media/core-conceito-offwhite-costas.svg",
+        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
+      },
+    ],
+    sizes: ["P", "M", "G", "GG"],
+    images: [
+      { src: "/media/core-conceito-chumbo-no-corpo.svg", alt: "Simulação ilustrativa de camiseta Core chumbo no corpo" },
+      { src: "/media/detail-core-chumbo-concept.svg", alt: "Ilustração conceitual de acabamento e gola em chumbo" },
+    ],
+    details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
   },
   {
     id: "rv-003",
@@ -176,6 +305,8 @@ export const products: [Product, ...Product[]] = [
   },
 ];
 
+/** Cores incluídas na seção editorial da Home; sem estoque ou preço definitivo. */
+export const featuredCoreColors = ["Preto washed", "Off-white", "Chumbo"] as const;
 export const featuredProduct = products[0];
 
 export function formatPrice(value: number) {
@@ -205,7 +336,7 @@ export type ProductGalleryItem =
       secondaryLabel: string;
       alt: string;
     }
-  | { id: "front" | "back" | "model" | "detail"; kind: "image"; label: string; src: string; alt: string }
+  | { id: "front" | "back" | "concept-back" | "concept-side" | "model" | "detail"; kind: "image"; label: string; src: string; alt: string }
   | { id: "video"; kind: "video"; label: string; src: string; poster: string; alt: string };
 
 export function resolveProductColor(product: Product, selectedColor: string) {
@@ -227,6 +358,8 @@ export function productGallery(product: Product, selectedColor: string): Product
   const { resolved, color } = resolveProductColor(product, selectedColor);
   const front = color.front ?? resolved.packshot;
   const back = color.back;
+  const conceptBack = color.conceptBack;
+  const conceptSide = color.conceptSide;
   const supporting = resolved.images.find(
     (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
   );
@@ -259,10 +392,28 @@ export function productGallery(product: Product, selectedColor: string): Product
           alt: `Vista traseira de ${resolved.name} na cor ${selectedColor}`,
         }] satisfies ProductGalleryItem[])
       : []),
+    ...(conceptBack
+      ? ([{
+          id: "concept-back" as const,
+          kind: "image" as const,
+          label: "Costas · conceito",
+          src: conceptBack,
+          alt: `Ilustração conceitual do verso de ${resolved.name} na cor ${selectedColor}`,
+        }] satisfies ProductGalleryItem[])
+      : []),
+    ...(conceptSide
+      ? ([{
+          id: "concept-side" as const,
+          kind: "image" as const,
+          label: "Lateral · conceito",
+          src: conceptSide,
+          alt: `Ilustração conceitual da lateral de ${resolved.name} na cor ${selectedColor}`,
+        }] satisfies ProductGalleryItem[])
+      : []),
     {
       id: "model",
       kind: "image",
-      label: "No corpo",
+      label: color.image.includes("-conceito-") ? "No corpo · conceito" : "No corpo",
       src: color.image,
       alt: `Camiseta ${resolved.name} na cor ${selectedColor} no corpo`,
     },

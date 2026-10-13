@@ -398,7 +398,11 @@ export function ProductCard({
             width={900}
             height={1200}
           />
-          <span className="product-badge">{product.audience === "unissex" ? "UNISSEX" : "RELAXED"}</span>
+          <span className="product-badge">
+             {active.packshot.includes("/core-conceito-")
+               ? "CONCEITO"
+               : product.audience === "unissex" ? "UNISSEX" : "RELAXED"}
+           </span>
           <span className="product-motion-hint" aria-hidden="true">
             Veja no corpo <ArrowRight size={13} />
           </span>

@@ -5,6 +5,7 @@ import { products, shop } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
 import { MotionMedia } from "../components/motion-media";
 import { StreetLookbook } from "../components/street-lookbook";
+import { FeaturedCoreSection } from "../components/featured-core";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -92,6 +93,8 @@ function Home() {
             ))}
           </div>
         </section>
+
+        <FeaturedCoreSection />
 
         <section className="editorial">
           <div className="editorial-photo">

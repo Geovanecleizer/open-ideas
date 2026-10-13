@@ -18,7 +18,12 @@ describe("RUVOR product media", () => {
       }
       expect(slides.some((slide) => slide.id === "back")).toBe(false);
       expect(slides.some((slide) => slide.id === "model")).toBe(true);
-      expect(slides.some((slide) => slide.id === "video")).toBe(true);
+      expect(slides.some((slide) => slide.id === "video")).toBe(Boolean(product.colors[0].video || product.video));
+      const hasConcept = product.colors[0].conceptBack || product.colors[0].conceptSide;
+      if (hasConcept) {
+        expect(slides.some((slide) => slide.id === "concept-back")).toBe(true);
+        expect(slides.some((slide) => slide.id === "concept-side")).toBe(true);
+      }
     }
   });
 
