@@ -73,6 +73,24 @@ describe("Catalog quick purchase", () => {
     ]);
   });
 
+  it("shows an on-model photo on hover and changes it with the selected color", () => {
+    const { container } = render(<StoreFixture />);
+    const card = container.querySelector(".product-card")!;
+    expect(card.querySelector(".product-card-packshot")).toHaveAttribute(
+      "src", "/media/packshot-core-black.webp",
+    );
+    expect(card.querySelector(".product-card-model")).toHaveAttribute(
+      "src", "/media/catalog-charcoal-man.webp",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar Areia" }));
+    expect(card.querySelector(".product-card-packshot")).toHaveAttribute(
+      "src", "/media/packshot-core-sand.webp",
+    );
+    expect(card.querySelector(".product-card-model")).toHaveAttribute(
+      "src", "/media/catalog-sand-man.webp",
+    );
+  });
+
   it("keeps the storefront and cart usable when browser storage is blocked", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new DOMException("Blocked", "SecurityError");
