@@ -137,6 +137,11 @@ function ProductPage() {
               <span>VISTAS DA PEÇA</span>
               <span>{activeColor.name}</span>
             </div>
+            {(activeProduct.packshot.includes("/core-conceito-") || slide.id.startsWith("concept-")) && (
+              <p className="product-gallery-caption">
+                Visualização conceitual — não é fotografia da peça física final.
+              </p>
+            )}
             <div
               className={`product-main-media product-main-media--${slide.kind} product-main-media--${slide.id}`}
               aria-label={slide.kind === "duo" ? slide.alt : slide.label}
@@ -170,7 +175,11 @@ function ProductPage() {
                 />
               ) : (
                 <img
-                  className={slide.id === "front" || slide.id === "back" ? "product-photo-contain" : "product-photo-cover"}
+                  className={
+                     slide.id === "front" || slide.id === "back" || slide.id.startsWith("concept-")
+                       ? "product-photo-contain"
+                       : "product-photo-cover"
+                   }
                   src={slide.src}
                   alt={slide.alt}
                 />
