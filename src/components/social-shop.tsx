@@ -21,21 +21,21 @@ import { formatPrice, products } from "../data/store";
 // Existing packshots remain central instead of introducing photos of unrelated shirts.
 const socialLooks = [
   {
-    product: products[0]!,
-    headline: "Essencial em preto washed.",
-    pictures: [
-      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core RUVOR preto washed isolada" },
-      { src: "/media/catalog-charcoal-man.webp", alt: "Camiseta Core RUVOR preta no corpo" },
-      { src: "/media/detail-collar.webp", alt: "Detalhe ilustrativo da gola da camiseta" },
-    ],
-  },
-  {
     product: products[2]!,
     headline: "O essencial em off-white.",
     pictures: [
       { src: "/media/packshot-relaxed-offwhite.webp", alt: "Camiseta Relaxed RUVOR off-white isolada" },
       { src: "/media/catalog-bone-woman.webp", alt: "Camiseta Relaxed RUVOR off-white no corpo" },
       { src: "/media/look-city.webp", alt: "Camiseta RUVOR em composição de rua" },
+    ],
+  },
+  {
+    product: products[0]!,
+    headline: "Essencial em preto washed.",
+    pictures: [
+      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core RUVOR preto washed isolada" },
+      { src: "/media/catalog-charcoal-man.webp", alt: "Camiseta Core RUVOR preta no corpo" },
+      { src: "/media/detail-collar.webp", alt: "Detalhe ilustrativo da gola da camiseta" },
     ],
   },
 ] as const;
@@ -102,10 +102,10 @@ export function SocialShopSection() {
           <span className="eyebrow">RUVOR / SOCIAL COMMERCE</span>
           <h2 id="social-shop-heading">Viu no feed? <em>Encontre aqui.</em></h2>
         </div>
-        <p>Do visual da campanha à peça. Dois formatos inspirados nas redes, um único caminho para o produto.</p>
+        <p>Do post ao produto, sem perder o estilo. Acesse a peça que chamou sua atenção.</p>
       </div>
 
-      <div className="social-ig-layout section-shell">
+      <div className="social-ig-layout section-shell" data-look={lookIndex}>
         <article className="social-ig-post" aria-label="Prévia de publicação vertical inspirada no Instagram">
           <div className="social-ig-appbar" aria-hidden="true">
             <Camera size={19} strokeWidth={1.7} />

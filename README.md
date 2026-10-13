@@ -215,3 +215,24 @@ A seção **“Viu no feed? Encontre aqui.”** agora possui **dois formatos lad
 **Transparência:** a seção é uma **simulação visual criada para o site**, não incorpora a API do Instagram, não utiliza identidade de anúncio realmente patrocinado, nem simula selo de verificação, curtidas ou comentários publicados. Curtir/salvar demonstram estado local; comentar explica que não há publicação real; compartilhar usa o compartilhamento nativo do navegador ou copia o link se disponível. Os botões de compra levam à PDP demonstrativa da RUVOR, sem cobrança.
 
 **Validação pendente:** rodar `pnpm test` e `pnpm build`, além de conferir visualmente em desktop e celular no preview do Lovable. O site continua com catálogo, preços e sacola demonstrativos. A implementação foi realizada exclusivamente pelo GitHub, sem usar créditos de geração do Lovable.
+
+## Home orientada a campanha, vídeo e Instagram — 13/10/2026
+
+A ordem da Home foi simplificada para evitar excesso de camisetas repetidas:
+
+1. **Hero em vídeo** e primeira faixa de mensagens sob o cabeçalho;
+2. **Explore a coleção**, agora com apenas **três peças de referência** (Core Preto, Core Areia e Relaxed Off-white). Não foram excluídos produtos do catálogo completo;
+3. **Faixa contínua** em carvão escuro com textos de posicionamento da marca;
+4. **“Viu no feed? Encontre aqui.”** — dois exemplos de criativos no mesmo ambiente grafite/azulado da referência (modelo de post vertical + catálogo/anúncio horizontal), usando packshots RUVOR, com off-white inicialmente em destaque para melhor contraste. Os botões abrem a página da peça escolhida. A simulação não é uma integração de anúncios reais com Instagram;
+5. **Point / O look em movimento** continua com dois hotspots funcionais sobre a fotografia;
+6. **Editorial de movimento** com dois vídeos curtos já existentes em `public/media/`: `product-core-sand.mp4` e `product-relaxed-black.mp4`. A Hero continua usando `hero-motion.mp4`;
+7. **Segunda faixa contínua** em verde sálvia, antes da seção Na Rua;
+8. **Na Rua** (comunidade em prévia, conteúdo real depende de autorização) e rodapé.
+
+O componente `FeaturedCoreSection` foi **retirado apenas da Home**, conforme pedido. Seus arquivos, páginas de produto, testes e conceitos de cor permanecem no repositório para reutilização futura. Nenhum produto ou mídia foi apagado.
+
+A nova seção `src/components/home-editorial.tsx` centraliza as duas faixas adicionais e o editorial. As faixas duplicam exatamente os grupos de texto, usam `@keyframes ruvor-brand-ribbon-left` e viajam **da direita para a esquerda**. O cabeçalho usa sua faixa anterior. Os vídeos utilizam `MotionMedia` com autoplay silencioso e poster de fallback; podem pausar quando estão fora da tela, em aba oculta ou quando o dispositivo solicita menos movimento.
+
+A experiência desktop mostra os dois exemplos sociais lado a lado e os filmes em duas colunas; no celular, ambos os exemplos e filmes são empilhados para leitura e toque. Foram acrescentados testes de interface e regressão, mas **não foi executado o build, Vitest nem a inspeção no navegador do Lovable nesta sessão**. O checkout permanece demonstrativo e o @ Instagram só deve ser configurado após confirmação do usuário.
+
+Todas as alterações são feitas pelo GitHub, sem acionar créditos de geração do Lovable.
