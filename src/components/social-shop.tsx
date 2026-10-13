@@ -1,34 +1,68 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Instagram, Share2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bookmark,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Clapperboard,
+  Heart,
+  Instagram,
+  MessageCircle,
+  MoreHorizontal,
+  Send,
+  Share2,
+} from "lucide-react";
 import { useState } from "react";
 import { formatPrice, products } from "../data/store";
 
-// Two representative real-media catalog previews. This is a site-owned editorial
-// treatment inspired by social shopping, not an Instagram embed or a fake ad.
+// These are RUVOR-owned example creatives, not embedded Instagram posts or published ads.
+// Existing packshots remain central instead of introducing photos of unrelated shirts.
 const socialLooks = [
   {
-    product: products[0],
-    photo: "/media/catalog-charcoal-man.webp",
-    headline: "O essencial na cidade.",
-    code: "LOOK 01 / PRETO WASHED",
+    product: products[0]!,
+    headline: "Essencial em preto washed.",
+    pictures: [
+      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core RUVOR preto washed isolada" },
+      { src: "/media/catalog-charcoal-man.webp", alt: "Camiseta Core RUVOR preta no corpo" },
+      { src: "/media/detail-collar.webp", alt: "Detalhe ilustrativo da gola da camiseta" },
+    ],
   },
   {
     product: products[2]!,
-    photo: "/media/catalog-bone-woman.webp",
-    headline: "Uma base para combinar.",
-    code: "LOOK 02 / OFF-WHITE",
+    headline: "O essencial em off-white.",
+    pictures: [
+      { src: "/media/packshot-relaxed-offwhite.webp", alt: "Camiseta Relaxed RUVOR off-white isolada" },
+      { src: "/media/catalog-bone-woman.webp", alt: "Camiseta Relaxed RUVOR off-white no corpo" },
+      { src: "/media/look-city.webp", alt: "Camiseta RUVOR em composição de rua" },
+    ],
   },
 ] as const;
 
 export function SocialShopSection() {
-  const [index, setIndex] = useState(0);
+  const [lookIndex, setLookIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
-  const current = socialLooks[index] ?? socialLooks[0];
-  const product = current.product;
+  const [demoMessage, setDemoMessage] = useState("");
 
-  function choose(next: number) {
-    setIndex((next + socialLooks.length) % socialLooks.length);
+  const look = socialLooks[lookIndex] ?? socialLooks[0];
+  const product = look.product;
+  const photo = look.pictures[photoIndex] ?? look.pictures[0];
+
+  function chooseLook(step: -1 | 1) {
+    setLookIndex((current) => (current + step + socialLooks.length) % socialLooks.length);
+    setPhotoIndex(0);
+    setLiked(false);
+    setSaved(false);
     setShareMessage("");
+    setDemoMessage("");
+  }
+
+  function choosePicture(step: -1 | 1) {
+    setPhotoIndex((current) => (current + step + look.pictures.length) % look.pictures.length);
   }
 
   async function shareProduct() {
@@ -39,7 +73,7 @@ export function SocialShopSection() {
         setShareMessage("Link enviado para compartilhamento.");
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
-        setShareMessage("Não foi possível compartilhar. Use Ver peça no site.");
+        setShareMessage("Não foi possível compartilhar. Use Ver no site.");
       }
       return;
     }
@@ -55,76 +89,161 @@ export function SocialShopSection() {
     }
   }
 
+  function explainDemo() {
+    setDemoMessage(
+      "Este é um modelo visual da campanha. Comentários reais só estarão disponíveis em uma publicação oficial.",
+    );
+  }
+
   return (
     <section className="social-shop" aria-labelledby="social-shop-heading">
       <div className="social-shop-head section-shell">
         <div>
-          <span className="eyebrow">RUVOR / DO FEED PARA O SITE</span>
+          <span className="eyebrow">RUVOR / SOCIAL COMMERCE</span>
           <h2 id="social-shop-heading">Viu no feed? <em>Encontre aqui.</em></h2>
         </div>
-        <p>Um caminho direto entre a inspiração nas redes e os detalhes da peça. Sem procurar pelo catálogo inteiro.</p>
+        <p>Do visual da campanha à peça. Dois formatos inspirados nas redes, um único caminho para o produto.</p>
       </div>
-      <div className="social-shop-layout section-shell">
-        <article className="social-shop-post" aria-label="Apresentação editorial em formato de publicação">
-          <div className="social-shop-post-head">
-            <span className="social-shop-avatar">R.</span>
-            <span>
-              <strong>RUVOR STUDIO</strong>
-              <small>EDITORIAL / PRÉVIA DA COLEÇÃO</small>
+
+      <div className="social-ig-layout section-shell">
+        <article className="social-ig-post" aria-label="Prévia de publicação vertical inspirada no Instagram">
+          <div className="social-ig-appbar" aria-hidden="true">
+            <Camera size={19} strokeWidth={1.7} />
+            <span>Instagram</span>
+            <div><Clapperboard size={19} strokeWidth={1.7} /><Send size={19} strokeWidth={1.7} /></div>
+          </div>
+          <div className="social-ig-profile">
+            <span className="social-ig-avatar">R.</span>
+            <span className="social-ig-profile-copy">
+              <strong>RUVOR</strong>
+              <small>PRÉVIA DE CAMPANHA</small>
             </span>
-            <Instagram size={19} aria-hidden="true" />
+            <MoreHorizontal size={22} aria-hidden="true" />
           </div>
-          <div className="social-shop-post-media">
-            <img src={current.photo} alt={`Estudo de look da ${product.name}`} loading="lazy" width={800} height={1000} />
-            <span>{current.code}</span>
-          </div>
-          <div className="social-shop-post-actions">
-            <div>
-              <strong>{current.headline}</strong>
-              <p>Foto editorial da prévia RUVOR. Não representa uma publicação real no Instagram.</p>
+          <div className="social-ig-post-image">
+            <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" width={800} height={1000} />
+            <span className="social-ig-count">{photoIndex + 1}/{look.pictures.length}</span>
+            <div className="social-ig-photo-arrows">
+              <button type="button" onClick={() => choosePicture(-1)} aria-label="Imagem anterior">
+                <ChevronLeft size={20} />
+              </button>
+              <button type="button" onClick={() => choosePicture(1)} aria-label="Próxima imagem">
+                <ChevronRight size={20} />
+              </button>
             </div>
-            <button onClick={shareProduct} type="button" aria-label="Compartilhar link da peça">
-              <Share2 size={19} />
+          </div>
+          <div className="social-ig-actions">
+            <div>
+              <button
+                type="button"
+                aria-label="Curtir prévia"
+                aria-pressed={liked}
+                onClick={() => setLiked((current) => !current)}
+              >
+                <Heart size={23} fill={liked ? "currentColor" : "none"} />
+              </button>
+              <button type="button" aria-label="Sobre comentários" onClick={explainDemo}>
+                <MessageCircle size={23} />
+              </button>
+              <button type="button" aria-label="Compartilhar link da peça" onClick={shareProduct}>
+                <Send size={23} />
+              </button>
+            </div>
+            <div className="social-ig-dots" role="group" aria-label="Escolher imagem da publicação">
+              {look.pictures.map((picture, index) => (
+                <button
+                  type="button"
+                  key={picture.src}
+                  className={index === photoIndex ? "active" : ""}
+                  onClick={() => setPhotoIndex(index)}
+                  aria-label={`Ver imagem ${index + 1}`}
+                  aria-pressed={index === photoIndex}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-label="Salvar nesta prévia"
+              aria-pressed={saved}
+              onClick={() => setSaved((current) => !current)}
+            >
+              <Bookmark size={22} fill={saved ? "currentColor" : "none"} />
             </button>
           </div>
-        </article>
-        <article className="social-shop-product" aria-label="Peça vinculada ao editorial">
-          <div className="social-shop-product-top">
-            <span className="eyebrow">ENCONTRE A PEÇA</span>
-            <span className="social-shop-slide-count">{String(index + 1).padStart(2, "0")} / {String(socialLooks.length).padStart(2, "0")}</span>
+          <div className="social-ig-post-copy">
+            <p><strong>RUVOR</strong> {look.headline}</p>
+            <p className="social-ig-price">{product.name} · {formatPrice(product.price)}</p>
+            <p className="social-ig-disclosure">Modelo visual no site; não é um post publicado no Instagram.</p>
           </div>
           <Link
-            className="social-shop-product-visual"
+            className="social-ig-post-cta"
             to="/produto/$slug"
             params={{ slug: product.slug }}
-            aria-label={`Abrir detalhes de ${product.name}`}
           >
-            <img src={product.packshot} alt={`Imagem isolada de ${product.name}`} loading="lazy" width={800} height={1000} />
-            <span>VER PRODUTO <ArrowUpRight size={16} /></span>
+            Ver no site <ArrowUpRight size={16} />
           </Link>
-          <div className="social-shop-product-bottom">
+        </article>
+
+        <article className="social-ig-ad" aria-label="Prévia de anúncio de catálogo inspirada no Instagram">
+          <div className="social-ig-ad-header">
+            <span className="social-ig-avatar">R.</span>
             <div>
-              <span className="eyebrow">CATÁLOGO DEMONSTRATIVO</span>
+              <strong>RUVOR</strong>
+              <small>PRÉVIA DE ANÚNCIO · NÃO PUBLICADO</small>
+            </div>
+            <Instagram size={23} aria-hidden="true" />
+          </div>
+          <Link
+            className="social-ig-ad-visual"
+            to="/produto/$slug"
+            params={{ slug: product.slug }}
+            aria-label={`Ver camiseta ${product.name} no catálogo RUVOR`}
+          >
+            <img src={product.packshot} alt={`Camiseta RUVOR: ${product.name}`} loading="lazy" width={1000} height={1150} />
+          </Link>
+          <div className="social-ig-ad-product">
+            <div>
               <h3>{product.name}</h3>
-              <p>{product.subtitle}</p>
+              <p>RUVOR · {formatPrice(product.price)}</p>
             </div>
-            <strong>{formatPrice(product.price)}</strong>
-          </div>
-          <div className="social-shop-cta-row">
-            <Link to="/produto/$slug" params={{ slug: product.slug }} className="social-shop-cta">
-              Ver peça no site <ArrowUpRight size={17} />
+            <Link className="social-ig-ad-cta" to="/produto/$slug" params={{ slug: product.slug }}>
+              Comprar agora <ArrowUpRight size={16} />
             </Link>
-            <div className="social-shop-nav" role="group" aria-label="Escolher outro look">
-              <button onClick={() => choose(index - 1)} type="button" aria-label="Look anterior"><ChevronLeft size={19} /></button>
-              <button onClick={() => choose(index + 1)} type="button" aria-label="Próximo look"><ChevronRight size={19} /></button>
+          </div>
+          <div className="social-ig-ad-actionbar">
+            <button type="button" onClick={() => setLiked((current) => !current)} aria-pressed={liked}>
+              <Heart size={18} fill={liked ? "currentColor" : "none"} /> Curtir
+            </button>
+            <button type="button" onClick={explainDemo}>
+              <MessageCircle size={18} /> Comentar
+            </button>
+            <button type="button" onClick={shareProduct}>
+              <Share2 size={18} /> Compartilhar
+            </button>
+          </div>
+          <div className="social-ig-look-switch">
+            <span>EXEMPLOS DE CRIATIVOS RUVOR</span>
+            <div role="group" aria-label="Escolher outra camiseta">
+              <button type="button" onClick={() => chooseLook(-1)} aria-label="Look anterior">
+                <ChevronLeft size={20} />
+              </button>
+              <span>{lookIndex + 1} / {socialLooks.length}</span>
+              <button type="button" onClick={() => chooseLook(1)} aria-label="Próximo look">
+                <ChevronRight size={20} />
+              </button>
             </div>
           </div>
-          <p className="social-shop-sharing-status" role="status">{shareMessage}</p>
         </article>
       </div>
+
+      {(shareMessage || demoMessage) && (
+        <p className="social-ig-feedback section-shell" role="status">
+          {shareMessage || demoMessage}
+        </p>
+      )}
       <div className="social-shop-footer section-shell">
-        <span>Compartilhe um link direto da peça em suas redes.</span>
-        <Link to="/na-rua">Conheça o espaço Na Rua <ArrowRight size={16} /></Link>
+        <span>Prévia ilustrativa para a RUVOR. Não há publicação, anúncio pago ou selo de verificação associados a esses cards.</span>
+        <Link to="/na-rua">Conheça a comunidade <ArrowRight size={16} /></Link>
       </div>
     </section>
   );
