@@ -3718,15 +3718,16 @@ h3 {
 }
 
 
-/* RUVOR / automatic moving strip: no pause control or optional animation switch.
-   Placed after legacy rules to prevent stale reduced-motion overrides. */
+/* RUVOR / continuous right-to-left announcement strip.
+   The last explicit animation overrides older left-to-right rules.
+   Two identical groups ensure the -50% loop returns seamlessly to the start. */
 .campaign-marquee {
   padding: 0;
   height: 43px;
   position: relative;
 }
 .campaign-marquee .campaign-marquee-track {
-  animation-name: ruvor-ticker-right-v5 !important;
+  animation-name: ruvor-ticker-left-v6 !important;
   animation-duration: 21s !important;
   animation-timing-function: linear !important;
   animation-iteration-count: infinite !important;
@@ -3734,9 +3735,9 @@ h3 {
   transform-origin: center;
   will-change: transform;
 }
-@keyframes ruvor-ticker-right-v5 {
-  0% { transform: translate3d(-50%, 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+@keyframes ruvor-ticker-left-v6 {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 @media (max-width: 700px) {
   .campaign-marquee .campaign-marquee-track {
