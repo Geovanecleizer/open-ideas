@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { MotionMedia } from "./motion-media";
 import { featuredCoreColors, featuredProduct, formatPrice, productGallery, resolveProductColor } from "../data/store";
