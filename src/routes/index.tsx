@@ -5,6 +5,7 @@ import { products, shop } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
 import { MotionMedia } from "../components/motion-media";
 import { SocialShopSection } from "../components/social-shop";
+import { LookPointSection } from "../components/look-point";
 import { StreetLookbook } from "../components/street-lookbook";
 import { FeaturedCoreSection } from "../components/featured-core";
 
@@ -107,6 +108,8 @@ function Home() {
         </section>
 
         <FeaturedCoreSection />
+
+        <LookPointSection />
 
         <SocialShopSection />
 
