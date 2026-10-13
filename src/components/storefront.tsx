@@ -355,9 +355,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
   const dialog = useRef<HTMLDialogElement>(null);
-  const active =
-    products.find((item) => item.audience === product.audience && item.colors[0].name === color) ??
-    product;
+  const { resolved: active, color: activeColor } = resolveProductColor(product, color);
 
   useEffect(() => {
     const element = dialog.current;
@@ -387,7 +385,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           />
           <img
             className="product-card-model"
-            src={active.colors.find((item) => item.name === color)?.image ?? active.colors[0].image}
+            src={activeColor.image}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -493,12 +491,13 @@ export function QuickPurchase({
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState("");
   const { addItem } = useCart();
+  const { resolved: selectedProduct } = resolveProductColor(product, color);
   return (
     <div className={`quick-purchase ${compact ? "compact" : ""}`}>
       <p className="eyebrow">{compact ? "COMPRA RÁPIDA" : "RUVOR / SELECIONE SUA PEÇA"}</p>
-      <h3>{product.name}</h3>
-      <p className="product-subtitle">{product.subtitle}</p>
-      <p className="purchase-price">{formatPrice(product.price)}</p>
+      <h3>{selectedProduct.name}</h3>
+      <p className="product-subtitle">{selectedProduct.subtitle}</p>
+      <p className="purchase-price">{formatPrice(selectedProduct.price)}</p>
       {!compact && <p className="purchase-description">{product.details}</p>}
       <div className="selection-group">
         <div className="selection-label">
@@ -513,6 +512,8 @@ export function QuickPurchase({
                 setColor(item.name);
                 onColorChange?.(item.image, item.video);
               }}
+              type="button"
+              aria-pressed={color === item.name}
               aria-label={`Cor ${item.name}`}
               title={item.name}
             >
@@ -531,6 +532,8 @@ export function QuickPurchase({
             <button
               key={item}
               className={size === item ? "selected" : ""}
+              type="button"
+              aria-pressed={size === item}
               onClick={() => {
                 setSize(item);
                 setError("");
@@ -566,7 +569,7 @@ export function QuickPurchase({
               setError("Escolha um tamanho antes de adicionar.");
               return;
             }
-            addItem(resolveProductColor(product, color).resolved.id, color, size, quantity);
+            addItem(selectedProduct.id, color, size, quantity);
             onAdded?.();
           }}
         >
