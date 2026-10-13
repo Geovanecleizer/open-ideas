@@ -31,13 +31,13 @@ function Home() {
           />
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">BELO HORIZONTE — EST. 2026</span>
+            <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
             <h1>
-              Vestir é
+              Seu estilo.
               <br />
-              <em>se expressar.</em>
+              <em>Seu movimento.</em>
             </h1>
-            <p>Uma coleção de essenciais para quem faz seu próprio caminho.</p>
+            <p>Camisetas essenciais para vestir do seu jeito.</p>
             <div className="hero-links">
               <a href="#colecao" className="button button-light">
                 Explorar coleção <ArrowUpRight size={17} />
@@ -48,7 +48,6 @@ function Home() {
             </div>
           </div>
           <ScrollCue />
-          <span className="hero-counter">RUVOR / DROP 001</span>
         </section>
 
         <section
@@ -97,7 +96,6 @@ function Home() {
           <div className="editorial-photo">
             <MotionMedia
               src={shop.editorialVideo}
-              fallbackSrc={shop.editorialFallbackVideo}
               poster={shop.editorialPoster}
               alt="Camiseta areia em movimento"
             />
