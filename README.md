@@ -109,6 +109,35 @@ A faixa de mensagem abaixo do cabeçalho passa da esquerda para a direita e apre
 
 A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança da esquerda para a direita em loop com duas cópias do mesmo texto e uma única animação `ruvor-flow-right-v4`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
 
-## Lookbook editorial de streetwear
+## Na Rua — galeria curada de marcações
 
-No final da Home, a antiga seção estática “Na Rua” foi substituída por um painel de **três fotografias selecionadas pelo usuário**, com uma composição responsiva que vira carrossel horizontal no celular. Imagens em `public/media/street-style-*.webp`; a seção não afirma que as pessoas retratadas são clientes ou que vestem produtos RUVOR, pois as imagens enviadas mostram peças diversas. Substituir por fotos autorizadas de compradores da marca quando disponíveis.
+A **Home** termina com uma prévia visual de **até quatro fotos de pessoas usando RUVOR**, em cards semelhantes a uma galeria de Instagram, exibindo o **@ do perfil**. O link “Ver a comunidade” abre `/na-rua`, que usa a mesma fonte de dados e mostra **todas** as publicações aprovadas, em ordem de data (mais recentes primeiro). No celular, a prévia tem rolagem horizontal; na página completa, as fotos ficam em uma grade responsiva.
+
+**Por enquanto não existem fotos de clientes validadas.** Para demonstrar o layout sem inventar consumidores, a vitrine usa as três referências visuais enviadas pelo usuário (`public/media/street-style-*.webp`) e uma imagem editorial da coleção. Todas estão marcadas **EXEMPLO VISUAL**, exibem o placeholder `@seu_perfil` e incluem aviso de que **as peças mostradas não comprovam uso de RUVOR**. O site não cria marcações reais fictícias.
+
+### Como cadastrar fotos reais com @
+
+1. Guarde a fotografia autorizada em `public/media/` (WebP otimizado recomendado). Tenha a confirmação de uso comercial/republicação e se certifique de que a pessoa realmente veste a peça RUVOR.
+2. Em `src/data/community.ts`, adicione uma entrada à lista `communityPosts` com `id`, `image`, `alt`, `handle` (perfil real, sem @), `publishedAt` (ISO 8601), `caption` opcional e `postUrl` opcional do Instagram.
+3. Marque `permissionConfirmed: true`, `wearingRuvorConfirmed: true` e `approved: true` **somente após verificar tudo**. Entradas incompletas não aparecem. Assim que houver pelo menos uma marcação aprovada, os exemplos desaparecem e as publicações reais começam a aparecer.
+4. Em `src/data/store.ts`, configure `shop.instagramHandle` (sem @) e `shop.instagramUrl` com a **conta oficial confirmada**. Até isso acontecer, a Home pede para marcar “o perfil oficial da RUVOR”, sem inventar link de Instagram.
+
+**Curadoria manual, não sincronização automática.** Marcar o perfil no Instagram não envia fotos automaticamente para o site. Publicação depende de seleção e autorização; a RUVOR poderá atualizar essa lista diretamente pelo GitHub sem utilizar créditos de geração do Lovable.
+
+Exemplo de entrada futura (**dados abaixo são fictícios apenas para documentação e não são publicados**):
+
+```ts
+{
+  id: "post-exemplo",
+  image: "/media/foto-autorizada.webp",
+  alt: "Pessoa com camiseta RUVOR preta em cenário urbano",
+  handle: "perfil_real_autorizado",
+  publishedAt: "2026-10-13T15:00:00-03:00",
+  caption: "Camiseta preta na rua",
+  postUrl: "https://www.instagram.com/p/ID_DA_PUBLICACAO/",
+  permissionConfirmed: true,
+  wearingRuvorConfirmed: true,
+  approved: true,
+}
+```
+
