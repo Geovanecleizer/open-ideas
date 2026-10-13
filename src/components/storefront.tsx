@@ -9,7 +9,6 @@ import {
   Plus,
   Search,
   ShoppingBag,
-  UserRound,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -76,9 +75,6 @@ export function Header() {
           >
             <Search size={20} strokeWidth={1.7} />
           </button>
-          <Link className="icon-button account-button" to="/conta" aria-label="Minha conta">
-            <UserRound size={20} strokeWidth={1.7} />
-          </Link>
           <button
             className="icon-button bag-button"
             onClick={() => setIsOpen(true)}

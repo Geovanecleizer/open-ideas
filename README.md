@@ -177,3 +177,31 @@ Foram criados 12 desenhos vetoriais SVG otimizados (sem imagens externas) em `pu
 4. Rodar `pnpm test` e `pnpm build`, além de validar a Home e as páginas de produto no Lovable, em desktop e celular.
 
 A implementação foi feita pelo **GitHub** sem acionar geração, publicação ou créditos do Lovable.
+
+## Revisão da estrutura, 13 de outubro de 2026
+
+O critério da revisão foi reduzir a repetição visual, especialmente para quem descobre a RUVOR no Instagram e chega por um link de produto. A Home foi reorganizada nesta ordem:
+
+1. Hero RUVOR e faixa contínua sob o menu;
+2. “Explore a coleção”, com **quatro peças representativas** (Core Preto, Core Areia, Relaxed Off-white e Relaxed Preto);
+3. “Peça em Destaque”, mini página da Camiseta Core com cores e vistas ilustrativas;
+4. “Do feed para o site”, dois looks editoriais selecionáveis com **Ver peça no site** e compartilhamento nativo do link;
+5. “Na Rua”, área de comunidade ainda identificada como prévia, e rodapé.
+
+Os blocos anteriores “Feita para se mover”, “O look em movimento” e “Vista do seu jeito” foram retirados **somente da Home** porque repetiam demonstrações de produtos, slogans ou links de medidas já presentes no catálogo, na Peça em Destaque e no rodapé. As coleções, produtos, galeria, guia de medidas e comunidade foram preservados.
+
+### Bloco de venda pensado para redes
+
+O componente `src/components/social-shop.tsx` exibe uma publicação editorial **do próprio site**, estilizada para a linguagem das redes, vinculada ao produto correto. Não representa publicação, anúncio pago, selo de verificação ou engajamento real do Instagram. Seu botão **Ver peça no site** abre a página detalhada; no celular, o botão compartilhar aciona a folha de compartilhamento quando suportada e, em outros navegadores, tenta copiar o link da peça. A estrutura não requer o @ do Instagram para funcionar. Uma futura campanha deve usar links da própria página do produto, com domínio oficial e parâmetros UTM definidos quando houver campanha real.
+
+### Faixa
+
+O arquivo `src/styles.css` continha dois bloqueios conflitantes que tornavam o letreiro estático em dispositivos com redução de movimento: `animation: none !important` e `animation: none`. Esses bloqueios foram retirados especificamente do letreiro; a faixa usa `ruvor-ticker-left-v8` e uma duração explícita, inclusive sob configurações globais antigas de redução de movimento, seguindo o pedido do proprietário. O movimento contínuo sem pausa opcional apresenta uma questão de acessibilidade a ser reconsiderada antes do lançamento público definitivo.
+
+### Ainda dependente de dados externos e testes
+
+- O @ e o link oficial do Instagram devem ser confirmados antes de conectar o perfil.
+- O checkout, a logística, as medidas, o estoque e os preços definitivos continuam **demonstrativos**.
+- “Na Rua” exige fotos autorizadas com prova de uso das peças; as quatro fotos atuais são exemplos rotulados.
+- A inspeção de código e da captura fornecida pelo usuário não substitui um teste real no navegador. Executar `pnpm test`, `pnpm build` e testar a Home em 375px, 768px e 1440px antes de considerar a entrega visual encerrada.
+- Nenhum prompt ou crédito de geração do Lovable foi acionado nesta edição, feita apenas no GitHub.
