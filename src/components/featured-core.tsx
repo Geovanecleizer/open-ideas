@@ -45,7 +45,7 @@ export function FeaturedCoreSection() {
     <section className="core-featured" aria-labelledby="core-featured-heading">
       <div className="core-featured-header section-shell">
         <div>
-          <span className="eyebrow">RUVOR / A PEÇA EM FOCO</span>
+          <span className="eyebrow">RUVOR / PEÇA EM DESTAQUE</span>
           <h2 id="core-featured-heading">Essencial, <em>de perto.</em></h2>
         </div>
         <p>Uma camiseta. Três caminhos de cor. Explore o corte, os detalhes e as possibilidades.</p>
