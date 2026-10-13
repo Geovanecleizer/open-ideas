@@ -18,9 +18,14 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const product = productBySlug(slug);
   const [selectedColor, setSelectedColor] = useState(product?.colors[0].name ?? "");
-  const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("duo");
+  const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("front");
   const featuresRef = useRef<HTMLDivElement>(null);
   const relatedRef = useRef<HTMLDivElement>(null);
+  const moveFeatures = (direction: -1 | 1) => {
+    const track = featuresRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: "smooth" });
+  };
   const moveRelated = (direction: -1 | 1) => {
     const track = relatedRef.current;
     if (!track) return;
@@ -30,7 +35,7 @@ function ProductPage() {
   // A mesma rota pode permanecer montada durante a navegação entre camisetas.
   useEffect(() => {
     setSelectedColor(product?.colors[0].name ?? "");
-    setSelectedView("duo");
+    setSelectedView("front");
   }, [product]);
 
   if (!product)
@@ -99,12 +104,20 @@ function ProductPage() {
         <section className="product-detail-layout" aria-label={`Detalhes de ${product.name}`}>
           <div className="product-gallery">
             <div className="product-media-head">
-              <span>RUVOR / COLEÇÃO 01</span>
+              <span>VISTAS DA PEÇA</span>
               <span>{activeColor.name}</span>
             </div>
             <div
               className={`product-main-media product-main-media--${slide.kind} product-main-media--${slide.id}`}
               aria-label={slide.kind === "duo" ? slide.alt : slide.label}
+              role="group"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  switchSlide(event.key === "ArrowRight" ? 1 : -1);
+                }
+              }}
             >
               {slide.kind === "duo" ? (
                 <div className={`product-duo ${activeColor.back ? "has-back" : "has-model"}`}>
@@ -185,7 +198,7 @@ function ProductPage() {
               onColorChange={(image) => {
                 const nextColor = product.colors.find((option) => option.image === image);
                 setSelectedColor(nextColor?.name ?? product.colors[0].name);
-                setSelectedView("duo");
+                setSelectedView("front");
               }}
             />
             <div className="product-trust-row" aria-label="Informações da prévia">
@@ -222,14 +235,14 @@ function ProductPage() {
               <button
                 type="button"
                 aria-label="Ver características anteriores"
-                onClick={() => featuresRef.current?.scrollBy({ left: -340, behavior: "smooth" })}
+                onClick={() => moveFeatures(-1)}
               >
                 <ChevronLeft size={20} />
               </button>
               <button
                 type="button"
                 aria-label="Ver próximas características"
-                onClick={() => featuresRef.current?.scrollBy({ left: 340, behavior: "smooth" })}
+                onClick={() => moveFeatures(1)}
               >
                 <ChevronRight size={20} />
               </button>
