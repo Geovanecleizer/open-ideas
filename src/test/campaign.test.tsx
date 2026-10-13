@@ -7,12 +7,15 @@ import { promotion } from "../data/store";
 describe("RUVOR moving banner", () => {
   it("scrolls from right to left using the seamless -50% loop", () => {
     const css = readFileSync("src/styles.css", "utf8");
-    expect(css).toContain("animation: ruvor-ticker-left-v7 21s linear infinite;");
+    expect(css).toContain("animation: ruvor-ticker-left-v8 19s linear infinite !important;");
+    expect(css).not.toContain(".campaign-marquee-track { animation: none !important; }");
+    expect(css).not.toMatch(/\.campaign-marquee-track\s*\{\s*animation:\s*none/);
+    expect(css).toContain("animation: ruvor-ticker-left-v8 23s linear infinite !important;");
     expect(css).not.toContain("ruvor-ticker-to-right");
     expect(css).not.toContain(".campaign-marquee:hover");
-    expect((css.match(/@keyframes ruvor-ticker-left-v7/g) ?? [])).toHaveLength(1);
+    expect((css.match(/@keyframes ruvor-ticker-left-v8/g) ?? [])).toHaveLength(1);
     expect(css).toMatch(
-      /@keyframes ruvor-ticker-left-v7\s*\{\s*0%\s*\{\s*transform:\s*translate3d\(0, 0, 0\);\s*\}\s*100%\s*\{\s*transform:\s*translate3d\(-50%, 0, 0\);\s*\}/,
+      /@keyframes ruvor-ticker-left-v8\s*\{\s*0%\s*\{\s*transform:\s*translate3d\(0, 0, 0\);\s*\}\s*100%\s*\{\s*transform:\s*translate3d\(-50%, 0, 0\);\s*\}/,
     );
   });
 
