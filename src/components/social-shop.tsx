@@ -105,7 +105,7 @@ export function SocialShopSection() {
         <p>Do post ao produto, sem perder o estilo. Acesse a peça que chamou sua atenção.</p>
       </div>
 
-      <div className="social-ig-layout section-shell">
+      <div className="social-ig-layout section-shell" data-look={lookIndex}>
         <article className="social-ig-post" aria-label="Prévia de publicação vertical inspirada no Instagram">
           <div className="social-ig-appbar" aria-hidden="true">
             <Camera size={19} strokeWidth={1.7} />
