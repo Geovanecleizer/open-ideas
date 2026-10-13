@@ -17,11 +17,6 @@ const pages: Record<string, { eyebrow: string; title: string; intro: string }> =
     intro:
       "RUVOR nasce em Belo Horizonte como uma proposta de streetwear essencial: formas amplas, cores fáceis de usar e uma direção visual feita para a vida real.",
   },
-  "na-rua": {
-    eyebrow: "RUVOR / COMUNIDADE",
-    title: "Na rua, do seu jeito.",
-    intro: "Um lugar para ver como cada pessoa transforma uma peça básica em expressão própria.",
-  },
   "guia-de-medidas": {
     eyebrow: "RUVOR / TAMANHOS",
     title: "O caimento certo começa aqui.",
@@ -110,30 +105,6 @@ export function InformationPage({ page }: { page: string }) {
               <Link className="arrow-link" to="/homem">
                 Explore as peças <ArrowUpRight size={18} />
               </Link>
-            </div>
-          </div>
-        )}
-        {page === "na-rua" && (
-          <div className="community-layout">
-            <div className="community-photo">
-              <img src="/media/look-city.webp" alt="Pessoas vestindo looks urbanos" />
-              <span>RUVOR / NA RUA</span>
-            </div>
-            <div className="community-copy">
-              <span className="eyebrow">PEÇAS REAIS, HISTÓRIAS REAIS</span>
-              <h2>
-                Este espaço é <em>seu.</em>
-              </h2>
-              <p>
-                Depois do lançamento, fotos de clientes que autorizarem o uso poderão aparecer em
-                cartões com o nome ou perfil escolhido por cada pessoa. Nenhuma publicação é
-                simulada aqui.
-              </p>
-              <div className="community-placeholder">
-                <span>01</span>
-                <p>Seu look pode aparecer aqui.</p>
-                <ArrowUpRight size={24} />
-              </div>
             </div>
           </div>
         )}

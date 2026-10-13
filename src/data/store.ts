@@ -4,6 +4,8 @@ export const shop = {
   location: "Belo Horizonte, Brasil",
   checkoutEnabled: false,
   instagramUrl: "",
+  // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
+  instagramHandle: "",
   heroVideoDesktop: "/media/hero-motion.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
