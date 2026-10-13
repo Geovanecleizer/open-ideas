@@ -29,7 +29,7 @@ Esta versão é uma **prévia navegável**, não uma operação comercial. A sac
 
 O banner e cada página de produto já têm vídeos MP4 curtos. São **animações editoriais criadas a partir das imagens**, não filmagens de peças físicas. Substitua-os por filmagens reais nas mesmas rotas ou altere os campos `heroVideoDesktop`, `heroVideoMobile` e `video` de cada produto em `src/data/store.ts`. A galeria inclui o vídeo como uma das vistas e os cards exibem a foto da peça no corpo ao passar o cursor, preservando o packshot como imagem principal.
 
-A faixa de texto em movimento está ativa. O contador de oferta fica oculto até existir uma promoção verdadeira: preencha `promotion.label` e `promotion.endsAt` (data e hora com fuso, por exemplo `-03:00`) e marque `promotion.enabled: true` em `src/data/store.ts`. Ele desaparece automaticamente ao chegar ao prazo; não há desconto ou urgência fictícia.
+A faixa de texto em movimento está ativa, deslocando-se **da direita para a esquerda**. O contador de oferta fica oculto até existir uma promoção verdadeira: preencha `promotion.label` e `promotion.endsAt` (data e hora com fuso, por exemplo `-03:00`) e marque `promotion.enabled: true` em `src/data/store.ts`. Ele desaparece automaticamente ao chegar ao prazo; não há desconto ou urgência fictícia.
 
 O bloco “Na Rua” está pronto para conteúdo de clientes, porém não inventa publicações ou perfis. Fotos e identificação de clientes devem ser adicionadas somente com autorização.
 
@@ -95,19 +95,19 @@ O projeto combina uma abertura editorial forte, catálogo em fundo neutro, sele�
 
 A página de produto compartilhada entre Homem, Mulher e Unissex oferece vista de frente/verso quando houver fotos reais, vista da peça no corpo, vídeo, miniaturas, seleção de tamanho e cor, seções detalhadas, características em carrossel, uma única seção de recomendações horizontais, sem repetir as mesmas camisetas em outro bloco. A barra de escolha de tamanho no celular fica oculta quando o painel de compra está visível. O catálogo demonstrativo contém apenas camisetas, sem inventar calças ou acessórios.
 
-Nos cards da Home e das coleções, o packshot muda para uma fotografia com modelo ao passar o mouse (ou focar com teclado). Essa foto vem de `product.colors[].image`; a peça isolada vem de `product.packshot`. Em celulares, a foto do produto continua visível sem exigir hover. A faixa sob o menu corre continuamente da esquerda para a direita, exceto quando o visitante prefere movimento reduzido.
+Nos cards da Home e das coleções, o packshot muda para uma fotografia com modelo ao passar o mouse (ou focar com teclado). Essa foto vem de `product.colors[].image`; a peça isolada vem de `product.packshot`. Em celulares, a foto do produto continua visível sem exigir hover. A faixa sob o menu corre continuamente **da direita para a esquerda**, sem controles manuais.
 
 ## Refinamento editorial — versão de outubro 2026
 
-A Home foi simplificada para uma única mensagem curta no hero e produtos como foco. A faixa abaixo da navegação se desloca da esquerda para a direita em loop contínuo. Todas as páginas de produto abrem pela camiseta isolada, permitem navegar entre frente, combinação de vistas, modelo, detalhes e vídeo pelas miniaturas, além de setas de teclado ao focar a galeria. As setas de “Principais características” avançam proporcionalmente à largura disponível. O vídeo editorial continua apontando para um arquivo existente; nenhuma mídia de outra marca foi publicada.
+A Home foi simplificada para uma única mensagem curta no hero e produtos como foco. A faixa abaixo da navegação se desloca **da direita para a esquerda** em loop contínuo. Todas as páginas de produto abrem pela camiseta isolada, permitem navegar entre frente, combinação de vistas, modelo, detalhes e vídeo pelas miniaturas, além de setas de teclado ao focar a galeria. As setas de “Principais características” avançam proporcionalmente à largura disponível. O vídeo editorial continua apontando para um arquivo existente; nenhuma mídia de outra marca foi publicada.
 
 ## Atualização de clareza da vitrine
 
-A faixa de mensagem abaixo do cabeçalho passa da esquerda para a direita e apresenta cores reais da prévia, sem repetir o slogan da hero. O bloco “Na Rua” usa foto editorial diferente da cena da seção de looks. Na página de produto, a seção “Complete seu look” foi removida porque duplicava o carrossel “Você também pode gostar”. A galeria mantém todas as vistas e vídeos automáticos sem controle manual, e a área de compra mantém o aviso de que não aceita pagamentos. Alterações diretamente no GitHub; nenhuma geração do Lovable foi invocada.
+A faixa de mensagem abaixo do cabeçalho passa **da direita para a esquerda** e apresenta cores reais da prévia, sem repetir o slogan da hero. O bloco “Na Rua” usa foto editorial diferente da cena da seção de looks. Na página de produto, a seção “Complete seu look” foi removida porque duplicava o carrossel “Você também pode gostar”. A galeria mantém todas as vistas e vídeos automáticos sem controle manual, e a área de compra mantém o aviso de que não aceita pagamentos. Alterações diretamente no GitHub; nenhuma geração do Lovable foi invocada.
 
 ## Faixa animada sob o cabeçalho
 
-A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança da esquerda para a direita em loop com duas cópias do mesmo texto e uma única animação `ruvor-flow-right-v4`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
+A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança **da direita para a esquerda** em loop com duas cópias do mesmo texto e a animação final `ruvor-ticker-left-v6`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
 
 ## Na Rua — galeria curada de marcações
 
