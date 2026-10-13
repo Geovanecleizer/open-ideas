@@ -39,9 +39,9 @@ export const communityPreview = [
     alt: "Referência de estilo: jaqueta marrom e jeans amplo em ambiente arquitetônico",
   },
   {
-    id: "preview-essential",
-    image: "/media/catalog-charcoal-woman.webp",
-    alt: "Imagem demonstrativa da coleção: camiseta oversized preta em modelo",
+    id: "preview-green",
+    image: "/media/street-style-green.webp",
+    alt: "Referência de estilo: look verde e azul com calça jeans ampla em cenário urbano",
   },
 ] as const;
 
