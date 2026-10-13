@@ -2,17 +2,18 @@ import type { ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CartProvider, useCart } from "../lib/cart";
-import { ProductCard } from "../components/storefront";
+import { CartDrawer, ProductCard } from "../components/storefront";
 import { products } from "../data/store";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
     to,
     params,
+    hash,
     children,
     ...props
-  }: ComponentProps<"a"> & { to: string; params?: { slug: string } }) => (
-    <a href={to.replace("$slug", params?.slug ?? "")} {...props}>
+  }: ComponentProps<"a"> & { to: string; hash?: string; params?: { slug: string } }) => (
+    <a href={to.replace("$slug", params?.slug ?? "") + (hash ? `#${hash}` : "")} {...props}>
       {children}
     </a>
   ),
@@ -29,6 +30,16 @@ function StoreFixture() {
       <ProductCard product={products[0]} />
       <CartReadout />
     </CartProvider>
+  );
+}
+
+function EmptyCartFixture() {
+  const { setIsOpen } = useCart();
+  return (
+    <>
+      <button type="button" onClick={() => setIsOpen(true)}>Abrir sacola vazia</button>
+      <CartDrawer />
+    </>
   );
 }
 
@@ -51,6 +62,20 @@ describe("Catalog quick purchase", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it("navigates from an empty cart to the homepage collection on any route", () => {
+    render(
+      <CartProvider>
+        <EmptyCartFixture />
+      </CartProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Abrir sacola vazia" }));
+    const dialog = screen.getByRole("dialog", { name: "Sacola" });
+    const link = within(dialog).getByRole("link", { name: "Explorar coleção" });
+    expect(link).toHaveAttribute("href", "/#colecao");
+    fireEvent.click(link);
+    expect(screen.queryByRole("dialog", { name: "Sacola" })).not.toBeInTheDocument();
   });
 
   it("opens the selected color, requires a size, and adds the matching item", () => {
