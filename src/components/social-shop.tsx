@@ -13,7 +13,7 @@ const socialLooks = [
     code: "LOOK 01 / PRETO WASHED",
   },
   {
-    product: products[2],
+    product: products[2]!,
     photo: "/media/catalog-bone-woman.webp",
     headline: "Uma base para combinar.",
     code: "LOOK 02 / OFF-WHITE",
