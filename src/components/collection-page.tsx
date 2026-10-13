@@ -1,20 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Footer, Header, ProductCard } from "./storefront";
-import { audienceProducts, type Product } from "../data/store";
+import { audienceProducts, filteredCollectionProducts } from "../data/store";
 
 export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
   const [sort, setSort] = useState("featured");
   const [color, setColor] = useState("todas");
   const [size, setSize] = useState("todos");
   const options = audienceProducts(audience);
-  const filtered = options.filter(
-    (p) =>
-      (color === "todas" || p.colors.some((c) => c.name === color)) &&
-      (size === "todos" || p.sizes.includes(size)),
+  const filtered = filteredCollectionProducts(
+    audience,
+    color,
+    size,
+    sort as "featured" | "price-asc" | "price-desc",
   );
-  if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
-  if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
   const colors = [...new Set(options.flatMap((p) => p.colors.map((c) => c.name)))];
   return (
     <>
@@ -83,8 +82,13 @@ export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
             </div>
           </div>
           <div className="product-grid" data-count={filtered.length}>
-            {filtered.map((p: Product, i) => (
-              <ProductCard key={p.id} product={p} index={i} />
+            {filtered.map((product, index) => (
+              <ProductCard
+                key={`${product.id}-${color}`}
+                product={product}
+                initialColor={color === "todas" ? undefined : color}
+                index={index}
+              />
             ))}
           </div>
           {filtered.length === 0 && (

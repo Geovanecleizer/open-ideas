@@ -12,7 +12,23 @@ import {
 } from "../../data/store";
 import { MotionMedia } from "../../components/motion-media";
 
-export const Route = createFileRoute("/produto/$slug")({ component: ProductPage });
+export const Route = createFileRoute("/produto/$slug")({
+  component: ProductPage,
+  head: ({ params }) => {
+    const product = productBySlug(params.slug);
+    if (!product) return { meta: [{ title: "Produto não encontrado | RUVOR" }] };
+    const title = `${product.name} — ${product.subtitle} | RUVOR`;
+    const description = `Conheça ${product.name}: ${product.subtitle}. Veja imagens, cores e opções de tamanho nesta prévia da RUVOR. Valores e disponibilidade são ilustrativos.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+      ],
+    };
+  },
+});
 
 function ProductPage() {
   const { slug } = Route.useParams();

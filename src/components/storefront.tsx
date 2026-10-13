@@ -280,15 +280,14 @@ export function CartDrawer() {
             <ShoppingBag size={42} strokeWidth={1.2} />
             <h3>Sua sacola está vazia.</h3>
             <p>Encontre a peça que vai com você.</p>
-            <button
+            <Link
               className="button button-dark"
-              onClick={() => {
-                setIsOpen(false);
-                document.getElementById("colecao")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              to="/"
+              hash="colecao"
+              onClick={() => setIsOpen(false)}
             >
               Explorar coleção <ArrowRight size={17} />
-            </button>
+            </Link>
           </div>
         )}
       </aside>
@@ -344,10 +343,23 @@ export function Footer() {
   );
 }
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
-  const [color, setColor] = useState(product.colors[0].name);
+export function ProductCard({
+  product,
+  index = 0,
+  initialColor,
+}: {
+  product: Product;
+  index?: number;
+  initialColor?: string;
+}) {
+  const [color, setColor] = useState(
+    initialColor && product.colors.some((option) => option.name === initialColor)
+      ? initialColor
+      : product.colors[0].name,
+  );
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
+  const [quickVariant, setQuickVariant] = useState(product);
   const dialog = useRef<HTMLDialogElement>(null);
   const { resolved: active, color: activeColor } = resolveProductColor(product, color);
 
@@ -395,6 +407,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           className="quick-add-button"
           onClick={() => {
             setQuickImage(active.packshot);
+            setQuickVariant(active);
             setQuickOpen(true);
           }}
           aria-label={`Compra rápida: ${active.name}`}
@@ -430,7 +443,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <dialog
           ref={dialog}
           className="quick-buy-dialog"
-          aria-label={`Compra rápida de ${active.name}`}
+          aria-label={`Compra rápida de ${quickVariant.name}`}
           onCancel={() => setQuickOpen(false)}
           onClick={(event) => {
             if (event.target === event.currentTarget) setQuickOpen(false);
@@ -444,19 +457,22 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             >
               <X size={22} />
             </button>
-            <img className="quick-buy-image" src={quickImage} alt={active.name} />
+            <img className="quick-buy-image" src={quickImage} alt={quickVariant.name} />
             <div className="quick-buy-content">
               <QuickPurchase
                 key={active.id}
                 product={active}
                 compact
-                onColorChange={(image) => setQuickImage(image)}
+                onColorChange={(image, _video, variant) => {
+                  setQuickVariant(variant ?? active);
+                  setQuickImage(variant?.packshot ?? image);
+                }}
                 onAdded={() => setQuickOpen(false)}
               />
               <Link
                 className="text-link"
                 to="/produto/$slug"
-                params={{ slug: active.slug }}
+                params={{ slug: quickVariant.slug }}
                 onClick={() => setQuickOpen(false)}
               >
                 Ver todos os detalhes
@@ -477,7 +493,7 @@ export function QuickPurchase({
 }: {
   product: Product;
   compact?: boolean;
-  onColorChange?: (image: string, video?: string) => void;
+  onColorChange?: (image: string, video?: string, variant?: Product) => void;
   onAdded?: () => void;
 }) {
   const [color, setColor] = useState(product.colors[0].name);
@@ -504,7 +520,11 @@ export function QuickPurchase({
               className={color === item.name ? "selected" : ""}
               onClick={() => {
                 setColor(item.name);
-                onColorChange?.(item.image, item.video);
+                onColorChange?.(
+                  item.image,
+                  item.video,
+                  resolveProductColor(product, item.name).resolved,
+                );
               }}
               type="button"
               aria-pressed={color === item.name}

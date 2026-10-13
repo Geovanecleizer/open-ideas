@@ -107,7 +107,7 @@ A faixa de mensagem abaixo do cabeçalho passa **da direita para a esquerda** e 
 
 ## Faixa animada sob o cabeçalho
 
-A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança **da direita para a esquerda** em loop com duas cópias do mesmo texto e a animação final `ruvor-ticker-left-v6`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
+A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança **da direita para a esquerda** em loop com duas cópias do mesmo texto e a animação única `ruvor-ticker-left-v7`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
 
 ## Na Rua — galeria curada de marcações
 
@@ -141,3 +141,13 @@ Exemplo de entrada futura (**dados abaixo são fictícios apenas para documenta�
 }
 ```
 
+
+## Auditoria técnica de navegação e filtros — outubro de 2026
+
+- O botão **Explorar coleção** da sacola vazia agora aponta para a Home com a âncora `/#colecao`, mesmo quando aberto em outras páginas.
+- Os filtros por cor de Homem/Mulher deixam de repetir a mesma variação de camiseta. O card já abre na cor filtrada, inclusive foto de produto e botão de compra rápida.
+- Cada página de coleção e cada página de produto passa a emitir título e descrição próprios, mantendo explícito que se trata de uma prévia demonstrativa.
+- O CSS da faixa foi consolidado em uma implementação da direita para a esquerda, sem definições anteriores que invertiam a direção.
+- A galeria social, as informações de medidas, estoque, frete e checkout permanecem demonstrativas enquanto não houver conteúdo e dados reais autorizados. Nenhum perfil social, preço definitivo ou integração de pagamento foi inventado.
+
+Alterações feitas diretamente no GitHub; a sincronização Lovable e os testes de navegador dependem de validação separada. Nenhuma geração do Lovable foi invocada.

@@ -413,44 +413,6 @@ h3 {
   letter-spacing: 0.18em;
   pointer-events: none;
 }
-.campaign-marquee {
-  height: 48px;
-  background: #e5e7dd;
-  color: #22271f;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid #d8dcd0;
-}
-.campaign-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: ruvor-marquee 30s linear infinite;
-  will-change: transform;
-}
-.campaign-marquee:hover .campaign-marquee-track {
-  animation-play-state: paused;
-}
-.campaign-marquee-group {
-  display: flex;
-  flex: none;
-  white-space: nowrap;
-}
-.campaign-marquee-group span {
-  font-family: "Archivo", Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  padding-right: 50px;
-}
-.campaign-marquee-group span::first-letter {
-  color: #8b6f54;
-}
-@keyframes ruvor-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 .intro {
   padding-top: 44px;
   padding-bottom: 44px;
@@ -2313,9 +2275,6 @@ h3 {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .campaign-marquee-track {
-    animation: none;
-  }
   .product-card-video {
     display: none;
   }
@@ -2588,24 +2547,6 @@ h3 {
   0%, 100% { opacity: .55; transform: scale(.88); }
   50% { opacity: 1; transform: scale(1.16); }
 }
-.campaign-marquee {
-  height: 40px;
-  background: #e7e7de;
-  border-bottom: 1px solid #d7d9ce;
-}
-.campaign-marquee-group span {
-  color: #353d33;
-  font-size: 10px;
-  letter-spacing: .16em;
-  font-weight: 600;
-}
-.campaign-marquee-track {
-  animation: ruvor-ticker-to-right 28s linear infinite;
-}
-@keyframes ruvor-ticker-to-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
 .intro {
   padding-top: clamp(48px, 5.5vw, 90px);
   padding-bottom: clamp(48px, 5.5vw, 90px);
@@ -2625,8 +2566,6 @@ h3 {
   .preview-bar { gap: 8px; font-size: 7px; letter-spacing: .065em; }
   .preview-bar__divider { display: none; }
   .preview-bar__dot { width: 5px; height: 5px; }
-  .campaign-marquee { height: 34px; }
-  .campaign-marquee-group span { font-size: 9px; letter-spacing: .1em; }
   .intro { padding-top: 45px; padding-bottom: 45px; }
   .intro h2 { font-size: clamp(31px, 8vw, 46px); }
   .intro p { font-size: 13px; }
@@ -2635,7 +2574,7 @@ h3 {
   .look-section { padding-top: 72px; padding-bottom: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .preview-bar::after, .preview-bar__dot, .campaign-marquee-track { animation: none; }
+  .preview-bar::after, .preview-bar__dot { animation: none; }
 }
 
 /* The compact collection now follows the intro directly. */
@@ -3221,39 +3160,6 @@ h3 {
   box-shadow: 0 7px 30px rgba(28,32,28,.045);
 }
 .site-header .wordmark { letter-spacing: -.07em; }
-.campaign-marquee {
-  position: relative;
-  height: 43px;
-  background: #dadfd2;
-  border-block: 1px solid #bcc8b8;
-  overflow: hidden;
-  isolation: isolate;
-}
-.campaign-marquee::before,
-.campaign-marquee::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 45px;
-  z-index: 2;
-  pointer-events: none;
-}
-.campaign-marquee::before { left: 0; background: linear-gradient(90deg,#dadfd2,transparent); }
-.campaign-marquee::after { right: 0; background: linear-gradient(270deg,#dadfd2,transparent); }
-.campaign-marquee-track {
-  animation-name: ruvor-ticker-to-right;
-  animation-duration: 19s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.campaign-marquee:hover .campaign-marquee-track { animation-play-state: running; }
-.campaign-marquee-group span {
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .16em;
-  padding-right: 70px;
-}
 .hero {
   isolation: isolate;
   height: clamp(630px, 86svh, 900px);
@@ -3525,24 +3431,6 @@ h3 {
   color: #f4f3ec;
   text-wrap: pretty;
 }
-.campaign-marquee {
-  background: #e3e5dc;
-  border-bottom: 1px solid #ccd0c5;
-}
-.campaign-marquee::before {
-  background: linear-gradient(90deg, #e3e5dc, transparent);
-}
-.campaign-marquee::after {
-  background: linear-gradient(270deg, #e3e5dc, transparent);
-}
-.campaign-marquee-track {
-  /* Negative half-width to zero makes the repeated strip enter from the left. */
-  animation: ruvor-ticker-to-right 24s linear infinite;
-  will-change: transform;
-}
-.campaign-marquee-group span {
-  letter-spacing: .145em;
-}
 .product-page .product-main-media--front,
 .product-page .product-main-media--back {
   background: radial-gradient(circle at 50% 44%, #f8f7f4 0%, #eeede8 72%, #e8e7e0 100%);
@@ -3662,88 +3550,59 @@ h3 {
   }
 }
 
-/* Fix: a single clearly moving announcement strip, directly under the header.
-   The previous static preview-bar was easily confused with the animated strip.
-   Keep repeated groups exactly adjacent to avoid jumps on a full cycle. */
+/* Single right-to-left ticker. Two identical groups loop seamlessly by 50%. */
 .campaign-marquee {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
+  height: 43px;
   overflow: hidden;
-  height: 44px;
   background: #dfe5d9;
   color: #263027;
   border-bottom: 1px solid #b6c3b2;
 }
-.campaign-marquee::before {
-  background: linear-gradient(90deg, #dfe5d9, transparent);
+.campaign-marquee::before, .campaign-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45px;
+  z-index: 2;
+  pointer-events: none;
 }
-.campaign-marquee::after {
-  background: linear-gradient(270deg, #dfe5d9, transparent);
-}
-.campaign-marquee .campaign-marquee-track {
+.campaign-marquee::before { left: 0; background: linear-gradient(90deg, #dfe5d9, transparent); }
+.campaign-marquee::after { right: 0; background: linear-gradient(270deg, #dfe5d9, transparent); }
+.campaign-marquee-track {
   display: flex;
   flex: 0 0 auto;
-  min-width: max-content;
   width: max-content;
-  animation: ruvor-flow-right-v4 18s linear infinite;
+  min-width: max-content;
+  animation: ruvor-ticker-left-v7 21s linear infinite;
+  animation-duration: 21s !important;
   animation-play-state: running;
   will-change: transform;
 }
-.campaign-marquee .campaign-marquee-group {
-  display: flex;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-.campaign-marquee .campaign-marquee-group span {
+.campaign-marquee-group { display: flex; flex: 0 0 auto; white-space: nowrap; }
+.campaign-marquee-group span {
   display: block;
-  padding-right: clamp(40px, 5vw, 95px);
-  font-size: 11px;
-  letter-spacing: .16em;
   color: #273228;
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: .16em;
+  padding-right: clamp(40px, 5vw, 95px);
 }
-@keyframes ruvor-flow-right-v4 {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-@media (max-width: 700px) {
-  .campaign-marquee { height: 38px; }
-  .campaign-marquee .campaign-marquee-track { animation-duration: 16s; }
-  .campaign-marquee .campaign-marquee-group span {
-    font-size: 10px;
-    letter-spacing: .09em;
-    padding-right: 38px;
-  }
-}
-
-
-/* RUVOR / continuous right-to-left announcement strip.
-   The last explicit animation overrides older left-to-right rules.
-   Two identical groups ensure the -50% loop returns seamlessly to the start. */
-.campaign-marquee {
-  padding: 0;
-  height: 43px;
-  position: relative;
-}
-.campaign-marquee .campaign-marquee-track {
-  animation-name: ruvor-ticker-left-v6 !important;
-  animation-duration: 21s !important;
-  animation-timing-function: linear !important;
-  animation-iteration-count: infinite !important;
-  animation-play-state: running !important;
-  transform-origin: center;
-  will-change: transform;
-}
-@keyframes ruvor-ticker-left-v6 {
+@keyframes ruvor-ticker-left-v7 {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
 }
 @media (max-width: 700px) {
-  .campaign-marquee .campaign-marquee-track {
-    animation-duration: 18s !important;
-  }
+  .campaign-marquee { height: 38px; }
+  .campaign-marquee-track { animation-duration: 18s !important; }
+  .campaign-marquee-group span { font-size: 10px; letter-spacing: .09em; padding-right: 38px; }
 }
+
 /* RUVOR / community feed: real tagged posts only after permission and moderation.
    Until then, sample images and placeholder @handles are explicitly labeled. */
 .community-feed {
