@@ -21,6 +21,11 @@ function ProductPage() {
   const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("duo");
   const featuresRef = useRef<HTMLDivElement>(null);
   const relatedRef = useRef<HTMLDivElement>(null);
+  const moveRelated = (direction: -1 | 1) => {
+    const track = relatedRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: "smooth" });
+  };
 
   // A mesma rota pode permanecer montada durante a navegação entre camisetas.
   useEffect(() => {
@@ -258,12 +263,12 @@ function ProductPage() {
               <button
                 type="button"
                 aria-label="Produtos anteriores"
-                onClick={() => relatedRef.current?.scrollBy({ left: -(relatedRef.current.clientWidth * 0.75), behavior: "smooth" })}
+                onClick={() => moveRelated(-1)}
               ><ChevronLeft size={20} /></button>
               <button
                 type="button"
                 aria-label="Próximos produtos"
-                onClick={() => relatedRef.current?.scrollBy({ left: relatedRef.current.clientWidth * 0.75, behavior: "smooth" })}
+                onClick={() => moveRelated(1)}
               ><ChevronRight size={20} /></button>
             </div>
           </div>
