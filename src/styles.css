@@ -4495,13 +4495,30 @@ h3 {
   gap: 9px;
 }
 .social-ig-dots button {
-  width: 9px;
-  height: 9px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
   padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.social-ig-dots button::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #c2c7c3;
 }
-.social-ig-dots button.active { background: #347fc4; }
+.social-ig-dots button.active::after { background: #347fc4; }
+.social-ig-post button:focus-visible,
+.social-ig-ad button:focus-visible,
+.social-ig-post a:focus-visible,
+.social-ig-ad a:focus-visible {
+  outline: 2px solid #3379ae;
+  outline-offset: 3px;
+}
 .social-ig-post-copy {
   padding: 9px 20px 18px;
 }
