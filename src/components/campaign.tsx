@@ -3,6 +3,8 @@ import { promotion } from "../data/store";
 
 export function CampaignMarquee() {
   const [isOfferLive, setIsOfferLive] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useState(false);
   useEffect(() => {
     const update = () =>
       setIsOfferLive(
@@ -14,16 +16,37 @@ export function CampaignMarquee() {
     const id = window.setInterval(update, 1000);
     return () => window.clearInterval(id);
   }, []);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener?.("change", update);
+    return () => preference.removeEventListener?.("change", update);
+  }, []);
   const message = isOfferLive
     ? `RUVOR  /  ${promotion.label.toUpperCase()}  /  `
     : "PRETO WASHED   ✳   AREIA   ✳   OFF-WHITE   ✳   ESCOLHA SEU CAIMENTO   ✳   ";
   const items = Array.from({ length: 4 }, (_, index) => <span key={index}>{message}</span>);
   return (
-    <div className="campaign-marquee" aria-label={message.trim()}>
+    <div
+      className="campaign-marquee"
+      role="region"
+      aria-label={message.trim()}
+      data-motion-override={reducedMotion && motionEnabled ? "true" : "false"}
+    >
       <div className="campaign-marquee-track" aria-hidden="true">
         <div className="campaign-marquee-group">{items}</div>
         <div className="campaign-marquee-group">{items}</div>
       </div>
+      {reducedMotion && (
+        <button
+          type="button"
+          className="campaign-marquee-motion-toggle"
+          onClick={() => setMotionEnabled((enabled) => !enabled)}
+        >
+          {motionEnabled ? "Parar faixa" : "Animar faixa"}
+        </button>
+      )}
     </div>
   );
 }
