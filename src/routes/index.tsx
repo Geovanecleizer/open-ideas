@@ -4,6 +4,7 @@ import { useState } from "react";
 import { products, shop } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
 import { MotionMedia } from "../components/motion-media";
+import { StreetLookbook } from "../components/street-lookbook";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -204,29 +205,7 @@ function Home() {
           </Link>
         </section>
 
-        <section className="street-section">
-          <div className="street-image">
-            <img
-              src="/media/collection-man-editorial.webp"
-              alt="Editorial de camiseta preta em composição urbana"
-              loading="lazy"
-            />
-          </div>
-          <div className="street-content">
-            <span className="eyebrow light">RUVOR / NA RUA</span>
-            <h2>
-              A cidade
-              <br />é feita de <em>gente.</em>
-            </h2>
-            <p>
-              Um espaço para os looks reais da comunidade RUVOR. Quando a loja estiver no ar, fotos
-              autorizadas poderão aparecer aqui.
-            </p>
-            <Link className="button button-light" to="/na-rua">
-              Conheça o espaço <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </section>
+        <StreetLookbook />
       </main>
       <Footer />
     </>

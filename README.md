@@ -107,4 +107,8 @@ A faixa de mensagem abaixo do cabeçalho passa da esquerda para a direita e apre
 
 ## Faixa animada sob o cabeçalho
 
-A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança da esquerda para a direita em loop com duas cópias do mesmo texto e uma única animação `ruvor-flow-right-v4`. Se o sistema estiver com **redução de movimento** ativada, a faixa fica parada por acessibilidade, mas oferece um botão **Animar faixa** para quem deseja ativá-la voluntariamente. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
+A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança da esquerda para a direita em loop com duas cópias do mesmo texto e uma única animação `ruvor-flow-right-v4`. A faixa roda continuamente sem botões de pausa ou reprodução, inclusive quando a preferência de movimento reduzido está ativa. Para cumprir o comportamento solicitado, a animação do letreiro é uma exceção às transições reduzidas do restante do site. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
+
+## Lookbook editorial de streetwear
+
+No final da Home, a antiga seção estática “Na Rua” foi substituída por um painel de **três fotografias selecionadas pelo usuário**, com uma composição responsiva que vira carrossel horizontal no celular. Imagens em `public/media/street-style-*.webp`; a seção não afirma que as pessoas retratadas são clientes ou que vestem produtos RUVOR, pois as imagens enviadas mostram peças diversas. Substituir por fotos autorizadas de compradores da marca quando disponíveis.
