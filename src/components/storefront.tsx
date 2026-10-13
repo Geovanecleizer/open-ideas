@@ -43,6 +43,7 @@ export function Header() {
 
   return (
     <>
+      <CampaignMarquee />
       <PromotionCountdown />
       <header className="site-header">
         <button
@@ -85,7 +86,6 @@ export function Header() {
           </button>
         </div>
       </header>
-      <CampaignMarquee />
       {menuOpen && (
         <div className="overlay" onClick={() => setMenuOpen(false)}>
           <aside
