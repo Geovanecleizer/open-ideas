@@ -93,10 +93,14 @@ O projeto combina uma abertura editorial forte, catálogo em fundo neutro, sele�
 
 ## Experiência de compra editorial V3
 
-A página de produto compartilhada entre Homem, Mulher e Unissex oferece vista de frente/verso quando houver fotos reais, vista da peça no corpo, vídeo, miniaturas, seleção de tamanho e cor, seções detalhadas, características em carrossel, recomendações horizontais e um quadro **Complete seu look**. Como o catálogo demonstrativo contém apenas camisetas, o quadro exibe combinações de cores/modelagens, sem inventar calças ou acessórios.
+A página de produto compartilhada entre Homem, Mulher e Unissex oferece vista de frente/verso quando houver fotos reais, vista da peça no corpo, vídeo, miniaturas, seleção de tamanho e cor, seções detalhadas, características em carrossel, uma única seção de recomendações horizontais, sem repetir as mesmas camisetas em outro bloco. A barra de escolha de tamanho no celular fica oculta quando o painel de compra está visível. O catálogo demonstrativo contém apenas camisetas, sem inventar calças ou acessórios.
 
 Nos cards da Home e das coleções, o packshot muda para uma fotografia com modelo ao passar o mouse (ou focar com teclado). Essa foto vem de `product.colors[].image`; a peça isolada vem de `product.packshot`. Em celulares, a foto do produto continua visível sem exigir hover. A faixa sob o menu corre continuamente da esquerda para a direita, exceto quando o visitante prefere movimento reduzido.
 
 ## Refinamento editorial — versão de outubro 2026
 
 A Home foi simplificada para uma única mensagem curta no hero e produtos como foco. A faixa abaixo da navegação se desloca da esquerda para a direita em loop contínuo. Todas as páginas de produto abrem pela camiseta isolada, permitem navegar entre frente, combinação de vistas, modelo, detalhes e vídeo pelas miniaturas, além de setas de teclado ao focar a galeria. As setas de “Principais características” avançam proporcionalmente à largura disponível. O vídeo editorial continua apontando para um arquivo existente; nenhuma mídia de outra marca foi publicada.
+
+## Atualização de clareza da vitrine
+
+A faixa de mensagem abaixo do cabeçalho passa da esquerda para a direita e apresenta cores reais da prévia, sem repetir o slogan da hero. O bloco “Na Rua” usa foto editorial diferente da cena da seção de looks. Na página de produto, a seção “Complete seu look” foi removida porque duplicava o carrossel “Você também pode gostar”. A galeria mantém todas as vistas e vídeos automáticos sem controle manual, e a área de compra mantém o aviso de que não aceita pagamentos. Alterações diretamente no GitHub; nenhuma geração do Lovable foi invocada.
