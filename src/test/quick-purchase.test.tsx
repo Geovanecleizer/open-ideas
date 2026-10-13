@@ -117,6 +117,26 @@ describe("Catalog quick purchase", () => {
     ]);
   });
 
+  it("opens product details for the colour chosen inside quick purchase", () => {
+    const { container } = render(<StoreFixture />);
+    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("link", { name: "Ver todos os detalhes" })).toHaveAttribute(
+      "href",
+      "/produto/camiseta-core-preto",
+    );
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cor Areia" }));
+    expect(within(dialog).getByRole("link", { name: "Ver todos os detalhes" })).toHaveAttribute(
+      "href",
+      "/produto/camiseta-core-areia",
+    );
+    expect(container.querySelector(".quick-buy-image")).toHaveAttribute(
+      "src",
+      "/media/packshot-core-sand.webp",
+    );
+    expect(dialog).toHaveAttribute("aria-label", "Compra rápida de Camiseta Core Areia");
+  });
+
   it("shows an on-model photo on hover and changes it with the selected color", () => {
     const { container } = render(<StoreFixture />);
     const card = container.querySelector(".product-card")!;
