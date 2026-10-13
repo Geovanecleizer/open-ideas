@@ -104,3 +104,7 @@ A Home foi simplificada para uma única mensagem curta no hero e produtos como f
 ## Atualização de clareza da vitrine
 
 A faixa de mensagem abaixo do cabeçalho passa da esquerda para a direita e apresenta cores reais da prévia, sem repetir o slogan da hero. O bloco “Na Rua” usa foto editorial diferente da cena da seção de looks. Na página de produto, a seção “Complete seu look” foi removida porque duplicava o carrossel “Você também pode gostar”. A galeria mantém todas as vistas e vídeos automáticos sem controle manual, e a área de compra mantém o aviso de que não aceita pagamentos. Alterações diretamente no GitHub; nenhuma geração do Lovable foi invocada.
+
+## Faixa animada sob o cabeçalho
+
+A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior estática foi retirada para evitar confusão. A faixa avança da esquerda para a direita em loop com duas cópias do mesmo texto e uma única animação `ruvor-flow-right-v4`. Se o sistema estiver com **redução de movimento** ativada, a faixa fica parada por acessibilidade, mas oferece um botão **Animar faixa** para quem deseja ativá-la voluntariamente. Alterações foram feitas somente via GitHub, sem usar o editor ou créditos do Lovable.
