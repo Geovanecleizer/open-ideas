@@ -3497,3 +3497,99 @@ h3 {
   .campaign-marquee-track { animation: none !important; }
   .hero-secondary-link { transition: none; }
 }
+
+
+/* RUVOR / refined editorial merchandising — October 2026 */
+.hero {
+  height: clamp(610px, 84svh, 840px);
+}
+.hero::after {
+  color: rgba(255,255,255,.045);
+  mix-blend-mode: normal;
+  opacity: .5;
+}
+.hero-shade {
+  background:
+    linear-gradient(96deg, rgba(11,18,13,.70) 0%, rgba(11,18,13,.36) 43%, rgba(11,18,13,.07) 80%),
+    linear-gradient(0deg, rgba(11,18,13,.34), transparent 40%);
+}
+.hero-content {
+  max-width: 780px;
+}
+.hero-content h1 {
+  font-size: clamp(58px, 7vw, 114px);
+  letter-spacing: -.062em;
+  line-height: .97;
+}
+.hero-content p {
+  color: #f4f3ec;
+  text-wrap: pretty;
+}
+.campaign-marquee {
+  background: #e3e5dc;
+  border-bottom: 1px solid #ccd0c5;
+}
+.campaign-marquee::before {
+  background: linear-gradient(90deg, #e3e5dc, transparent);
+}
+.campaign-marquee::after {
+  background: linear-gradient(270deg, #e3e5dc, transparent);
+}
+.campaign-marquee-track {
+  /* Negative half-width to zero makes the repeated strip enter from the left. */
+  animation: ruvor-ticker-to-right 24s linear infinite;
+  will-change: transform;
+}
+.campaign-marquee-group span {
+  letter-spacing: .145em;
+}
+.product-page .product-main-media--front,
+.product-page .product-main-media--back {
+  background: radial-gradient(circle at 50% 44%, #f8f7f4 0%, #eeede8 72%, #e8e7e0 100%);
+}
+.product-page .product-main-media--front > img.product-photo-contain,
+.product-page .product-main-media--back > img.product-photo-contain {
+  object-fit: contain;
+  padding: clamp(16px, 2.8vw, 46px);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.product-page .product-main-media--front:hover > img.product-photo-contain {
+  transform: scale(1.018);
+}
+.product-main-media:focus-visible {
+  outline: 2px solid #9b6b4e;
+  outline-offset: 3px;
+}
+.product-page .product-media-head {
+  font-weight: 600;
+  letter-spacing: .11em;
+}
+@media (max-width: 700px) {
+  .hero {
+    height: min(78svh, 730px);
+    min-height: 530px;
+  }
+  .hero-shade {
+    background: linear-gradient(0deg, rgba(11,18,13,.76) 0%, rgba(11,18,13,.35) 53%, rgba(11,18,13,.10));
+  }
+  .hero-content h1 {
+    font-size: clamp(46px, 11.5vw, 69px);
+  }
+  .product-page .product-main-media--front > img.product-photo-contain,
+  .product-page .product-main-media--back > img.product-photo-contain {
+    padding: 12px;
+  }
+  .campaign-marquee-track {
+    animation-duration: 22s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-page .product-main-media--front > img.product-photo-contain,
+  .product-page .product-main-media--back > img.product-photo-contain {
+    transition: none;
+  }
+  .campaign-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+}
