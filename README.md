@@ -113,7 +113,7 @@ A única faixa de anúncios aparece diretamente abaixo do menu; a barra superior
 
 A **Home** termina com uma prévia visual de **até quatro fotos de pessoas usando RUVOR**, em cards semelhantes a uma galeria de Instagram, exibindo o **@ do perfil**. O link “Ver a comunidade” abre `/na-rua`, que usa a mesma fonte de dados e mostra **todas** as publicações aprovadas, em ordem de data (mais recentes primeiro). No celular, a prévia tem rolagem horizontal; na página completa, as fotos ficam em uma grade responsiva.
 
-**Por enquanto não existem fotos de clientes validadas.** Para demonstrar o layout sem inventar consumidores, a vitrine usa as três referências visuais enviadas pelo usuário (`public/media/street-style-*.webp`) e uma imagem editorial da coleção. Todas estão marcadas **EXEMPLO VISUAL**, exibem o placeholder `@seu_perfil` e incluem aviso de que **as peças mostradas não comprovam uso de RUVOR**. O site não cria marcações reais fictícias.
+**Por enquanto não existem fotos de clientes validadas.** Para demonstrar o layout sem inventar consumidores, a vitrine usa quatro fotos de referência visual enviadas pelo usuário (`public/media/street-style-*.webp`). Todas estão marcadas **EXEMPLO VISUAL**, exibem o placeholder `@seu_perfil` e incluem aviso de que **as peças mostradas não comprovam uso de RUVOR**. O site não cria marcações reais fictícias.
 
 ### Como cadastrar fotos reais com @
 
