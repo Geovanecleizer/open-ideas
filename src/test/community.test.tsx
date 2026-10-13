@@ -52,7 +52,7 @@ describe("RUVOR Na Rua", () => {
     };
     const { container } = render(<CommunityGallery mode="page" posts={[demoRealPost, newer]} />);
     expect(container.querySelectorAll(".community-feed-card")).toHaveLength(2);
-    expect(screen.getAllByText("EXEMPLO VISUAL")).toHaveLength(0);
+    expect(screen.queryAllByText("EXEMPLO VISUAL")).toHaveLength(0);
     expect(screen.queryByText("@seu_perfil")).not.toBeInTheDocument();
     expect(screen.getByText("@pessoa.autorizada")).toBeInTheDocument();
     expect(container.querySelector(".community-feed-profile")?.textContent).toBe("@pessoa.mais.recente");
