@@ -3456,3 +3456,44 @@ h3 {
   .complete-look-feature-image > img,
   .complete-look-option-photo > img { transition: none; }
 }
+
+/* Product gallery: thumbnail rail at the side on desktop, touch-friendly row on mobile. */
+@media (min-width: 701px) {
+  .product-gallery {
+    display: grid;
+    grid-template-columns: clamp(77px,7.5vw,102px) minmax(0,1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  .product-media-head { grid-column: 1 / -1; grid-row: 1; }
+  .product-main-media { grid-column: 2; grid-row: 2; }
+  .product-thumbnails {
+    grid-column: 1; grid-row: 2;
+    margin-top: 0;
+    padding: 0 5px 5px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: min(69vw, 760px);
+  }
+  .product-thumbnails button { width: 100%; }
+  .product-thumb-photo { height: clamp(82px,8.5vw,120px); }
+  .product-gallery-caption { grid-column: 2; grid-row: 3; }
+}
+@media (max-width: 700px) {
+  .product-gallery { display: block; }
+  .product-thumbnails {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-marquee-track { animation: none !important; }
+  .hero-secondary-link { transition: none; }
+}
