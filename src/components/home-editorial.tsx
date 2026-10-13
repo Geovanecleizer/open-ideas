@@ -1,5 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { MotionMedia } from "./motion-media";
 import { shop } from "../data/store";
 
@@ -33,44 +31,19 @@ export function BrandRibbon({
   );
 }
 
-/** Uses only short videos already in public/media; posters remain visible if autoplay is blocked. */
-export function MovingEditorial() {
+/** Full-width cinematic video directly below the Hero; muted/looping with poster fallback. */
+export function VideoCampaignBanner() {
   return (
-    <section className="moving-editorial" aria-labelledby="moving-editorial-heading">
-      <div className="moving-editorial-header section-shell">
-        <div>
-          <span className="eyebrow">RUVOR / MOVIMENTO 001</span>
-          <h2 id="moving-editorial-heading">
-            Fora do feed. <em>Dentro da rua.</em>
-          </h2>
-        </div>
-        <Link to="/na-rua" className="moving-editorial-link">
-          Explore Na Rua <ArrowUpRight size={18} />
-        </Link>
-      </div>
-      <div className="moving-editorial-filmstrip">
-        <div className="moving-editorial-frame moving-editorial-frame--main">
-          <MotionMedia
-            src={shop.editorialVideo}
-            poster={shop.editorialPoster}
-            alt="Camiseta areia em movimento editorial da RUVOR"
-            className="moving-editorial-media"
-          />
-          <span className="moving-editorial-stamp">01 / VOLUME</span>
-        </div>
-        <div className="moving-editorial-frame moving-editorial-frame--secondary">
-          <MotionMedia
-            src="/media/product-relaxed-black.mp4"
-            poster="/media/catalog-charcoal-woman.webp"
-            alt="Camiseta preta RUVOR em movimento editorial"
-            className="moving-editorial-media"
-          />
-          <span className="moving-editorial-stamp">02 / PRESENÇA</span>
-        </div>
-      </div>
-      <div className="moving-editorial-footer section-shell">
-        <span>O ESSENCIAL EM MOVIMENTO</span>
-        <span>RUVOR — BELO HORIZONTE</span>
+    <section className="video-campaign-banner" aria-label="Campanha RUVOR em vídeo">
+      <MotionMedia
+        src={shop.editorialVideo}
+        poster={shop.editorialPoster}
+        alt="Vídeo da campanha editorial da RUVOR com camiseta em movimento"
+        className="video-campaign-banner-media"
+      />
+      <div className="video-campaign-banner-overlay" aria-hidden="true">
+        <span>RUVOR / 001</span>
+        <span>ESSENCIAIS EM MOVIMENTO</span>
       </div>
     </section>
   );

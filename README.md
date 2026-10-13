@@ -236,3 +236,20 @@ A nova seção `src/components/home-editorial.tsx` centraliza as duas faixas adi
 A experiência desktop mostra os dois exemplos sociais lado a lado e os filmes em duas colunas; no celular, ambos os exemplos e filmes são empilhados para leitura e toque. Foram acrescentados testes de interface e regressão, mas **não foi executado o build, Vitest nem a inspeção no navegador do Lovable nesta sessão**. O checkout permanece demonstrativo e o @ Instagram só deve ser configurado após confirmação do usuário.
 
 Todas as alterações são feitas pelo GitHub, sem acionar créditos de geração do Lovable.
+
+
+## Revisão de posicionamento: vídeo e Instagram em três colunas (13/10/2026)
+
+A faixa de comunicação agora é renderizada no `Header` **antes da barra de navegação com o logo RUVOR** (em todas as rotas) e permanece visível no topo durante a rolagem. O scroll da faixa continua da direita para a esquerda. A posição da barra de navegação foi ajustada para não cobri-la, também no celular.
+
+Na Home, imediatamente após a Hero existente, foi incluído um **banner horizontal de vídeo real** (`shop.editorialVideo`, hoje `/media/product-core-sand.mp4`) com imagem de fallback. Não é mais uma imagem estática disfarçada de banner; o comportamento é o mesmo de `MotionMedia`: autoplay silencioso e looping enquanto a mídia está visível e o navegador permite reprodução. Acessibilidade: quando o visitante solicita redução de movimento, a reprodução é interrompida e o poster permanece, conforme o componente já existente.
+
+Os filtros de **Explore a coleção** foram reordenados visualmente para **Homem → Mulher → Todos**, mantendo `Todos` selecionado por padrão para exibir três peças na primeira visita.
+
+O bloco **Viu no feed? Encontre aqui.** substituiu a coluna textual pela **filmagem do look selecionado**, mantendo à direita o modelo de publicação vertical com carrossel e o criativo de catálogo com botão de produto. O off-white usa `product-relaxed-offwhite.mp4`; ao mudar para o preto washed, o vídeo também muda para `product-core-black.mp4`. Não há mensagens de patrocínio reais, API do Instagram ou alegação de conta verificada. Os CTAs abrem o catálogo demonstrativo.
+
+O bloco **Fora do feed. Dentro da rua.** (`MovingEditorial`) foi retirado da Home por decisão explícita do usuário. A área **Point**, as faixas de texto secundárias e **Na Rua** foram preservadas. O código de `home-editorial.tsx` mantém apenas o componente de faixas e o banner de vídeo.
+
+A versão desktop da seção social divide a largura em três colunas; telas intermediárias usam vídeo à esquerda e os dois criativos empilhados à direita, enquanto o celular apresenta vídeo, post e anúncio na vertical. Os testes estáticos/de interface foram atualizados, mas build e verificação visual em navegador precisam ser executados separadamente.
+
+**Sincronização Lovable:** conforme `AGENTS.md`, commits na branch conectada ao projeto sincronizam com o editor Lovable. Nenhuma geração, chamada à IA ou uso de créditos do Lovable foi feito para esta alteração. Sincronização visual e eventual publicação externa são etapas a verificar, não garantias desta edição via GitHub.

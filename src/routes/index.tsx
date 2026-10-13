@@ -7,7 +7,7 @@ import { MotionMedia } from "../components/motion-media";
 import { SocialShopSection } from "../components/social-shop";
 import { LookPointSection } from "../components/look-point";
 import { StreetLookbook } from "../components/street-lookbook";
-import { BrandRibbon, MovingEditorial } from "../components/home-editorial";
+import { BrandRibbon, VideoCampaignBanner } from "../components/home-editorial";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -58,6 +58,8 @@ function Home() {
           <ScrollCue />
         </section>
 
+        <VideoCampaignBanner />
+
         <section
           className="collection section-shell"
           id="colecao"
@@ -74,9 +76,9 @@ function Home() {
             <div className="collection-tabs" role="group" aria-label="Filtrar coleção">
               {(
                 [
-                  ["todos", "Todos"],
                   ["homem", "Homem"],
                   ["mulher", "Mulher"],
+                  ["todos", "Todos"],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -115,8 +117,6 @@ function Home() {
         <SocialShopSection />
 
         <LookPointSection />
-
-        <MovingEditorial />
 
         <BrandRibbon
           tone="sage"
