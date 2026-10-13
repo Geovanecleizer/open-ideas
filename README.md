@@ -45,13 +45,13 @@ Todos os arquivos MP4 devem ficar em `public/media/`. No GitHub, abra a pasta, e
 | Camiseta Core areia | `product-core-sand.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed preta | `product-relaxed-black.mp4` | `video` da cor e do produto em `src/data/store.ts` |
 | Camiseta Relaxed off-white | `product-relaxed-offwhite.mp4` | `video` da cor e do produto em `src/data/store.ts` |
-| Seção "Feita para se mover" | `ruvor_editorial_candidato.mp4` (fallback: `product-core-sand.mp4`) | `shop.editorialVideo` e `shop.editorialFallbackVideo` em `src/data/store.ts` |
+| Seção "Feita para se mover" | `product-core-sand.mp4` | `shop.editorialVideo` em `src/data/store.ts` |
 
 O banner usa o arquivo mobile em telas de até **700px** quando `heroVideoMobile` estiver definido; sem ele, utiliza o vídeo desktop. Por exemplo, envie `public/media/hero-mobile.mp4` e configure `heroVideoMobile: "/media/hero-mobile.mp4"`. As imagens de pôster permanecem visíveis quando o vídeo não pode ser reproduzido. Prefira MP4 H.264 compactado e imagens que correspondam às peças reais.
 
 ## Apresentação dos produtos — galeria frente/verso
 
-A página `src/routes/produto/$slug.tsx` é compartilhada por **todos** os produtos Homem, Mulher e Unissex. A abertura mostra duas vistas reais lado a lado. Como o catálogo atual ainda não possui fotos reais do verso, ela exibe **frente da peça + peça no corpo**, com etiquetas fiéis ao que está sendo mostrado. Não espelha a frente para simular as costas.
+A página `src/routes/produto/$slug.tsx` é compartilhada por **todos** os produtos Homem, Mulher e Unissex. A abertura mostra uma **foto frontal isolada**, ampliada em fundo neutro, seguindo o padrão de catálogo. A segunda miniatura exibe duas vistas lado a lado (**frente + peça no corpo**). Como o catálogo atual ainda não possui fotos reais do verso, não espelha a frente para simular as costas.
 
 Para ativar **frente + verso** em uma cor:
 
@@ -70,7 +70,7 @@ Para ativar **frente + verso** em uma cor:
 
 3. Repita para cada cor que tiver uma foto do verso. Se também houver um novo packshot frontal específico da cor, adicione `front: "/media/nome-do-frontal.webp"`.
 
-O visual muda automaticamente para **Frente + verso** e surge a miniatura “Verso” na galeria. A galeria inclui vídeo automático sem botão de pausa, além das fotos no corpo e imagens editoriais. O bloco “Mais de perto” apresenta até três vistas com cartões horizontais e navegação. Não adicionar imagens de costas de outra peça ou marca, pois isso pode representar incorretamente o produto vendido.
+A segunda vista muda automaticamente para **Frente + verso** e surge a miniatura “Verso” na galeria; a abertura continua pela frente isolada. A galeria inclui vídeo automático sem botão de pausa, além das fotos no corpo e imagens editoriais. O bloco “Mais de perto” apresenta até três vistas com cartões horizontais e navegação. Não adicionar imagens de costas de outra peça ou marca, pois isso pode representar incorretamente o produto vendido.
 
 **Atenção:** estoque, composição, medidas, frete, checkout e dados de produtos continuam demonstrativos enquanto não forem confirmados com as peças físicas. O botão de compra adiciona à sacola de demonstração; não processa pagamento.
 
@@ -82,7 +82,7 @@ As imagens em `public/media/` foram geradas originalmente para esta prévia com 
 
 A Home prioriza a campanha principal, uma faixa animada logo abaixo da navegação, a vitrine de produtos e uma seleção editorial sem repetir banners de Homem e Mulher. As camisetas isoladas aparecem em quatro colunas no computador e duas no celular. O botão + abre uma compra rápida com seleção de cor, tamanho e quantidade; as amostras de cor dos cartões também atualizam foto, nome e link. O manifesto de abertura foi reduzido e a tipografia usa pesos e espaçamentos mais leves.
 
-O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e reproduz automaticamente sem controles manuais. A seção “Feita para se mover” usa `shop.editorialVideo`, definido em `src/data/store.ts`. Ela está preparada para o arquivo `ruvor_editorial_candidato.mp4`; enquanto o arquivo não estiver na pasta, utiliza `shop.editorialFallbackVideo` (`product-core-sand.mp4`). Para publicar a filmagem, envie o arquivo MP4 para `public/media/` no GitHub. Confira previamente a autorização de uso de cenas com terceiros.
+O componente `src/components/motion-media.tsx` mantém uma imagem independente abaixo de cada vídeo. Só revela o vídeo após o evento de reprodução, volta à imagem durante pausa/buffering e falhas, respeita movimento reduzido e reproduz automaticamente sem controles manuais. A seção “Feita para se mover” usa `shop.editorialVideo`, definido em `src/data/store.ts`, apontando para o arquivo já presente `product-core-sand.mp4`. O arquivo `ruvor_editorial_candidato.mp4` não está no repositório e não deve ser referenciado até ser enviado a `public/media/` com autorização de uso comercial.
 
 Regressões cobertas por testes: autoplay bloqueado, falha de vídeo, buffering, vídeo mobile, ausência de controle manual, movimento reduzido, compra rápida, seleção de tamanho e funcionamento da sacola quando o navegador bloqueia armazenamento local.
 
@@ -96,3 +96,7 @@ O projeto combina uma abertura editorial forte, catálogo em fundo neutro, sele�
 A página de produto compartilhada entre Homem, Mulher e Unissex oferece vista de frente/verso quando houver fotos reais, vista da peça no corpo, vídeo, miniaturas, seleção de tamanho e cor, seções detalhadas, características em carrossel, recomendações horizontais e um quadro **Complete seu look**. Como o catálogo demonstrativo contém apenas camisetas, o quadro exibe combinações de cores/modelagens, sem inventar calças ou acessórios.
 
 Nos cards da Home e das coleções, o packshot muda para uma fotografia com modelo ao passar o mouse (ou focar com teclado). Essa foto vem de `product.colors[].image`; a peça isolada vem de `product.packshot`. Em celulares, a foto do produto continua visível sem exigir hover. A faixa sob o menu corre continuamente da esquerda para a direita, exceto quando o visitante prefere movimento reduzido.
+
+## Refinamento editorial — versão de outubro 2026
+
+A Home foi simplificada para uma única mensagem curta no hero e produtos como foco. A faixa abaixo da navegação se desloca da esquerda para a direita em loop contínuo. Todas as páginas de produto abrem pela camiseta isolada, permitem navegar entre frente, combinação de vistas, modelo, detalhes e vídeo pelas miniaturas, além de setas de teclado ao focar a galeria. As setas de “Principais características” avançam proporcionalmente à largura disponível. O vídeo editorial continua apontando para um arquivo existente; nenhuma mídia de outra marca foi publicada.

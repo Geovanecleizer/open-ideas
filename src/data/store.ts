@@ -7,9 +7,8 @@ export const shop = {
   heroVideoDesktop: "/media/hero-motion.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
-  // Troque os dois caminhos abaixo por vídeos próprios da RUVOR em public/media.
-  editorialVideo: "/media/ruvor_editorial_candidato.mp4",
-  editorialFallbackVideo: "/media/product-core-sand.mp4",
+  // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
+  editorialVideo: "/media/product-core-sand.mp4",
   editorialPoster: "/media/catalog-sand-man.webp",
 } as const;
 
@@ -229,7 +228,15 @@ export function productGallery(product: Product, selectedColor: string): Product
   const supporting = resolved.images.find(
     (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
   );
+  // Abra a galeria pela foto frontal; mantenha a composição dupla como segunda vista.
   const slides: ProductGalleryItem[] = [
+    {
+      id: "front",
+      kind: "image",
+      label: "Frente",
+      src: front,
+      alt: `Vista frontal de ${resolved.name} na cor ${selectedColor}`,
+    },
     {
       id: "duo",
       kind: "duo",
@@ -240,13 +247,6 @@ export function productGallery(product: Product, selectedColor: string): Product
       alt: back
         ? `Frente e verso de ${resolved.name} na cor ${selectedColor}`
         : `Frente de ${resolved.name} e visualização da peça no corpo`,
-    },
-    {
-      id: "front",
-      kind: "image",
-      label: "Frente",
-      src: front,
-      alt: `Vista frontal de ${resolved.name} na cor ${selectedColor}`,
     },
     ...(back
       ? ([{
