@@ -3661,3 +3661,87 @@ h3 {
     outline-offset: -3px;
   }
 }
+
+/* Fix: a single clearly moving announcement strip, directly under the header.
+   The previous static preview-bar was easily confused with the animated strip.
+   Keep repeated groups exactly adjacent to avoid jumps on a full cycle. */
+.campaign-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 44px;
+  background: #dfe5d9;
+  color: #263027;
+  border-bottom: 1px solid #b6c3b2;
+}
+.campaign-marquee::before {
+  background: linear-gradient(90deg, #dfe5d9, transparent);
+}
+.campaign-marquee::after {
+  background: linear-gradient(270deg, #dfe5d9, transparent);
+}
+.campaign-marquee .campaign-marquee-track {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: max-content;
+  width: max-content;
+  animation: ruvor-flow-right-v4 18s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+.campaign-marquee .campaign-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.campaign-marquee .campaign-marquee-group span {
+  display: block;
+  padding-right: clamp(40px, 5vw, 95px);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: #273228;
+  font-weight: 700;
+}
+@keyframes ruvor-flow-right-v4 {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.campaign-marquee-motion-toggle {
+  position: absolute;
+  z-index: 4;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #667965;
+  background: #f6f7f2;
+  color: #263027;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .campaign-marquee { height: 38px; }
+  .campaign-marquee .campaign-marquee-track { animation-duration: 16s; }
+  .campaign-marquee .campaign-marquee-group span {
+    font-size: 10px;
+    letter-spacing: .09em;
+    padding-right: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-marquee .campaign-marquee-track {
+    animation: none !important;
+    will-change: auto;
+  }
+  /* Visitors who explicitly opt back into motion can activate the strip. */
+  .campaign-marquee[data-motion-override="true"] .campaign-marquee-track {
+    animation-name: ruvor-flow-right-v4 !important;
+    animation-duration: 18s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+    animation-play-state: running !important;
+    will-change: transform;
+  }
+}
