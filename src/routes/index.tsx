@@ -7,16 +7,16 @@ import { MotionMedia } from "../components/motion-media";
 import { SocialShopSection } from "../components/social-shop";
 import { LookPointSection } from "../components/look-point";
 import { StreetLookbook } from "../components/street-lookbook";
-import { FeaturedCoreSection } from "../components/featured-core";
+import { BrandRibbon, MovingEditorial } from "../components/home-editorial";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   const [audience, setAudience] = useState<"todos" | "homem" | "mulher">("todos");
-  // Only four visual representatives belong on the Home.
+  // Three representative products keep the Home editorial rather than repetitive.
   // All products and conceptual colour studies remain available through the collection pages.
   const homeSelection = products.filter((product) =>
-    ["rv-001", "rv-002", "rv-003", "rv-004"].includes(product.id),
+    ["rv-001", "rv-002", "rv-003"].includes(product.id),
   );
   const shown = homeSelection.filter(
     (product) =>
@@ -99,7 +99,7 @@ function Home() {
             ))}
           </div>
           <div className="collection-more">
-            <p>Uma seleção enxuta para conhecer a proposta. As demais cores continuam nas coleções.</p>
+            <p>Três referências da coleção. Explore as demais versões em Homem e Mulher.</p>
             <div>
               <Link to="/homem">Explorar Homem <ArrowUpRight size={15} /></Link>
               <Link to="/mulher">Explorar Mulher <ArrowUpRight size={15} /></Link>
@@ -107,11 +107,21 @@ function Home() {
           </div>
         </section>
 
-        <FeaturedCoreSection />
+        <BrandRibbon
+          tone="ink"
+          phrases={["RUVOR EM MOVIMENTO", "SEM UNIFORME", "A RUA É O PONTO DE PARTIDA"]}
+        />
+
+        <SocialShopSection />
 
         <LookPointSection />
 
-        <SocialShopSection />
+        <MovingEditorial />
+
+        <BrandRibbon
+          tone="sage"
+          phrases={["DENTRO DA RUA", "VOLUME & ATITUDE", "SEU RITMO, SUA HISTÓRIA"]}
+        />
 
         <StreetLookbook />
       </main>
