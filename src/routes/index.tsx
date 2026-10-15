@@ -2,9 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { shop } from "../data/store";
 import { Footer, Header, ScrollCue } from "../components/storefront";
-import { LaunchTriptych, StickyColorStory, LaunchCollection, CompactSocialPreview } from "../components/launch-editorial";
+import { LaunchTriptych, StickyColorStory, LaunchCollection, LaunchStreetSection, CompactSocialPreview } from "../components/launch-editorial";
 import { LookPointSection } from "../components/look-point";
-import { StreetLookbook } from "../components/street-lookbook";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -55,7 +54,7 @@ function Home() {
         <StickyColorStory />
         <LaunchCollection />
         <LookPointSection />
-        <StreetLookbook />
+        <LaunchStreetSection />
         <CompactSocialPreview />
       </main>
       <Footer />
