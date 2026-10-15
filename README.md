@@ -270,3 +270,25 @@ A Home foi reformulada para **priorizar a Hero em vídeo**, separar **cinco look
 - **Dependências de lançamento:** fotos reais, medidas, preços definitivos, estoque, política de envio, checkout e autorização para posts de clientes ainda são pendências.
 
 **Validação:** GitHub foi a única interface alterada. O `AGENTS.md` informa sincronização de commits conectados com o Lovable, mas a publicação efetiva e o visual no navegador não foram verificados por esta edição. Os testes foram atualizados; ainda é necessário rodar `pnpm test` e `pnpm build` em um ambiente de execução disponível. Nenhum crédito de IA do Lovable foi utilizado.
+
+
+## Direção aprovada: lançamento masculino, vídeo e scroll editorial (15/10/2026)
+
+**Implementado somente na Home e navegação pública**, sem reescrever o histórico do Lovable:
+
+1. **Topo** com 10 px de respiro no desktop, 14 px de margem lateral e cantos superiores de 24 px na faixa de anúncios (15 px no celular); a barra de navegação acompanha a largura. Não há arredondamento no rodapé ou no restante do site.
+2. **Hero com vídeo** do repositório: `public/media/hero-motion.mp4`, já presente e utilizado no componente da Hero, com poster `campaign-hero.webp`.
+3. **Três banners de campanha** imediatamente após a Hero: Cores da estreia (vídeo real disponível `product-core-black.mp4`), Caimento e detalhes (close de gola) e Peça de estreia (packshot digital conceito Off-white com fundo editorial).
+4. **Sticky text em duas fotografias**: Preto Washed (foto de modelo masculino) e Off-white (ilustração digital identificada como conceito). O texto permanece perto da base da janela de rolagem enquanto a imagem se move por trás. Implementação via `position: sticky` sem dependência GSAP; em dispositivos com preferência por movimento reduzido, a fixação é desativada.
+5. **Coleção masculina na Home** com quatro variantes Core e duas imagens editoriais complementares — seis quadros na grade, mas **não seis SKUs fabricados**. As peças off-white e chumbo continuam explicitamente conceituais, com preços e estoque ainda ilustrativos. Os packshots agora mudam para imagem no corpo no hover, quando disponível.
+6. **Point e Na Rua** mantidos; Point agora usa duas imagens masculinas e alterna Core Preto/Areia.
+7. **Social commerce menor** com vídeo editorial da Camiseta Core Areia `product-core-sand.mp4` e botão direto para a PDP, sem imitar um anúncio real no Instagram.
+8. **Menu principal** prioriza Camisetas, Sobre e Na Rua. A rota `/mulher` e as informações anteriores da coleção feminina continuam no código, mas **não são promovidas na Home ou navegação** até a expansão futura.
+
+### Vídeo enviado anteriormente: situação real
+
+O repositório contém apenas os cinco vídeos `hero-motion.mp4`, `product-core-black.mp4`, `product-core-sand.mp4`, `product-relaxed-black.mp4` e `product-relaxed-offwhite.mp4`. O vídeo `ruvor_editorial_candidato.mp4`, gerado anteriormente na conversa, **não está no repositório**. Esta edição reutiliza três dos clipes confirmados, mas **não afirma ter publicado aquele vídeo específico**. Para integrá-lo, será necessário primeiro enviar o binário ao GitHub (e validar sua autorização de uso, otimização e direitos de imagem/som).
+
+### Lançamento real
+
+O site continua **uma prévia**, sem checkout ativo. Antes de vender, ainda precisam ser confirmados estoque, medidas, acabamento final, produção, envio, preços reais e fotografias do produto. Testes `pnpm test`, `pnpm build` e revisão visual Lovable/desktop/mobile devem ser executados antes de considerar o deploy verificado. Nenhum crédito de geração da IA do Lovable foi utilizado nesta edição.
