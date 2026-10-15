@@ -292,3 +292,20 @@ O repositório contém apenas os cinco vídeos `hero-motion.mp4`, `product-core-
 ### Lançamento real
 
 O site continua **uma prévia**, sem checkout ativo. Antes de vender, ainda precisam ser confirmados estoque, medidas, acabamento final, produção, envio, preços reais e fotografias do produto. Testes `pnpm test`, `pnpm build` e revisão visual Lovable/desktop/mobile devem ser executados antes de considerar o deploy verificado. Nenhum crédito de geração da IA do Lovable foi utilizado nesta edição.
+
+
+## Correção de layout solicitada — 15/10/2026
+
+**Motivo:** a implementação anterior divergia do mockup aprovado; uma tentativa de arredondar apenas o ticker gerou margens laterais indesejadas. O site de prévia Lovable não pôde ser capturado num navegador nesta revisão (URL com recibo retorna erro de acesso pelo mecanismo de pesquisa). A comparação é baseada no mockup anexado e no código de `main`, não em uma alegação de inspeção visual do site renderizado.
+
+**O que muda nesta atualização:**
+- **Desfaz o arredondamento:** faixa e navegação voltam ao alinhamento de ponta a ponta, sem respiro externo, largura de 100% e cantos retos, também no celular.
+- Troca o ticker de informações repetidas por **faixa institucional preta e estática**. A imagem de referência mostrava promessas de frete/trocas; não anunciamos políticas ou descontos ainda não confirmados.
+- Aproxima as proporções do mockup: logo à esquerda, navegação mais enxuta, Hero em vídeo, dois banners compactos, um destaque maior da camiseta e dois painéis de cor com textos presos à rolagem.
+- Faz o catálogo da Home ter **seis cartões de camiseta**, não quatro produtos mais dois cards editoriais. Adiciona Verde Oliva e Marrom como **estudos digitais claramente identificados**. As duas variantes possuem páginas de prévia e não significam peças fabricadas/estoque disponível; adiciona logo RUVOR discretamente ao peito de suas ilustrações e às imagens conceituais off-white/chumbo.
+- O bloco `Na Rua` da Home apresenta cinco imagens editoriais e uma observação explícita de que **não são fotos de clientes**. A rota de curadoria/consentimento `/na-rua` permanece preservada.
+- O `Point` interativo e o vídeo de produto menor continuam disponíveis. Nenhuma integração paga de Instagram nem checkout real foi ativada.
+
+**Dois vídeos recebidos como anexos**: `9c4f5b595bc546fab1f269a18f8538b4...mp4` (30s, 1080p) e `1d73f33c791c43038844042a575be220...mp4` (29s, 720p) foram visualmente revisados. Ambos exibem campanhas de uma **outra empresa, Brooklyn Cloth**, inclusive identidade e logo. Servem como referências de ritmo/edição, **não foram publicados como suposta campanha RUVOR**; é necessária autorização de uso e, preferencialmente, um clipe original da RUVOR antes de trocar a Hero. A Home continua usando `/media/hero-motion.mp4` e os vídeos de produto RUVOR existentes. O vídeo `ruvor_editorial_candidato.mp4` não integra este commit porque ele também contém imagens da campanha de outro fabricante.
+
+**Não foram usados créditos de geração do Lovable.** O GitHub `main` sincroniza alterações com o projeto conectado, mas a publicação e o visual no preview devem ser verificados. Antes de abrir vendas, confirmar preços, estoque, fotos reais, frete, trocas e checkout.
