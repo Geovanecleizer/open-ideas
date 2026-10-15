@@ -17,7 +17,6 @@ import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
 const nav = [
-  { label: "Home", to: "/" },
   { label: "Camisetas", to: "/homem" },
   { label: "Sobre", to: "/sobre" },
   { label: "Na Rua", to: "/na-rua" },
