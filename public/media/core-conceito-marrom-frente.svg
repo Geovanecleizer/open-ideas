@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" role="img" aria-label="Estudo ilustrativo Camiseta Core MARROM — FRENTE">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f4f0"/><stop offset=".5" stop-color="#e7e6e0"/><stop offset="1" stop-color="#eeeae4"/></linearGradient>
+<linearGradient id="fabric" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#876f5e"/><stop offset=".25" stop-color="#685447"/><stop offset=".8" stop-color="#685447"/><stop offset="1" stop-color="#45352c"/></linearGradient>
+<filter id="drop"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1000" height="1200" fill="url(#bg)"/>
+<circle cx="840" cy="200" r="360" fill="#fff" opacity=".17"/>
+<ellipse cx="500" cy="1001" rx="275" ry="30" fill="#696b67" opacity=".14" filter="url(#drop)"/>
+<g><path d="M348 247 Q385 216 437 211 L562 211 Q618 221 654 248 L802 348 L718 484 L650 449 L654 967 Q500 1001 345 967 L350 449 L282 484 L198 348 Z" fill="url(#fabric)" stroke="#45352c" stroke-width="4"/><path d="M431 213 Q500 277 569 213" fill="none" stroke="#45352c" stroke-width="22"/><path d="M436 217 Q500 278 566 217" fill="none" stroke="#876f5e" stroke-width="7" opacity=".7"/><path d="M350 445 L300 460 M650 445 L701 463 M356 948 Q500 983 646 948" fill="none" stroke="#876f5e" stroke-width="3" opacity=".6" stroke-dasharray="5 6"/><path d="M350 455 Q383 500 374 601 M651 453 Q626 505 630 608" fill="none" stroke="#45352c" stroke-width="3" opacity=".23"/><text x="500" y="465" text-anchor="middle" fill="#e6e0d4" font-family="Arial,sans-serif" font-weight="700" font-size="21" letter-spacing="4">RUVOR</text></g>
+<text x="68" y="77" fill="#50544b" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">RUVOR / CONCEITO VISUAL</text>
+<text x="68" y="1125" fill="#666b63" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">MARROM  /  FRENTE</text>
+<text x="68" y="1157" fill="#777b72" font-family="Arial,sans-serif" font-size="14">SIMULAÇÃO DIGITAL — NÃO É FOTO DA PEÇA FINAL</text>
+</svg>

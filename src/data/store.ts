@@ -303,6 +303,52 @@ export const products: [Product, ...Product[]] = [
     details:
       "A mesma linguagem essencial em preto washed. Imagens, valores e medidas desta prévia são ilustrativos.",
   },
+  {
+    id: "rv-007",
+    packshot: "/media/core-conceito-oliva-frente.svg",
+    slug: "camiseta-core-oliva",
+    name: "Camiseta Core Oliva",
+    subtitle: "Oversized · verde oliva · estudo visual",
+    audience: "unissex",
+    price: 149,
+    colors: [
+      {
+        name: "Verde oliva",
+        hex: "#525945",
+        image: "/media/core-conceito-oliva-no-corpo.svg",
+        front: "/media/core-conceito-oliva-frente.svg",
+      },
+    ],
+    sizes: ["P", "M", "G", "GG"],
+    images: [
+      { src: "/media/core-conceito-oliva-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Verde Oliva" },
+    ],
+    details:
+      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
+  },
+  {
+    id: "rv-008",
+    packshot: "/media/core-conceito-marrom-frente.svg",
+    slug: "camiseta-core-marrom",
+    name: "Camiseta Core Marrom",
+    subtitle: "Oversized · marrom · estudo visual",
+    audience: "unissex",
+    price: 149,
+    colors: [
+      {
+        name: "Marrom",
+        hex: "#685447",
+        image: "/media/core-conceito-marrom-no-corpo.svg",
+        front: "/media/core-conceito-marrom-frente.svg",
+      },
+    ],
+    sizes: ["P", "M", "G", "GG"],
+    images: [
+      { src: "/media/core-conceito-marrom-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Marrom" },
+    ],
+    details:
+      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
+  },
 ];
 
 /** Cores incluídas na seção editorial da Home; sem estoque ou preço definitivo. */

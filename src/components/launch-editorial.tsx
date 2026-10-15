@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MotionMedia } from "./motion-media";
-import { products, type Product, formatPrice } from "../data/store";
+import { products, formatPrice } from "../data/store";
 
 // Editorial examples of the CORE silhouette, not six separate manufactured SKUs.
 const colors = [
@@ -24,6 +24,16 @@ const colors = [
     name: "CHUMBO", short: "Chumbo", slug: "camiseta-core-chumbo",
     image: "/media/core-conceito-chumbo-frente.svg", model: "/media/core-conceito-chumbo-no-corpo.svg",
     price: products[3]!.price, conceptual: true,
+  },
+  {
+    name: "VERDE OLIVA", short: "Verde oliva", slug: "camiseta-core-oliva",
+    image: "/media/core-conceito-oliva-frente.svg", model: "/media/core-conceito-oliva-no-corpo.svg",
+    price: 149, conceptual: true,
+  },
+  {
+    name: "MARROM", short: "Marrom", slug: "camiseta-core-marrom",
+    image: "/media/core-conceito-marrom-frente.svg", model: "/media/core-conceito-marrom-no-corpo.svg",
+    price: 149, conceptual: true,
   },
 ] as const;
 
@@ -86,13 +96,10 @@ export function LaunchTriptych() {
  */
 export function StickyColorStory() {
   return (
-    <section className="sticky-color-story" aria-labelledby="sticky-story-heading">
+    <section className="sticky-color-story" aria-label="Preto washed e off-white: duas expressões da mesma camiseta">
       <div className="sticky-color-story-head section-shell">
-        <div>
-          <span className="eyebrow">RUVOR / ESCOLHA A SUA DIREÇÃO</span>
-          <h2 id="sticky-story-heading">Um corte. <em>Duas expressões.</em></h2>
-        </div>
-        <p>Role para descobrir como a mesma proposta muda com a cor.</p>
+        <span className="eyebrow">ESCOLHA A SUA DIREÇÃO</span>
+        <p>DUAS ESSÊNCIAS · O MESMO MOVIMENTO <ArrowRight size={15}/></p>
       </div>
       <div className="sticky-color-story-grid">
         <article className="sticky-color-panel sticky-color-panel--dark">
@@ -125,8 +132,8 @@ export function LaunchCollection() {
     <section className="launch-collection section-shell" id="colecao" aria-labelledby="launch-collection-heading">
       <div className="launch-collection-head">
         <div>
-          <span className="eyebrow">RUVOR / COLEÇÃO MASCULINA DE ESTREIA</span>
-          <h2 id="launch-collection-heading">Camisetas <em>essenciais.</em></h2>
+          <span className="eyebrow">RUVOR / PRIMEIRA EDIÇÃO</span>
+          <h2 id="launch-collection-heading">Coleção de estreia</h2>
         </div>
         <Link to="/homem" className="launch-collection-all">Ver coleção <ArrowUpRight size={17}/></Link>
       </div>
@@ -144,24 +151,42 @@ export function LaunchCollection() {
             </div>
           </article>
         ))}
-        <Link className="launch-collection-editorial launch-collection-editorial--wear" to="/produto/$slug" params={{slug:"camiseta-core-preto"}}>
-          <img src="/media/catalog-charcoal-man.webp" loading="lazy" alt="Caimento da camiseta RUVOR preta em modelo masculino"/>
-          <span>NO CORPO <ArrowUpRight size={16}/></span>
-        </Link>
-        <Link className="launch-collection-editorial launch-collection-editorial--detail" to="/produto/$slug" params={{slug:"camiseta-core-preto"}}>
-          <img src="/media/detail-collar.webp" loading="lazy" alt="Detalhe de tecido e gola da camiseta RUVOR preta"/>
-          <span>DE PERTO <ArrowUpRight size={16}/></span>
-        </Link>
       </div>
       <p className="launch-collection-disclaimer">
-        Quatro cores da mesma silhueta e dois recortes editoriais. Off-white e chumbo são estudos digitais; imagens e valores são demonstrativos, sem confirmação de estoque.
+        Uma modelagem, seis propostas de cor. Off-white, chumbo, oliva e marrom são estudos digitais; imagens, valores e disponibilidade ainda são demonstrativos.
       </p>
     </section>
   );
 }
 
+export function LaunchStreetSection() {
+  const frames = [
+    { src: "/media/catalog-charcoal-man.webp", alt: "Campanha editorial da camiseta preta no corpo" },
+    { src: "/media/catalog-sand-man.webp", alt: "Campanha editorial da camiseta areia no corpo" },
+    { src: "/media/campaign-hero.webp", alt: "Campanha de lançamento RUVOR em cenário urbano" },
+    { src: "/media/detail-collar.webp", alt: "Textura de gola e acabamento da camiseta" },
+    { src: "/media/packshot-core-black.webp", alt: "Camiseta RUVOR preta isolada em fotografia de produto" },
+  ] as const;
+  return (
+    <section className="launch-street section-shell" aria-labelledby="launch-street-title">
+      <div className="launch-street-intro">
+        <h2 id="launch-street-title">Na rua</h2>
+        <p>Uma marca feita para o movimento. <span>Editorial de estreia.</span></p>
+        <Link to="/na-rua">Conheça Na Rua <ArrowUpRight size={16}/></Link>
+      </div>
+      <div className="launch-street-images">
+        {frames.map((frame) => (
+          <div className="launch-street-photo" key={frame.src}>
+            <img src={frame.src} alt={frame.alt} loading="lazy"/>
+          </div>
+        ))}
+      </div>
+      <p className="launch-street-notice">Imagens editoriais de prévia, não fotografias de clientes. As marcações reais serão incluídas após autorização.</p>
+    </section>
+  );
+}
+
 export function CompactSocialPreview() {
-  const product: Product = products[0]!;
   return (
     <section className="launch-social section-shell" aria-labelledby="launch-social-heading">
       <div className="launch-social-media">

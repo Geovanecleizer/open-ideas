@@ -20,7 +20,7 @@
  <path d="M470 325 Q498 355 530 325" fill="none" stroke="#bcb6ae" stroke-width="15"/>
  <path d="M420 776 Q509 809 600 775" fill="none" stroke="#f5f0e8" stroke-width="4" opacity=".5"/>
  <path d="M418 473 Q444 513 439 650 M584 473 Q561 515 569 654" stroke="#bcb6ae" stroke-width="4" opacity=".18" fill="none"/>
- </g>
+ <text x="500" y="465" text-anchor="middle" fill="#343735" font-family="Arial,sans-serif" font-weight="700" font-size="21" letter-spacing="4">RUVOR</text></g>
 <text x="68" y="77" fill="#50544b" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">RUVOR / CONCEITO VISUAL</text>
 <text x="68" y="1125" fill="#666b63" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">OFF-WHITE  /  NO CORPO</text>
 <text x="68" y="1157" fill="#777b72" font-family="Arial,sans-serif" font-size="14">SIMULAÇÃO DIGITAL — NÃO É FOTO DA PEÇA FINAL</text>
