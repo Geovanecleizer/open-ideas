@@ -5928,24 +5928,23 @@ h3 {
    Current Home only. Prior experimental sections remain in source for later editing.
    All colours are from the existing graphite/chalk/sage/sand palette. */
 :root {
-  --rv-frame: 14px;
+  --rv-frame: 0px;
   --rv-cream: #f6f5f1;
   --rv-ink: #292e29;
   --rv-sage: #d8ddd2;
   --rv-sand: #bca792;
 }
-/* Match the curved outer top from the provided mockup, without rounding the
-   rest of the site. Keep ticker/header individually sticky and unclipped. */
+/* User requested undo: no external rounded gutter or site frame. */
 .campaign-marquee {
-  margin: 10px var(--rv-frame) 0;
-  width: auto;
-  border-radius: 24px 24px 0 0;
-  overflow: clip;
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
   isolation: isolate;
 }
 .site-header {
-  margin: 0 var(--rv-frame);
-  width: auto;
+  margin: 0;
+  width: 100%;
   background: var(--rv-cream);
 }
 .hero-cinema-video { object-fit: cover; object-position: center; }
@@ -6386,9 +6385,9 @@ h3 {
   .launch-social-media { min-height: 0; aspect-ratio: 1.65; }
 }
 @media (max-width: 600px) {
-  :root { --rv-frame: 7px; }
-  .campaign-marquee { margin-top: 7px; border-radius: 15px 15px 0 0; }
-  .site-header { margin-inline: var(--rv-frame); }
+  :root { --rv-frame: 0px; }
+  .campaign-marquee { margin: 0; border-radius: 0; }
+  .site-header { margin: 0; }
   .launch-triptych { padding: 6px var(--rv-frame) 0; }
   .launch-triptych-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .launch-tile { min-height: 270px; }
@@ -6428,4 +6427,294 @@ h3 {
   .launch-collection-editorial img { transition: none; }
   .sticky-color-panel { min-height: 75svh; }
   .sticky-color-panel-label { position: absolute; bottom: 20px; top: auto; margin-top: 0; }
+}
+
+
+/* OCT 15 visual QA correction: flat edge-to-edge header, editorial typography,
+   real 6-colour preview (concepts labelled), and a smaller first screen. */
+.campaign-marquee.campaign-marquee--static {
+  position: sticky;
+  z-index: 31;
+  top: 0;
+  min-height: 30px;
+  height: auto;
+  padding: 8px clamp(10px, 3.5vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #252723;
+  color: #f7f6f2;
+  border: 0;
+  border-radius: 0;
+  font: 700 9px "Archivo", Arial, sans-serif;
+  letter-spacing: .12em;
+  line-height: 1.45;
+  text-align: center;
+  overflow: visible;
+}
+.campaign-marquee--static::before,
+.campaign-marquee--static::after { content: none; display: none; }
+.campaign-marquee-divider { color: #bca792; font-size: 10px; }
+.site-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-content: stretch;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  width: 100%;
+  height: 69px;
+  top: 30px;
+  padding-inline: clamp(18px, 3vw, 53px);
+  border: 0;
+  border-bottom: 1px solid #e1e0d9;
+  box-shadow: none;
+}
+.site-header .wordmark {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  font-size: 28px;
+  white-space: nowrap;
+}
+.site-header .desktop-nav {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  gap: clamp(16px, 2.2vw, 32px);
+  align-items: center;
+  justify-self: start;
+}
+.site-header .header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  width: auto;
+  justify-self: end;
+}
+.site-header .desktop-nav a {
+  font-size: 10px;
+  letter-spacing: .09em;
+}
+.hero { height: clamp(420px, 47vw, 640px); }
+.hero-content h1 {
+  font-size: clamp(50px, 5.9vw, 92px);
+  max-width: 910px;
+  letter-spacing: -.06em;
+  line-height: .97;
+}
+.hero-content h1 em {
+  font-family: "Archivo", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 650;
+}
+.launch-triptych {
+  padding-top: 6px;
+}
+.launch-triptych-row { gap: 6px; margin-bottom: 6px; }
+.launch-tile { min-height: clamp(250px, 25vw, 390px); }
+.launch-tile-copy h2 {
+  font-size: clamp(30px, 3.8vw, 52px);
+  letter-spacing: -.042em;
+}
+.launch-hero-shirt {
+  min-height: clamp(320px, 34vw, 540px);
+  background: linear-gradient(122deg, #415369, #8194a9 65%, #b0c0cd);
+}
+.launch-hero-shirt-copy h2 {
+  font-size: clamp(44px, 6vw, 85px);
+  letter-spacing: -.056em;
+}
+.launch-hero-shirt > img {
+  right: 3%;
+  width: 60%;
+  height: 125%;
+  bottom: -13%;
+  mix-blend-mode: normal;
+}
+.sticky-color-story { padding-top: 0; }
+.sticky-color-story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  padding-block: 14px;
+  gap: 16px;
+}
+.sticky-color-story-head .eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+}
+.sticky-color-story-head > p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  color: #333c32;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: .1em;
+  max-width: none;
+  white-space: nowrap;
+}
+.sticky-color-story-grid { gap: 6px; }
+.sticky-color-panel { min-height: 130svh; }
+.sticky-color-panel-label h3 {
+  font-family: "Archivo", Arial, sans-serif;
+  letter-spacing: -.075em;
+  font-stretch: condensed;
+}
+.launch-collection {
+  padding-top: clamp(60px, 5vw, 90px);
+  padding-bottom: clamp(65px, 6vw, 110px);
+}
+.launch-collection-head { margin-bottom: 21px; }
+.launch-collection-head h2 {
+  font: 650 clamp(28px, 3.2vw, 47px) "Archivo", Arial, sans-serif;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+  margin-top: 10px;
+}
+.launch-collection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1.1vw, 16px);
+}
+.launch-collection-image { aspect-ratio: 4 / 4.9; }
+.launch-collection-info { font-size: 10px; }
+.launch-collection-info h3 { font-size: 11px; }
+.launch-collection-disclaimer {
+  margin-top: 18px;
+  font-size: 10px;
+}
+/* Replaces other-brand lifestyle references on the public Home with the
+   collection's own media, with truthful editorial rather than UGC labels. */
+.launch-street {
+  background: #f6f5f1;
+  padding-top: clamp(40px, 5vw, 80px);
+  padding-bottom: clamp(45px, 5vw, 75px);
+}
+.launch-street {
+  display: grid;
+  grid-template-columns: minmax(145px, .24fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(12px, 2vw, 35px);
+}
+.launch-street-intro h2 {
+  margin: 0 0 13px;
+  font: 650 clamp(29px, 3vw, 44px) "Archivo", Arial, sans-serif;
+  letter-spacing: -.06em;
+}
+.launch-street-intro p {
+  max-width: 210px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: #626c62;
+}
+.launch-street-intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 750;
+}
+.launch-street-images {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 5px;
+  min-width: 0;
+}
+.launch-street-photo {
+  aspect-ratio: .8;
+  overflow: hidden;
+  background: #dadbd5;
+}
+.launch-street-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.launch-street-photo:hover img { transform: scale(1.035); }
+.launch-street-notice {
+  grid-column: 2;
+  color: #798278;
+  font-size: 9px;
+  line-height: 1.6;
+  margin: 13px 0 0;
+}
+.launch-social {
+  background: #e6e9e1;
+}
+.launch-social-copy > a { min-height: 51px; }
+@media (min-width: 880px) {
+  .launch-collection-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .campaign-marquee.campaign-marquee--static {
+    padding-block: 7px;
+    gap: 6px;
+    min-height: 32px;
+    font-size: 8px;
+  }
+  .campaign-marquee--static > span:nth-of-type(n+4) { display: none; }
+  .site-header {
+    grid-template-columns: 1fr auto 1fr;
+    padding-inline: 15px;
+    gap: 6px;
+    height: 64px;
+    top: 32px;
+  }
+  .site-header .mobile-menu-button {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+  }
+  .site-header .wordmark {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: center;
+    font-size: 25px;
+  }
+  .site-header .desktop-nav { display: none; }
+  .site-header .header-actions { grid-row: 1; grid-column: 3; width: auto; }
+  .hero {
+    height: min(78svh, 690px);
+    min-height: 490px;
+  }
+  .hero-content h1 { font-size: clamp(45px, 11vw, 69px); }
+  .launch-tile { min-height: 270px; }
+  .launch-hero-shirt { min-height: 470px; }
+  .launch-hero-shirt > img { right: -9%; width: 99%; height: 61%; bottom: -7%; }
+  .sticky-color-story-head { min-height: 60px; }
+  .sticky-color-story-head .eyebrow { font-size: 9px; letter-spacing: .11em; }
+  .sticky-color-story-head > p { font-size: 8px; white-space: normal; max-width: 170px; }
+  .sticky-color-panel { min-height: 111svh; }
+  .launch-collection { padding-top: 54px; }
+  .launch-collection-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .launch-street {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .launch-street-intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px; }
+  .launch-street-intro h2 { margin: 0; }
+  .launch-street-intro p { grid-column: 1 / -1; grid-row: 2; max-width: 310px; }
+  .launch-street-intro a { grid-column: 2; grid-row: 1; font-size: 9px; }
+  .launch-street-images {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 8px;
+  }
+  .launch-street-photo {
+    flex: 0 0 min(56vw, 235px);
+    scroll-snap-align: start;
+  }
+  .launch-street-notice { grid-column: 1; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-street-photo img { transition: none; }
 }
