@@ -5922,3 +5922,510 @@ h3 {
   .social-revamp-catalog-info { flex-wrap: wrap; }
   .social-revamp-catalog-info a { min-height: 46px; }
 }
+
+
+/* === RUVOR / MEN'S FIRST EDITORIAL LAUNCH, OCT 2026 ===
+   Current Home only. Prior experimental sections remain in source for later editing.
+   All colours are from the existing graphite/chalk/sage/sand palette. */
+:root {
+  --rv-frame: 14px;
+  --rv-cream: #f6f5f1;
+  --rv-ink: #292e29;
+  --rv-sage: #d8ddd2;
+  --rv-sand: #bca792;
+}
+/* Match the curved outer top from the provided mockup, without rounding the
+   rest of the site. Keep ticker/header individually sticky and unclipped. */
+.campaign-marquee {
+  margin: 10px var(--rv-frame) 0;
+  width: auto;
+  border-radius: 24px 24px 0 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.site-header {
+  margin: 0 var(--rv-frame);
+  width: auto;
+  background: var(--rv-cream);
+}
+.hero-cinema-video { object-fit: cover; object-position: center; }
+
+/* Three-story layout from the approved mockup. */
+.launch-triptych {
+  padding: 9px var(--rv-frame) 0;
+  background: var(--rv-cream);
+}
+.launch-triptych-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.launch-tile {
+  position: relative;
+  min-height: clamp(290px, 28vw, 450px);
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  background: #676b66;
+  color: white;
+  isolation: isolate;
+}
+.launch-tile > img,
+.launch-tile-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.launch-tile > img { object-fit: cover; }
+.launch-tile--details > img { object-position: center; }
+.launch-tile-video .motion-poster,
+.launch-tile-video .motion-video { object-fit: cover; }
+.launch-tile::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #111714c9 0%, #1b201d5a 36%, transparent 78%);
+  z-index: 1;
+  pointer-events: none;
+}
+.launch-tile-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 3vw, 52px);
+  max-width: 530px;
+}
+.launch-tile-copy > span,
+.launch-hero-shirt-copy > span,
+.launch-hero-shirt-note {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.launch-tile-copy h2 {
+  font-size: clamp(34px, 4vw, 63px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  margin: 12px 0 10px;
+}
+.launch-tile-copy p {
+  font-size: 13px;
+  line-height: 1.65;
+  max-width: 270px;
+  margin-bottom: 17px;
+}
+.launch-tile-link,
+.launch-hero-shirt-copy > a {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 23px;
+  min-height: 46px;
+  padding: 12px 17px;
+  background: var(--rv-cream);
+  color: var(--rv-ink);
+  font-size: 10px;
+  letter-spacing: .065em;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.launch-tile-link:hover,
+.launch-hero-shirt-copy > a:hover { background: var(--rv-sage); }
+.launch-hero-shirt {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(360px, 44vw, 680px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 67% 24%, #a4b6c7 0%, #8498ae 35%, #586d83 74%, #374d63 100%);
+  color: #fff;
+}
+.launch-hero-shirt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1d2a3e72 0%, #273a5125 45%, transparent 72%);
+}
+.launch-hero-shirt-copy {
+  z-index: 2;
+  position: relative;
+  width: 46%;
+  padding: clamp(27px, 5vw, 88px);
+}
+.launch-hero-shirt-copy h2 {
+  font-size: clamp(43px, 6.2vw, 98px);
+  line-height: .99;
+  font-weight: 600;
+  letter-spacing: -.068em;
+  margin: 16px 0 15px;
+}
+.launch-hero-shirt-copy p {
+  max-width: 340px;
+  margin-bottom: 24px;
+  font-size: clamp(12px, 1.4vw, 17px);
+  line-height: 1.7;
+}
+.launch-hero-shirt > img {
+  position: absolute;
+  z-index: 1;
+  width: 61%;
+  height: 116%;
+  right: 0;
+  bottom: -9%;
+  object-fit: contain;
+  filter: drop-shadow(0 23px 18px #25334335);
+}
+.launch-hero-shirt-note {
+  position: absolute;
+  z-index: 3;
+  right: 23px;
+  bottom: 20px;
+  font-size: 8px;
+  color: #fff;
+  background: #223041ab;
+  padding: 9px 11px;
+}
+
+/* Two panels, images scroll as the text follows its sticky position. */
+.sticky-color-story {
+  background: var(--rv-cream);
+  padding-top: clamp(60px, 6vw, 106px);
+}
+.sticky-color-story-head {
+  padding-bottom: clamp(29px, 4vw, 55px);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+}
+.sticky-color-story-head h2 {
+  font-size: clamp(38px, 5.5vw, 78px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 14px 0 0;
+}
+.sticky-color-story-head > p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #657065;
+  max-width: 280px;
+  margin: 0;
+}
+.sticky-color-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 var(--rv-frame);
+  align-items: start;
+}
+.sticky-color-panel {
+  position: relative;
+  min-height: 140svh;
+  isolation: isolate;
+  background: #343a37;
+}
+.sticky-color-panel > img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.sticky-color-panel--light { background: #dedcd5; }
+.sticky-color-panel--light > img { object-fit: contain; }
+.sticky-color-panel::after {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  background: linear-gradient(transparent, #121915c9);
+  z-index: 1;
+  pointer-events: none;
+}
+.sticky-color-panel-label {
+  position: sticky;
+  z-index: 2;
+  top: calc(100svh - 195px);
+  margin-top: calc(100svh - 225px);
+  padding: 0 clamp(20px, 3vw, 56px) 31px;
+  color: #fff;
+  pointer-events: none;
+}
+.sticky-color-panel-label > span {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+.sticky-color-panel-label h3 {
+  margin: 11px 0 10px;
+  font-size: clamp(57px, 7.4vw, 126px);
+  line-height: .83;
+  letter-spacing: -.063em;
+  font-weight: 800;
+}
+.sticky-color-panel-label a {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+/* Four actual CORE colourways + two campaign perspectives. */
+.launch-collection {
+  background: var(--rv-cream);
+  padding-top: clamp(80px, 8vw, 134px);
+  padding-bottom: clamp(80px, 8vw, 120px);
+}
+.launch-collection-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+.launch-collection-head h2 {
+  font-size: clamp(37px, 5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  font-weight: 600;
+  margin: 15px 0 0;
+}
+.launch-collection-all {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.launch-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 1.1vw, 20px);
+}
+.launch-collection-card { min-width: 0; }
+.launch-collection-image {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 3.9;
+  background: #e9e8e2;
+  overflow: hidden;
+}
+.launch-collection-packshot,
+.launch-collection-onbody {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .35s ease, transform .45s ease;
+}
+.launch-collection-packshot { padding: 7%; }
+.launch-collection-onbody {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+}
+.launch-collection-image:hover .launch-collection-packshot,
+.launch-collection-image:focus-visible .launch-collection-packshot { opacity: 0; }
+.launch-collection-image:hover .launch-collection-onbody,
+.launch-collection-image:focus-visible .launch-collection-onbody { opacity: 1; transform: scale(1); }
+.launch-collection-state {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 8px 10px;
+  background: #f6f5f1e8;
+  color: var(--rv-ink);
+  font-size: 9px;
+  letter-spacing: .09em;
+  font-weight: 700;
+}
+.launch-collection-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  padding-top: 14px;
+  font-size: 11px;
+}
+.launch-collection-info h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  margin-bottom: 5px;
+}
+.launch-collection-info span { color: #687069; }
+.launch-collection-editorial {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4.15;
+  background: #c9cec7;
+  color: white;
+}
+.launch-collection-editorial img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.launch-collection-editorial:hover img { transform: scale(1.05); }
+.launch-collection-editorial::after {
+  content: "";
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, #171e1ad3);
+}
+.launch-collection-editorial > span {
+  position: absolute;
+  z-index: 1;
+  bottom: 23px;
+  left: 19px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.launch-collection-disclaimer {
+  max-width: 760px;
+  color: #707970;
+  font-size: 11px;
+  line-height: 1.75;
+  margin: 26px 0 0;
+}
+/* Male editorial images for the original Point interaction. */
+.point-mens-two-looks {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.point-mens-two-looks img { width: 100%; height: 100%; object-fit: cover; min-width: 0; }
+
+/* Smaller brand-owned social entry point. No fake Instagram chrome. */
+.launch-social {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  align-items: stretch;
+  gap: 0;
+  padding-top: clamp(55px, 6vw, 95px);
+  padding-bottom: clamp(75px, 7vw, 120px);
+  background: var(--rv-sage);
+}
+.launch-social-media {
+  position: relative;
+  min-height: 420px;
+  background: #646c62;
+}
+.launch-social-motion { position: absolute; inset: 0; }
+.launch-social-motion .motion-poster,
+.launch-social-motion .motion-video { object-fit: cover; }
+.launch-social-copy {
+  padding: clamp(34px, 6vw, 90px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.launch-social-copy h2 {
+  font-size: clamp(35px, 4.6vw, 75px);
+  line-height: 1.05;
+  letter-spacing: -.058em;
+  font-weight: 600;
+  margin: 16px 0 17px;
+}
+.launch-social-copy p { line-height: 1.8; max-width: 400px; font-size: 13px; color: #495449; }
+.launch-social-copy > a {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  background: var(--rv-ink);
+  color: #fff;
+  padding: 16px 20px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.launch-social-copy small {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #5a6859;
+  margin-top: 22px;
+}
+
+@media (min-width: 1350px) {
+  .launch-collection-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .launch-collection-image { aspect-ratio: 3 / 4; }
+}
+@media (max-width: 800px) {
+  .launch-triptych-row { grid-template-columns: 1fr 1fr; }
+  .launch-tile-copy h2 { font-size: clamp(27px, 4.2vw, 40px); }
+  .sticky-color-panel-label h3 { font-size: clamp(49px, 7vw, 76px); }
+  .launch-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .launch-social { grid-template-columns: 1fr; }
+  .launch-social-media { min-height: 0; aspect-ratio: 1.65; }
+}
+@media (max-width: 600px) {
+  :root { --rv-frame: 7px; }
+  .campaign-marquee { margin-top: 7px; border-radius: 15px 15px 0 0; }
+  .site-header { margin-inline: var(--rv-frame); }
+  .launch-triptych { padding: 6px var(--rv-frame) 0; }
+  .launch-triptych-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .launch-tile { min-height: 270px; }
+  .launch-tile-copy { padding: 22px; }
+  .launch-tile-copy h2 { font-size: 37px; }
+  .launch-hero-shirt { min-height: 470px; align-items: start; }
+  .launch-hero-shirt-copy { width: 100%; padding: 34px 23px; }
+  .launch-hero-shirt-copy h2 { font-size: 47px; max-width: 280px; }
+  .launch-hero-shirt-copy p { max-width: 280px; font-size: 11px; }
+  .launch-hero-shirt > img { width: 100%; height: 60%; right: -12%; bottom: -8%; }
+  .launch-hero-shirt-note { bottom: 12px; right: 12px; font-size: 7px; }
+  .sticky-color-story-head { align-items: start; flex-direction: column; gap: 17px; }
+  .sticky-color-story-head h2 { font-size: 39px; }
+  .sticky-color-story-grid { grid-template-columns: 1fr; gap: 7px; }
+  .sticky-color-panel { min-height: 116svh; }
+  .sticky-color-panel-label {
+    top: calc(100svh - 165px);
+    margin-top: calc(100svh - 189px);
+    padding: 0 25px 25px;
+  }
+  .sticky-color-panel-label h3 { font-size: clamp(57px, 13vw, 86px); }
+  .launch-collection-head { flex-direction: column; align-items: flex-start; gap: 19px; }
+  .launch-collection-head h2 { font-size: 43px; }
+  .launch-collection-grid { gap: 8px; }
+  .launch-collection-info { flex-direction: column; gap: 4px; }
+  .launch-collection-info h3 { font-size: 10px; }
+  .launch-collection-info span { font-size: 10px; }
+  .launch-collection-state { font-size: 8px; top: 8px; left: 8px; }
+  .launch-collection-editorial > span { font-size: 10px; left: 12px; bottom: 17px; }
+  .launch-social-media { aspect-ratio: 1 / 1; }
+  .launch-social-copy { padding: 42px 20px; }
+  .launch-social-copy h2 { font-size: 41px; }
+  .point-mens-two-looks img { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-collection-image img,
+  .launch-collection-editorial img { transition: none; }
+  .sticky-color-panel { min-height: 75svh; }
+  .sticky-color-panel-label { position: absolute; bottom: 20px; top: auto; margin-top: 0; }
+}
