@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import type { ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LaunchTriptych, StickyColorStory, LaunchCollection, CompactSocialPreview } from "../components/launch-editorial";
+import { LaunchTriptych, StickyColorStory, LaunchCollection, LaunchStreetSection, CompactSocialPreview } from "../components/launch-editorial";
 import { LookPointSection } from "../components/look-point";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -46,14 +46,17 @@ describe("RUVOR masculine launch storefront", () => {
     expect(css).toContain("top: calc(100svh - 195px);");
   });
 
-  it("shows four actual Core product colours plus two editorial panels, not invented inventory", () => {
+  it("shows six linked Core colours with conceptual status, matching the approved catalogue layout", () => {
     const { container } = render(<LaunchCollection />);
-    expect(screen.getByRole("heading", { name: /Camisetas essenciais/i })).toBeInTheDocument();
-    expect(container.querySelectorAll(".launch-collection-card")).toHaveLength(4);
-    expect(container.querySelectorAll(".launch-collection-editorial")).toHaveLength(2);
+    expect(screen.getByRole("heading", { name: /Coleção de estreia/i })).toBeInTheDocument();
+    expect(container.querySelectorAll(".launch-collection-card")).toHaveLength(6);
+    expect(container.querySelectorAll(".launch-collection-editorial")).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Ver PRETO WASHED" })).toHaveAttribute("href", "/produto/camiseta-core-preto");
     expect(screen.getByRole("link", { name: "Ver AREIA" })).toHaveAttribute("href", "/produto/camiseta-core-areia");
-    expect(screen.getByText(/quatro cores da mesma silhueta/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver VERDE OLIVA" })).toHaveAttribute("href", "/produto/camiseta-core-oliva");
+    expect(screen.getByRole("link", { name: "Ver MARROM" })).toHaveAttribute("href", "/produto/camiseta-core-marrom");
+    expect(container.querySelectorAll(".launch-collection-state")).toHaveLength(6);
+    expect(screen.getByText(/uma modelagem, seis propostas de cor/i)).toBeInTheDocument();
   });
 
   it("uses a real repository video for the smaller Instagram entry point", () => {
@@ -75,17 +78,25 @@ describe("RUVOR masculine launch storefront", () => {
     expect(home).toContain("<LaunchTriptych />");
     expect(home).toContain("<StickyColorStory />");
     expect(home).toContain("<LaunchCollection />");
-    expect(home).toContain("<StreetLookbook />");
+    expect(home).toContain("<LaunchStreetSection />");
   });
 
-  it("keeps a margin and rounded top without rounding the complete page", () => {
+  it("undoes the rounded margin, keeps an edge-to-edge header and responsive collection", () => {
     const css = readFileSync("src/styles.css", "utf8");
-    expect(css).toContain("border-radius: 24px 24px 0 0;");
-    expect(css).toContain("margin: 10px var(--rv-frame) 0;");
-    expect(css).toContain(".site-header {\n  margin: 0 var(--rv-frame);");
+    expect(css).toContain("--rv-frame: 0px;");
+    expect(css).toContain(".campaign-marquee.campaign-marquee--static");
+    expect(css).toContain("border-radius: 0;");
+    expect(css).toContain(".site-header {\n  margin: 0;");
     expect(css).toContain(".launch-triptych-row");
-    expect(css).toContain(".launch-collection-grid");
-    expect(css).toContain("@media (max-width: 600px)");
+    expect(css).toContain("grid-template-columns: repeat(6, minmax(0, 1fr));");
+    expect(css).toContain("@media (max-width: 700px)");
+  });
+
+  it("keeps the community route separate and displays a five-image editorial strip", () => {
+    const { container } = render(<LaunchStreetSection />);
+    expect(container.querySelectorAll(".launch-street-photo img")).toHaveLength(5);
+    expect(screen.getByRole("link", { name: /Conheça Na Rua/i })).toHaveAttribute("href", "/na-rua");
+    expect(screen.getByText(/não fotografias de clientes/i)).toBeInTheDocument();
   });
 
   it("keeps female routes available for future work, but excludes the link from public navigation", () => {
