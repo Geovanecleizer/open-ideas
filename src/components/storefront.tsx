@@ -18,8 +18,7 @@ import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
 const nav = [
   { label: "Home", to: "/" },
-  { label: "Homem", to: "/homem" },
-  { label: "Mulher", to: "/mulher" },
+  { label: "Camisetas", to: "/homem" },
   { label: "Sobre", to: "/sobre" },
   { label: "Na Rua", to: "/na-rua" },
 ] as const;
@@ -308,8 +307,7 @@ export function Footer() {
         <div className="footer-links">
           <div>
             <span>EXPLORAR</span>
-            <Link to="/homem">Homem</Link>
-            <Link to="/mulher">Mulher</Link>
+            <Link to="/homem">Camisetas</Link>
             <Link to="/na-rua">Na Rua</Link>
           </div>
           <div>
