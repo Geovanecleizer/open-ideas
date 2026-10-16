@@ -26,7 +26,7 @@ describe("RUVOR Home V2 vs approved editorial mockup", () => {
   it("uses a first-party video in the main hero, with a poster when loading fails", () => {
     const {container} = render(<CinematicHero/>);
     const video = container.querySelector(".rv2-hero-video");
-    expect(video).toHaveAttribute("src", "/media/hero-motion.mp4");
+    expect(video).toHaveAttribute("src", "/media/product-core-black.mp4");
     expect(video).toHaveProperty("autoplay", true);
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveProperty("loop", true);
@@ -46,7 +46,7 @@ describe("RUVOR Home V2 vs approved editorial mockup", () => {
     expect(screen.getByRole("heading",{name:"Caimento e detalhes"})).toBeInTheDocument();
     expect(screen.getByRole("heading",{name:"Peça de estreia"})).toBeInTheDocument();
     expect(container.querySelector(".rv2-mosaic-video video")).toHaveAttribute(
-      "src","/media/product-core-black.mp4",
+      "src","/media/product-core-sand.mp4",
     );
     expect(container.querySelector(".rv2-feature > img")).toHaveAttribute(
       "src","/media/packshot-relaxed-offwhite.webp",
