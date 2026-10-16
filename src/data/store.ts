@@ -6,7 +6,7 @@ export const shop = {
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
   instagramHandle: "",
-  heroVideoDesktop: "/media/hero-motion.mp4",
+  heroVideoDesktop: "/media/product-core-black.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
   // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
