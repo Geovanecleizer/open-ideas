@@ -330,3 +330,12 @@ Esta revisão substitui **a Home em React**, não apenas adiciona overrides ao C
 O mockup é uma imagem de **direção de arte**. O GitHub tem fotos `catalog-charcoal-man.webp`, `catalog-sand-man.webp`, `packshot-relaxed-offwhite.webp` e demais arquivos de prévia; ele **não contém** como arquivos separados a fotografia do modelo com gorro, os cinco retratos urbanos nem o céu/textura da campanha aprovada. Esta alteração aproxima *composição, hierarquia e interatividade*, mas **não pode afirmar correspondência pixel a pixel** sem a produção/aquisição de mídia correta e uma comparação por screenshots dos dois layouts.
 
 A revisão usa apenas o GitHub. Sem chamadas de geração do Lovable e sem consumir créditos Lovable. Apesar do sync informado em `AGENTS.md`, build/testes locais e a prévia renderizada do Lovable ainda precisam ser verificados.
+
+
+## Vídeo da capa principal — arquivo do proprietário (16/10/2026)
+
+O vídeo recebido com o nome `video capa RUVOR.mp4` tinha 54.218.927 bytes (29,49 s; H.264, 2560×1440, AAC), acima do limite de 25 MiB do upload pelo site do GitHub. Foi otimizado para **1920×1080, H.264, 30 fps, AAC**, 29,47 s e **9.862.442 bytes (9,4 MiB)**, mantendo o áudio no arquivo. A Hero continua reproduzindo em `autoplay muted loop playsInline` e não exibe controles.
+
+**ATENÇÃO — upload manual ainda necessário:** o MP4 binário não pode ser transferido pela conexão GitHub desta conversa. Baixe `hero-ruvor-otimizado.mp4` do arquivo entregue na conversa e carregue em `public/media/hero-ruvor-otimizado.mp4` na branch **main** via GitHub → Add file → Upload files → Commit changes. Certifique-se de que o nome seja exatamente esse (mesmas letras, hífens e extensão). A atualização de código já define o novo arquivo como `shop.heroVideoDesktop`; **se ele ainda estiver ausente**, `CinematicHero` recua automaticamente para `/media/product-core-black.mp4`. Quando o arquivo estiver na pasta, ele será selecionado na próxima navegação/reload, sem novo ajuste de código nem uso de créditos do Lovable.
+
+É importante confirmar os direitos de uso comercial de todos os trechos, modelos, música e logos inseridos no vídeo antes de publicá-lo como campanha oficial RUVOR. O fato de conter a palavra RUVOR na abertura não estabelece propriedade sobre filmagens ou trilha.
