@@ -1,61 +1,34 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { shop } from "../data/store";
-import { Footer, Header, ScrollCue } from "../components/storefront";
-import { LaunchTriptych, StickyColorStory, LaunchCollection, LaunchStreetSection, CompactSocialPreview } from "../components/launch-editorial";
-import { LookPointSection } from "../components/look-point";
+import { createFileRoute } from "@tanstack/react-router";
+import { Footer, Header } from "../components/storefront";
+import {
+  CinematicHero,
+  EditorialMosaic,
+  StickyColours,
+  DebutCollection,
+  StreetTeaser,
+} from "../components/home-v2";
+import "../styles/home-v2.css";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => ({
+    meta: [
+      { title: "RUVOR — Seu estilo. Seu movimento." },
+      { name: "description", content: "Conheça a primeira edição RUVOR: camisetas masculinas, cores essenciais e uma identidade feita para a rua." },
+    ],
+  }),
+});
 
 function Home() {
   return (
     <>
       <Header />
-      <main>
-        <section className="hero" aria-label="Campanha RUVOR em vídeo">
-          <div className="hero-visual hero-cinema">
-            <img
-              src={shop.heroPoster}
-              className="hero-cinema-poster"
-              alt="Campanha RUVOR em Belo Horizonte"
-              fetchPriority="high"
-            />
-            <video
-              className="hero-cinema-video"
-              src={shop.heroVideoDesktop}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={shop.heroPoster}
-              aria-hidden="true"
-              tabIndex={-1}
-            />
-          </div>
-          <div className="hero-shade" />
-          <div className="hero-content">
-            <span className="eyebrow light">RUVOR / PRIMEIRA EDIÇÃO</span>
-            <h1>Seu estilo.<br /><em>Seu movimento.</em></h1>
-            <p>Camisetas de modelagem ampla, pensadas para o seu ritmo.</p>
-            <div className="hero-links">
-              <a href="#colecao" className="button button-light">
-                Ver camisetas <ArrowUpRight size={17}/>
-              </a>
-              <Link to="/sobre" className="hero-secondary-link">
-                Nossa essência <ArrowRight size={16}/>
-              </Link>
-            </div>
-          </div>
-          <ScrollCue />
-        </section>
-
-        <LaunchTriptych />
-        <StickyColorStory />
-        <LaunchCollection />
-        <LookPointSection />
-        <LaunchStreetSection />
-        <CompactSocialPreview />
+      <main className="rv2-home">
+        <CinematicHero />
+        <EditorialMosaic />
+        <StickyColours />
+        <DebutCollection />
+        <StreetTeaser />
       </main>
       <Footer />
     </>
