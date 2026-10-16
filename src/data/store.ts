@@ -6,7 +6,10 @@ export const shop = {
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
   instagramHandle: "",
-  heroVideoDesktop: "/media/product-core-black.mp4",
+  // Arquivo otimizado enviado pelo proprietário. Se ainda não estiver no repo,
+  // a Home reproduz o vídeo anterior como alternativa.
+  heroVideoDesktop: "/media/hero-ruvor-otimizado.mp4",
+  heroVideoFallback: "/media/product-core-black.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
   // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
