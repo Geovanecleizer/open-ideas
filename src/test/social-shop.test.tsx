@@ -119,6 +119,19 @@ describe("RUVOR Home V2 vs approved editorial mockup", () => {
     expect(container.querySelector(".look-panel-bottom a")).toHaveAttribute("href","/produto/camiseta-core-areia");
   });
 
+  it("keeps faces in frame with adjustable focus and more space on both screen sizes", () => {
+    const css=readFileSync("src/styles/home-v2.css","utf8");
+    expect(css).toContain("--rv2-hero-focus-x: 50%;");
+    expect(css).toContain("--rv2-hero-focus-y: 12%;");
+    expect(css).toContain("height: clamp(520px, 49vw, 780px);");
+    expect(css).toContain("object-position: var(--rv2-hero-focus-x) var(--rv2-hero-focus-y);");
+    expect(css).toContain("--rv2-hero-focus-x: 53%;");
+    expect(css).toContain("--rv2-hero-focus-y: 9%;");
+    expect(css).toContain("height: min(84svh, 760px);");
+    expect(css).toContain("min-height: 550px;");
+    expect(css).not.toContain("object-position: 55% center;");
+  });
+
   it("uses responsive six-three-two product grids and no additional site-top rounding", () => {
     const css=readFileSync("src/styles/home-v2.css","utf8");
     expect(css).toContain("grid-template-columns: repeat(6,minmax(0,1fr));");
