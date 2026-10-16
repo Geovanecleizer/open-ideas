@@ -95,8 +95,8 @@ export function EditorialMosaic() {
       <div className="rv2-mosaic-top">
         <article className="rv2-mosaic-tile">
           <MotionMedia
-            src="/media/product-core-black.mp4"
-            poster="/media/catalog-charcoal-man.webp"
+            src="/media/product-core-sand.mp4"
+            poster="/media/catalog-sand-man.webp"
             className="rv2-mosaic-video"
             alt="Camiseta preta RUVOR em movimento"
           />
