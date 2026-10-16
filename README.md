@@ -309,3 +309,24 @@ O site continua **uma prévia**, sem checkout ativo. Antes de vender, ainda prec
 **Dois vídeos recebidos como anexos**: `9c4f5b595bc546fab1f269a18f8538b4...mp4` (30s, 1080p) e `1d73f33c791c43038844042a575be220...mp4` (29s, 720p) foram visualmente revisados. Ambos exibem campanhas de uma **outra empresa, Brooklyn Cloth**, inclusive identidade e logo. Servem como referências de ritmo/edição, **não foram publicados como suposta campanha RUVOR**; é necessária autorização de uso e, preferencialmente, um clipe original da RUVOR antes de trocar a Hero. A Home continua usando `/media/hero-motion.mp4` e os vídeos de produto RUVOR existentes. O vídeo `ruvor_editorial_candidato.mp4` não integra este commit porque ele também contém imagens da campanha de outro fabricante.
 
 **Não foram usados créditos de geração do Lovable.** O GitHub `main` sincroniza alterações com o projeto conectado, mas a publicação e o visual no preview devem ser verificados. Antes de abrir vendas, confirmar preços, estoque, fotos reais, frete, trocas e checkout.
+
+
+## Reestruturação fiel ao mockup editorial — 15/10/2026
+
+Esta revisão substitui **a Home em React**, não apenas adiciona overrides ao CSS legado.
+
+### Mudanças
+- **`src/components/home-v2.tsx`** organiza a Home em apenas cinco regiões correspondentes ao mockup aprovado: (1) Hero cinematográfica com MP4 e poster, (2) dois banners menores + um banner largo de camiseta, (3) PRETO WASHED / OFF-WHITE com movimento de texto vinculado ao scroll, (4) seis cores da coleção e (5) prévia fotográfica da seção Na Rua.
+- **`src/styles/home-v2.css`** tem todos os estilos de layout da Home com namespace `rv2-`, evitando as muitas regras históricas conflitantes em `src/styles.css`. A folha é carregada pela rota inicial `src/routes/index.tsx`. Layout desktop e mobile separado por breakpoints; produto em 6/3/2 colunas.
+- **Hero:** vídeo `/media/hero-motion.mp4`, existente no GitHub, com `catalog-charcoal-man.webp` como poster caso o arquivo não possa ser reproduzido. A mídia em movimento **não é idêntica ao modelo de gorro do mockup**, pois a fotografia/filmagem original daquele modelo não está disponível como arquivo individual.
+- **Três banners:** o primeiro usa o vídeo `/media/product-core-black.mp4`, o segundo usa `/media/detail-collar.webp` e o terceiro usa uma **fotografia de produto disponível** (`/media/packshot-relaxed-offwhite.webp`), no lugar do SVG vetor usado anteriormente. Nenhuma camisa ou logo de outra marca foi adicionado.
+- **Sticky scroll:** os painéis têm altura real acima de 1 viewport para permitir deslocamento de texto com CSS `position: sticky`; a posição é refinada por um valor `--rv2-progress` atualizado por listener de scroll passivo, com `requestAnimationFrame`. O movimento é desativado para quem prefere menos animação.
+- **Catálogo:** seis cards de cores com URLs individuais, packshot e efeito de troca para o corpo no hover (disponível também por foco de teclado). As cores que são apenas estudos visuais continuam rotuladas como conceito. Os dados de produto e checkout demonstrativos **não foram promovidos a venda real**.
+- **Na Rua:** pequena faixa editorial com cinco imagens existentes no repositório. São imagens de prévia, não postagens de clientes autorizados.
+- **Point e bloco social:** mantidos na rota `/na-rua`, abaixo de sua galeria, em vez de tornar a Home mais longa e visualmente repetitiva. Todos os links para os produtos são preservados.
+
+### Limitações importantes
+
+O mockup é uma imagem de **direção de arte**. O GitHub tem fotos `catalog-charcoal-man.webp`, `catalog-sand-man.webp`, `packshot-relaxed-offwhite.webp` e demais arquivos de prévia; ele **não contém** como arquivos separados a fotografia do modelo com gorro, os cinco retratos urbanos nem o céu/textura da campanha aprovada. Esta alteração aproxima *composição, hierarquia e interatividade*, mas **não pode afirmar correspondência pixel a pixel** sem a produção/aquisição de mídia correta e uma comparação por screenshots dos dois layouts.
+
+A revisão usa apenas o GitHub. Sem chamadas de geração do Lovable e sem consumir créditos Lovable. Apesar do sync informado em `AGENTS.md`, build/testes locais e a prévia renderizada do Lovable ainda precisam ser verificados.
