@@ -49,12 +49,12 @@
 .rv2-hero {
   /* Ajuste da capa: priorize os rostos no topo, sem recortar o arquivo MP4. */
   --rv2-hero-focus-x: 50%;
-  --rv2-hero-focus-y: 12%;
+  --rv2-hero-focus-y: 5%;
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 520px;
-  height: clamp(520px, 49vw, 780px);
+  min-height: 550px;
+  height: clamp(550px, 52vw, 820px);
   isolation: isolate;
   background: #424944;
   overflow: hidden;
@@ -478,9 +478,9 @@
   .rv2-hero {
     /* No celular, uma área um pouco mais alta para vídeos horizontais. */
     --rv2-hero-focus-x: 53%;
-    --rv2-hero-focus-y: 9%;
-    height: min(84svh, 760px);
-    min-height: 550px;
+    --rv2-hero-focus-y: 4%;
+    height: min(87svh, 780px);
+    min-height: 570px;
   }
   .rv2-hero-shade { background: linear-gradient(90deg,#0d141bc4,transparent 92%),linear-gradient(0deg,#11181c70,transparent 65%); }
   .rv2-hero-content { width: 100%; padding: 26px; align-self: center; }
