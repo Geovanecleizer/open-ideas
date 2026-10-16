@@ -47,11 +47,14 @@
 
 /* HERO — large cinematic asset first, stable poster while video buffers. */
 .rv2-hero {
+  /* Ajuste da capa: priorize os rostos no topo, sem recortar o arquivo MP4. */
+  --rv2-hero-focus-x: 50%;
+  --rv2-hero-focus-y: 12%;
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 430px;
-  height: clamp(460px, 43vw, 690px);
+  min-height: 520px;
+  height: clamp(520px, 49vw, 780px);
   isolation: isolate;
   background: #424944;
   overflow: hidden;
@@ -63,7 +66,7 @@
   height: 100%;
   width: 100%;
   object-fit: cover;
-  object-position: 52% 33%;
+  object-position: var(--rv2-hero-focus-x) var(--rv2-hero-focus-y);
 }
 .rv2-hero-poster { z-index: -3; }
 .rv2-hero-video {
@@ -472,8 +475,13 @@
 }
 @media (max-width: 700px) {
   .rv2-home { --rv2-edge: 6px; }
-  .rv2-hero { height: min(77svh, 690px); min-height: 495px; }
-  .rv2-hero-poster,.rv2-hero-video { object-position: 55% center; }
+  .rv2-hero {
+    /* No celular, uma área um pouco mais alta para vídeos horizontais. */
+    --rv2-hero-focus-x: 53%;
+    --rv2-hero-focus-y: 9%;
+    height: min(84svh, 760px);
+    min-height: 550px;
+  }
   .rv2-hero-shade { background: linear-gradient(90deg,#0d141bc4,transparent 92%),linear-gradient(0deg,#11181c70,transparent 65%); }
   .rv2-hero-content { width: 100%; padding: 26px; align-self: center; }
   .rv2-hero-content h1 { font-size: clamp(47px, 10.5vw, 72px); max-width: 490px; }
