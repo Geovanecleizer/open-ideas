@@ -56,6 +56,15 @@ const launchColours = [
 
 export function CinematicHero() {
   const [loaded, setLoaded] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string>(shop.heroVideoDesktop);
+  const handleVideoError = () => {
+    setLoaded(false);
+    // A versão comprimida ficará disponível assim que o arquivo for enviado ao
+    // GitHub. Enquanto isso, preserve o vídeo da Hero que já existe no projeto.
+    if (videoSrc === shop.heroVideoDesktop) {
+      setVideoSrc(shop.heroVideoFallback);
+    }
+  };
   return (
     <section className="rv2-hero" aria-label="Coleção de estreia RUVOR">
       <img
@@ -66,11 +75,11 @@ export function CinematicHero() {
       />
       <video
         className={`rv2-hero-video${loaded ? " rv2-hero-video--ready" : ""}`}
-        src={shop.heroVideoDesktop}
+        src={videoSrc}
         autoPlay muted loop playsInline preload="auto"
         poster="/media/catalog-charcoal-man.webp"
         onLoadedData={() => setLoaded(true)}
-        onError={() => setLoaded(false)}
+        onError={handleVideoError}
         aria-hidden="true"
         tabIndex={-1}
         disablePictureInPicture

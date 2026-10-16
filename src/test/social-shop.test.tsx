@@ -26,7 +26,7 @@ describe("RUVOR Home V2 vs approved editorial mockup", () => {
   it("uses a first-party video in the main hero, with a poster when loading fails", () => {
     const {container} = render(<CinematicHero/>);
     const video = container.querySelector(".rv2-hero-video");
-    expect(video).toHaveAttribute("src", "/media/product-core-black.mp4");
+    expect(video).toHaveAttribute("src", "/media/hero-ruvor-otimizado.mp4");
     expect(video).toHaveProperty("autoplay", true);
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveProperty("loop", true);
@@ -35,6 +35,17 @@ describe("RUVOR Home V2 vs approved editorial mockup", () => {
     );
     expect(screen.getByRole("heading",{name:/Seu estilo.*Seu movimento/i})).toBeInTheDocument();
     expect(screen.getByRole("link",{name:/Ver camisetas/})).toHaveAttribute("href","#colecao");
+    fireEvent.loadedData(video!);
+    expect(video).toHaveClass("rv2-hero-video--ready");
+  });
+
+  it("uses the existing video as fallback until the optimized file is uploaded", () => {
+    const { container } = render(<CinematicHero />);
+    const video = container.querySelector(".rv2-hero-video");
+    expect(video).toHaveAttribute("src", "/media/hero-ruvor-otimizado.mp4");
+    fireEvent.error(video!);
+    expect(video).toHaveAttribute("src", "/media/product-core-black.mp4");
+    expect(video).not.toHaveClass("rv2-hero-video--ready");
     fireEvent.loadedData(video!);
     expect(video).toHaveClass("rv2-hero-video--ready");
   });
