@@ -15,8 +15,8 @@ export function CampaignMarquee() {
     return () => window.clearInterval(id);
   }, []);
   const message = isOfferLive
-    ? `RUVOR  /  ${promotion.label.toUpperCase()}  /  `
-    : "PRETO WASHED   ✳   AREIA   ✳   OFF-WHITE   ✳   ESCOLHA SEU CAIMENTO   ✳   ";
+    ? `DRAUX  /  ${promotion.label.toUpperCase()}  /  `
+    : "DRAUX   ✳   ESSENTIAL 001   ✳   PRETO WASHED   ✳   OFF-WHITE   ✳   DESIGN SEM EXCESSO   ✳   ";
   const items = Array.from({ length: 4 }, (_, index) => <span key={index}>{message}</span>);
   return (
     <div

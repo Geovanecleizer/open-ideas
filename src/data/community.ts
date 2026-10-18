@@ -1,8 +1,8 @@
 /**
- * Curadoria manual das marcações RUVOR.
+ * Curadoria manual das marcações DRAUX.
  *
  * Marcar a marca NÃO dá autorização automática de republicação.
- * Antes de publicar um post, confirme permissão da pessoa, que a peça é RUVOR
+ * Antes de publicar um post, confirme permissão da pessoa, que a peça é DRAUX
  * e que o perfil/link pertencem à postagem correta.
  */
 export type CommunityPost = {
@@ -23,26 +23,10 @@ export type CommunityPost = {
 export const communityPosts: CommunityPost[] = [];
 
 export const communityPreview = [
-  {
-    id: "preview-denim",
-    image: "/media/street-style-denim.webp",
-    alt: "Referência de estilo: look com blusa de poá e jeans amplo diante de fachada urbana",
-  },
-  {
-    id: "preview-leather",
-    image: "/media/street-style-leather.webp",
-    alt: "Referência de estilo: jaqueta preta e calça camuflada em cenário industrial",
-  },
-  {
-    id: "preview-textures",
-    image: "/media/street-style-textures.webp",
-    alt: "Referência de estilo: jaqueta marrom e jeans amplo em ambiente arquitetônico",
-  },
-  {
-    id: "preview-green",
-    image: "/media/street-style-green.webp",
-    alt: "Referência de estilo: look verde e azul com calça jeans ampla em cenário urbano",
-  },
+  { id: "preview-core", image: "/media/catalog-charcoal-man.webp", alt: "Referência editorial masculina com camiseta preta" },
+  { id: "preview-sand", image: "/media/catalog-sand-man.webp", alt: "Referência editorial masculina com camiseta areia" },
+  { id: "preview-city", image: "/media/collection-man-editorial.webp", alt: "Fotografia editorial masculina em ambiente urbano" },
+  { id: "preview-detail", image: "/media/detail-collar.webp", alt: "Detalhe de gola e tecido da coleção em estudo" },
 ] as const;
 
 const instagramHandle = /^[a-z\d._]{1,30}$/i;

@@ -7,7 +7,7 @@ type GalleryMode = "home" | "page";
 
 function InstagramInvite({ compact = false }: { compact?: boolean }) {
   const configuredHandle = shop.instagramHandle.trim().replace(/^@/, "");
-  const handle = configuredHandle ? `@${configuredHandle}` : "o perfil oficial da RUVOR";
+  const handle = configuredHandle ? `@${configuredHandle}` : "o perfil oficial da DRAUX";
   const validLink = shop.instagramUrl.startsWith("https://www.instagram.com/")
     ? shop.instagramUrl
     : "";
@@ -15,7 +15,7 @@ function InstagramInvite({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? "community-invite community-invite--compact" : "community-invite"}>
       <Instagram size={19} aria-hidden="true" />
-      <span>Use sua RUVOR, publique seu look e marque {handle}.</span>
+      <span>Vista DRAUX, registre seu estilo e marque {handle}.</span>
       {validLink && (
         <a href={validLink} target="_blank" rel="noopener noreferrer">
           Acessar perfil <ArrowUpRight size={15} />
@@ -48,11 +48,11 @@ export function CommunityGallery({
       <div className="community-feed-head section-shell">
         <div className="community-feed-heading">
           <span className="eyebrow">
-            {demo ? "RUVOR / PRÉVIA DA COMUNIDADE" : "RUVOR / ÚLTIMAS MARCAÇÕES"}
+            {demo ? "DRAUX / PRÉVIA DA COMUNIDADE" : "DRAUX / ÚLTIMAS MARCAÇÕES"}
           </span>
           <h2 id={mode === "home" ? "community-home-heading" : "community-page-heading"}>
             {demo ? (
-              <>Seu look pode <em>estar aqui.</em></>
+              <>A rua é o <em>próximo capítulo.</em></>
             ) : (
               <>Quem veste, <em>faz a rua.</em></>
             )}
@@ -61,8 +61,8 @@ export function CommunityGallery({
         <div className="community-feed-intro">
           <p>
             {demo
-              ? "Uma amostra de como as fotos da comunidade vão aparecer. Cada publicação aprovada terá o @ de quem veste a RUVOR."
-              : "Pessoas, estilos e histórias de quem escolheu vestir RUVOR. Novas marcações aprovadas aparecem primeiro."}
+              ? "Uma amostra de como as fotos da comunidade vão aparecer. Cada publicação aprovada terá o @ de quem veste a DRAUX."
+              : "Pessoas, estilos e histórias de quem escolheu vestir DRAUX. Novas marcações aprovadas aparecem primeiro."}
           </p>
           <InstagramInvite compact />
         </div>
@@ -70,7 +70,7 @@ export function CommunityGallery({
 
       <div
         className="community-feed-grid"
-        aria-label={demo ? "Exemplo de galeria de marcações" : "Fotos autorizadas da comunidade RUVOR"}
+        aria-label={demo ? "Exemplo de galeria de marcações" : "Fotos autorizadas da comunidade DRAUX"}
       >
         {items.map((item) => {
           const sample = demo;
@@ -96,7 +96,7 @@ export function CommunityGallery({
               <figcaption>
                 <span className="community-feed-profile">{user}</span>
                 <span className="community-feed-caption">
-                  {sample ? "PRÉVIA DE MARCAÇÃO" : (item as CommunityPost).caption || "RUVOR NA RUA"}
+                  {sample ? "PRÉVIA DE MARCAÇÃO" : (item as CommunityPost).caption || "DRAUX NA RUA"}
                 </span>
               </figcaption>
             </figure>
@@ -107,11 +107,11 @@ export function CommunityGallery({
       <div className="community-feed-foot section-shell">
         {demo ? (
           <p>
-            Demonstração visual: as fotos acima não são publicações de clientes usando RUVOR.
+            Demonstração visual: as fotos acima não são publicações de clientes usando DRAUX.
             Entradas reais substituem estes exemplos após autorização e curadoria.
           </p>
         ) : (
-          <p>Somente fotos autorizadas de pessoas usando peças RUVOR.</p>
+          <p>Somente fotos autorizadas de pessoas usando peças DRAUX.</p>
         )}
         {mode === "home" && (
           <Link className="arrow-link" to="/na-rua">
@@ -122,16 +122,16 @@ export function CommunityGallery({
       {mode === "page" && (
         <div className="community-participate section-shell">
           <div>
-            <span className="eyebrow">FAÇA PARTE / RUVOR NA RUA</span>
+            <span className="eyebrow">FAÇA PARTE / DRAUX NA RUA</span>
             <h3>Vestiu. Fotografou. <em>Marcou.</em></h3>
             <p>
-              Publique seu look com uma peça RUVOR e marque o perfil oficial da marca.
+              Publique seu look com uma peça DRAUX e marque o perfil oficial da marca.
               A equipe poderá entrar em contato para pedir autorização de republicação.
               A marcação não garante a publicação automática.
             </p>
           </div>
           <div className="community-participate-steps" aria-label="Como participar">
-            <span><b>01</b> Vista sua peça RUVOR</span>
+            <span><b>01</b> Vista sua peça DRAUX</span>
             <span><b>02</b> Compartilhe sua foto e marque a marca</span>
             <span><b>03</b> Autorize a republicação se for selecionado</span>
           </div>

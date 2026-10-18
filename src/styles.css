@@ -5922,3 +5922,27 @@ h3 {
   .social-revamp-catalog-info { flex-wrap: wrap; }
   .social-revamp-catalog-info a { min-height: 46px; }
 }
+
+/* DRAUX: restrained premium editorial finish, preserving the restored layout. */
+:root {
+  --ruvor-ink: #252525;
+  --ruvor-paper: #f7f6f3;
+  --ruvor-chalk: #f6f5f1;
+  --ruvor-sage: #e4e3df;
+  --ruvor-sand: #b9b5ae;
+  --ruvor-accent: #6b6a67;
+  --ruvor-line: #d8d6d1;
+}
+.wordmark, .footer-logo, .ruvor-collaboration-brand {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: .005em;
+}
+.wordmark-dot, .ruvor-collaboration-brand span { color: #aaa49a; }
+.home-shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-collection-interlude { background: #e6e4df; }
+.ruvor-collaboration-band { background: #242424; border-color: #333; }
+.social-shop.social-shop--revamp { background: #f0efeb; }
+@media (max-width: 960px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .hero-cinema-video { display: none; } }
