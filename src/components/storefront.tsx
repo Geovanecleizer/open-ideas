@@ -11,7 +11,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { formatPrice, products, resolveProductColor, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
@@ -25,6 +25,7 @@ const nav = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { count, setIsOpen } = useCart();
@@ -101,7 +102,7 @@ export function Header() {
           </button>
         </div>
       </header>
-      {menuOpen && <EditorialMenu items={nav} onClose={() => setMenuOpen(false)} />}
+      {menuOpen && <EditorialMenu items={nav} onClose={closeMenu} />}
       {searchOpen && <SearchPanel close={() => setSearchOpen(false)} />}
       <CartDrawer />
     </>

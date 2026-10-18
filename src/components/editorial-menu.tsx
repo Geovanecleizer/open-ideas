@@ -12,8 +12,6 @@ const images = [
 export function EditorialMenu({ items, onClose }: { items: readonly MenuLink[]; onClose: () => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
 
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -25,7 +23,7 @@ export function EditorialMenu({ items, onClose }: { items: readonly MenuLink[]; 
     const trapFocus = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        closeRef.current();
+        onClose();
         return;
       }
       if (event.key !== "Tab" || !dialog) return;
@@ -46,7 +44,7 @@ export function EditorialMenu({ items, onClose }: { items: readonly MenuLink[]; 
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
-  }, []);
+  }, [onClose]);
 
   return (
     <div className="editorial-menu-overlay" onMouseDown={(event) => {
