@@ -15,6 +15,21 @@ O vídeo principal mais recente foi preservado **sem alterar seus bytes**:
 
 **Atenção:** o vídeo e alguns arquivos de mídia vieram da fase RUVOR e podem conter elementos visuais da marca antiga. Antes de publicar DRAUX, revise cada quadro do vídeo e as fotos e substitua os materiais que exibirem outra identidade.
 
+## Chapter 001 — lançamento enxuto
+
+A DRAUX apresenta **duas e somente duas propostas de camisetas**, ambas masculinas:
+
+1. **DRAUX Essential 001** — preto washed, oversized boxy, wordmark DRAUX discreto, monograma D na manga e costas limpas.
+2. **DRAUX Signature 002** — chumbo washed, mesma direção de silhueta, assinatura pequena na frente e composição DRAUX / PRESENÇA SEM EXCESSO. nas costas.
+
+A vitrine principal contém **dois cards**, sem variantes areia/off-white, filtros de catálogo ou uma grade de quatro produtos. A Home mostra o vídeo preservado, o lançamento Chapter 001, as duas propostas e a narrativa da marca. As rotas `/colecao` e `/homem` apresentam a mesma seleção; `/produto/camiseta-essential-001` e `/produto/camiseta-signature-002` são as páginas das peças. Slugs antigos não são mais apresentados na vitrine.
+
+**Arte conceitual:** `public/media/draux-{essential-001,signature-002}-{front,back}-concept.svg`. São ilustrações de design feitas para a organização do site, **não são fotos de peças produzidas**. A cor off-white fica fora desta fase e só deve retornar quando houver uma decisão de produção.
+
+**Commerce:** valores e tamanhos continuam ilustrativos; há seleção em sacola demonstrativa sem checkout ativo. A chave local da sacola foi alterada para não misturar modelos legados com as duas peças do novo capítulo. Frete cortesia continua desativado enquanto não houver política real.
+
+**Próximas etapas comerciais:** aprovar protótipos, validar caimento e gramatura, produzir fotografias de frente/costas e editorial com as peças físicas, confirmar valores, grade, estoque e logística. Revisar o vídeo hero legado, que ainda pode conter elementos RUVOR.
+
 ## Como executar
 
 ```bash
@@ -32,7 +47,7 @@ pnpm build
 
 ## Estrutura
 
-- `src/routes/index.tsx` — Home restaurada, hero em vídeo e seções editoriais.
+- `src/routes/index.tsx` — Home Chapter 001, vídeo preservado e apenas duas peças.
 - `src/data/store.ts` — dados do catálogo masculino e fontes de vídeo.
 - `src/components/storefront.tsx` — cabeçalho, navegação, sacola e rodapé.
 - `src/components/social-shop.tsx` — demonstração editorial inspirada em redes sociais, não posts reais.

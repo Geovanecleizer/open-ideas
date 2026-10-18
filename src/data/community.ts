@@ -14,7 +14,7 @@ export type CommunityPost = {
   postUrl?: string;
   caption?: string;
   permissionConfirmed: boolean;
-  wearingRuvorConfirmed: boolean;
+  wearingDrauxConfirmed: boolean;
   approved: boolean;
 };
 
@@ -37,7 +37,7 @@ export function approvedCommunityPosts(posts: readonly CommunityPost[] = communi
       (post) =>
         post.approved &&
         post.permissionConfirmed &&
-        post.wearingRuvorConfirmed &&
+        post.wearingDrauxConfirmed &&
         Boolean(post.image.trim()) &&
         instagramHandle.test(post.handle.replace(/^@/, "")) &&
         Number.isFinite(Date.parse(post.publishedAt)),

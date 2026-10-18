@@ -120,7 +120,7 @@ export function InformationPage({ page }: { page: string }) {
                 <em>Presença por definição.</em>
               </h2>
               <p>
-                O primeiro capítulo começa com camisetas masculinas de silhueta ampla e linguagem visual precisa. Cada detalhe contribui para uma peça com identidade própria.
+                O Chapter 001 apresenta duas propostas masculinas: Essential 001, de assinatura discreta, e Signature 002, com composição tipográfica nas costas. A modelagem e os materiais serão validados com protótipos antes de qualquer lançamento comercial.
               </p>
               <p>
                 O projeto ainda está sendo preparado. Esta prévia mostra a direção criativa;
