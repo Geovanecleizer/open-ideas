@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PageRouteImport } from './routes/$page'
+import { Route as ColecaoRouteImport } from './routes/colecao'
 import { Route as ContaRouteImport } from './routes/conta'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntregaETrocasRouteImport } from './routes/entrega-e-trocas'
@@ -32,6 +33,11 @@ const IndexRoute = IndexRouteImport.update({
 const PageRoute = PageRouteImport.update({
   id: '/$page',
   path: '/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColecaoRoute = ColecaoRouteImport.update({
+  id: '/colecao',
+  path: '/colecao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContaRoute = ContaRouteImport.update({
@@ -98,6 +104,7 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$page': typeof PageRoute
+  '/colecao': typeof ColecaoRoute
   '/conta': typeof ContaRoute
   '/contato': typeof ContatoRoute
   '/entrega-e-trocas': typeof EntregaETrocasRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$page': typeof PageRoute
+  '/colecao': typeof ColecaoRoute
   '/conta': typeof ContaRoute
   '/contato': typeof ContatoRoute
   '/entrega-e-trocas': typeof EntregaETrocasRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$page': typeof PageRoute
+  '/colecao': typeof ColecaoRoute
   '/conta': typeof ContaRoute
   '/contato': typeof ContatoRoute
   '/entrega-e-trocas': typeof EntregaETrocasRoute
@@ -149,6 +158,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$page'
+    | '/colecao'
     | '/conta'
     | '/contato'
     | '/entrega-e-trocas'
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$page'
+    | '/colecao'
     | '/conta'
     | '/contato'
     | '/entrega-e-trocas'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$page'
+    | '/colecao'
     | '/conta'
     | '/contato'
     | '/entrega-e-trocas'
@@ -198,6 +210,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PageRoute: typeof PageRoute
+  ColecaoRoute: typeof ColecaoRoute
   ContaRoute: typeof ContaRoute
   ContatoRoute: typeof ContatoRoute
   EntregaETrocasRoute: typeof EntregaETrocasRoute
@@ -226,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/$page'
       fullPath: '/$page'
       preLoaderRoute: typeof PageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colecao': {
+      id: '/colecao'
+      path: '/colecao'
+      fullPath: '/colecao'
+      preLoaderRoute: typeof ColecaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conta': {
@@ -318,6 +338,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PageRoute: PageRoute,
+  ColecaoRoute: ColecaoRoute,
   ContaRoute: ContaRoute,
   ContatoRoute: ContatoRoute,
   EntregaETrocasRoute: EntregaETrocasRoute,
