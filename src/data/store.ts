@@ -1,7 +1,7 @@
 export const shop = {
   name: "DRAUX",
   tagline: "Presença sem excesso.",
-  location: "Belo Horizonte, Brasil",
+  location: "Brasil",
   checkoutEnabled: false,
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.

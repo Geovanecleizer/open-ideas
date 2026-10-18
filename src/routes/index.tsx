@@ -91,7 +91,7 @@ function CollaborationBand() {
   return (
     <aside className="draux-collaboration-band" aria-label="Faixa institucional da DRAUX">
       <div className="draux-collaboration-inner section-shell">
-        <span className="draux-collaboration-brand">DRAUX<span>.</span></span>
+        <span className="draux-collaboration-brand">DRAUX</span>
         <span>DESIGN AUTORAL</span>
         <span>BRASIL</span>
         <span>STREETWEAR CONTEMPORÂNEO</span>
@@ -112,7 +112,7 @@ function Home() {
             <img
               src={shop.heroPoster}
               className="hero-cinema-poster"
-              alt="Campanha editorial DRAUX"
+              alt="Prévia editorial da coleção"
               fetchPriority="high"
             />
             <video

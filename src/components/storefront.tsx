@@ -64,7 +64,7 @@ export function Header() {
           ))}
         </nav>
         <Link className="wordmark" to="/" aria-label="DRAUX, início">
-          DRAUX<span className="wordmark-dot">.</span>
+          DRAUX
         </Link>
         <div className="header-actions">
           <button
@@ -92,7 +92,7 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="drawer-head">
-              <strong>DRAUX.</strong>
+              <strong>DRAUX</strong>
               <button
                 className="icon-button"
                 onClick={() => setMenuOpen(false)}
@@ -295,7 +295,7 @@ export function Footer() {
       <div className="footer-top">
         <div>
           <Link className="footer-logo" to="/">
-            DRAUX.
+            DRAUX
           </Link>
           <p>
             Essenciais para viver a rua.
@@ -329,7 +329,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} DRAUX. Marca em desenvolvimento.</span>
+        <span>© {new Date().getFullYear()} DRAUX — marca em desenvolvimento.</span>
         <span>Brasil · BRL R$</span>
       </div>
     </footer>
