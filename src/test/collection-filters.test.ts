@@ -1,31 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { products, filteredCollectionProducts, resolveProductColor } from "../data/store";
 
-describe("DRAUX masculine collection filters", () => {
-  it("exposes only the masculine preview catalog", () => {
-    expect(products).toHaveLength(4);
-    expect(products.every((product) => product.audience === "homem")).toBe(true);
-    expect(products.some((product) => product.slug.includes("relaxed"))).toBe(false);
+describe("DRAUX Chapter 001 catalog", () => {
+  it("contains exactly two distinct masculine designs", () => {
+    expect(products).toHaveLength(2);
+    expect(products.map((p) => p.slug)).toEqual(["camiseta-essential-001", "camiseta-signature-002"]);
+    expect(products.every((p) => p.audience === "homem")).toBe(true);
+    expect(products.map((p) => p.colors[0].name)).toEqual(["Preto washed", "Chumbo washed"]);
   });
-
-  it("deduplicates the sand variation", () => {
-    const cards = filteredCollectionProducts("homem", "Areia", "todos", "featured");
-    expect(cards).toHaveLength(1);
-    expect(resolveProductColor(cards[0]!, "Areia").resolved.slug).toBe("camiseta-core-areia");
+  it("filters within a model, never remapping Essential into Signature", () => {
+    expect(filteredCollectionProducts("homem", "Preto washed", "todos", "featured").map(p => p.name)).toEqual(["DRAUX Essential 001"]);
+    expect(filteredCollectionProducts("homem", "Chumbo washed", "todos", "featured").map(p => p.name)).toEqual(["DRAUX Signature 002"]);
+    expect(filteredCollectionProducts("homem", "Areia", "todos", "featured")).toHaveLength(0);
+    expect(resolveProductColor(products[0], "Chumbo washed").resolved.id).toBe(products[0].id);
   });
-
-  it("shows only the Core off-white concept in the off-white filter", () => {
-    const cards = filteredCollectionProducts("homem", "Off-white", "todos", "featured");
-    expect(cards).toHaveLength(1);
-    expect(resolveProductColor(cards[0]!, "Off-white").resolved.slug).toBe("camiseta-core-offwhite");
-  });
-
-  it("keeps size and price sorting for the masculine assortment", () => {
-    const all = filteredCollectionProducts("homem", "todas", "todos", "featured");
-    const ascending = filteredCollectionProducts("homem", "todas", "todos", "price-asc");
-    const unavailable = filteredCollectionProducts("homem", "Areia", "XGG", "featured");
-    expect(all).toHaveLength(4);
-    expect(ascending.map((product) => product.price)).toEqual([149, 149, 149, 149]);
-    expect(unavailable).toHaveLength(0);
+  it("preserves real size options for each concept while prices remain illustrative", () => {
+    expect(filteredCollectionProducts("homem", "todas", "todos", "featured")).toHaveLength(2);
+    expect(filteredCollectionProducts("homem", "todas", "GG", "featured")).toHaveLength(2);
+    expect(filteredCollectionProducts("homem", "todas", "XGG", "featured")).toHaveLength(0);
+    expect(products.every(p => p.price === 149 && p.details.includes("ilustrativ"))).toBe(true);
   });
 });

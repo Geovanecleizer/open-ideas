@@ -4,7 +4,7 @@ import { useState } from "react";
 import { products } from "../data/store";
 
 /** Restored from the original Home: interactive product POINTs on the campaign photo. */
-const pointProducts = [products[0]!, products[2]!] as const;
+const pointProducts = [products[0]!, products[1]!] as const;
 
 export function LookPointSection() {
   const [look, setLook] = useState(0);
@@ -37,7 +37,7 @@ export function LookPointSection() {
           <button
             type="button"
             className={`hotspot hotspot-one ${look === 0 ? "active" : ""}`}
-            aria-label="Point: selecionar camiseta preta"
+            aria-label="Point: selecionar Essential 001"
             aria-pressed={look === 0}
             onClick={() => setLook(0)}
           >
@@ -46,7 +46,7 @@ export function LookPointSection() {
           <button
             type="button"
             className={`hotspot hotspot-two ${look === 1 ? "active" : ""}`}
-            aria-label="Point: selecionar camiseta off-white"
+            aria-label="Point: selecionar Signature 002"
             aria-pressed={look === 1}
             onClick={() => setLook(1)}
           >

@@ -48,7 +48,7 @@ export function FeaturedCoreSection() {
           <span className="eyebrow">DRAUX / PEÇA EM DESTAQUE</span>
           <h2 id="core-featured-heading">Essencial, <em>de perto.</em></h2>
         </div>
-        <p>Uma camiseta. Três caminhos de cor. Explore o corte, os detalhes e as possibilidades.</p>
+        <p>A primeira peça do capítulo: frente limpa, assinatura DRAUX e modelagem em estudo.</p>
       </div>
 
       <div className="core-featured-layout section-shell">
@@ -118,7 +118,7 @@ export function FeaturedCoreSection() {
         </div>
 
         <div className="core-featured-info">
-          <span className="eyebrow">CAMISETA CORE / MODELAGEM OVERSIZED</span>
+          <span className="eyebrow">ESSENTIAL 001 / MODELAGEM OVERSIZED</span>
           <h3>{activeProduct.name}</h3>
           <p className="core-featured-variant-description">{activeProduct.subtitle}</p>
           <p className="core-featured-price">{formatPrice(activeProduct.price)}</p>
@@ -188,8 +188,8 @@ export function FeaturedCoreSection() {
           </Link>
           <p className="core-featured-honest">
             {conceptColor
-              ? "Off-white e chumbo são estudos de cor. As imagens são ilustrações digitais, não fotos de peças produzidas. Valor ilustrativo; sem estoque confirmado."
-              : "As vistas de costas e lateral são simulações digitais de caimento; não substituem fotografias reais."}
+              ? "Imagens digitais e valores ilustrativos. Não há peças físicas ou estoque confirmados."
+              : "As imagens da frente e das costas são propostas digitais, não fotos de peças produzidas."}
             {" "}A sacola é demonstrativa e não processa pagamentos.
           </p>
         </div>

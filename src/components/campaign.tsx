@@ -16,7 +16,7 @@ export function CampaignMarquee() {
   }, []);
   const message = isOfferLive
     ? `DRAUX  /  ${promotion.label.toUpperCase()}  /  `
-    : "DRAUX   ✳   ESSENTIAL 001   ✳   PRETO WASHED   ✳   OFF-WHITE   ✳   DESIGN SEM EXCESSO   ✳   ";
+    : "DRAUX   ✳   CHAPTER 001   ✳   ESSENTIAL 001   ✳   SIGNATURE 002   ✳   PRETO WASHED   ✳   CHUMBO WASHED   ✳   ";
   const items = Array.from({ length: 4 }, (_, index) => <span key={index}>{message}</span>);
   return (
     <div

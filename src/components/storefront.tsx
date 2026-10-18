@@ -321,7 +321,7 @@ export function Footer() {
         <div className="footer-links">
           <div>
             <span>EXPLORAR</span>
-            <Link to="/homem">Homem</Link>
+            <Link to="/colecao">Coleção 001</Link>
             <Link to="/na-rua">Na Rua</Link>
           </div>
           <div>
@@ -439,12 +439,10 @@ export function ProductCard({
             height={1200}
           />
           <span className="product-badge">
-             {active.packshot.includes("/core-conceito-")
-               ? "CONCEITO"
-               : "ESSENTIAL"}
+             CONCEITO
            </span>
           <span className="product-motion-hint" aria-hidden="true">
-            Veja no corpo <ArrowRight size={13} />
+            Veja as costas <ArrowRight size={13} />
           </span>
         </Link>
         <button
@@ -452,9 +450,9 @@ export function ProductCard({
           className="product-card-view-toggle"
           onClick={() => setShowEditorial((value) => !value)}
           aria-pressed={showEditorial}
-          aria-label={showEditorial ? "Mostrar peça isolada" : "Ver peça no corpo"}
+          aria-label={showEditorial ? "Mostrar frente" : "Ver costas"}
         >
-          {showEditorial ? "PEÇA" : "NO CORPO"}
+          {showEditorial ? "FRENTE" : "COSTAS"}
         </button>
         <button
           type="button"
@@ -513,7 +511,7 @@ export function ProductCard({
         </div>
         <b>{formatPrice(active.price)}</b>
       </div>
-      <div className="card-swatches" role="group" aria-label={`Cores de ${product.name}`} onPointerLeave={() => setPreviewColor(null)}>
+      {product.colors.length > 1 && <div className="card-swatches" role="group" aria-label={`Cores de ${product.name}`} onPointerLeave={() => setPreviewColor(null)}>
         {product.colors.map((item) => (
           <button
             key={item.name}
@@ -533,7 +531,7 @@ export function ProductCard({
             <span style={{ backgroundColor: item.hex }} />
           </button>
         ))}
-      </div>
+      </div>}
       {quickOpen && (
         <dialog
           ref={dialog}
@@ -613,7 +611,7 @@ export function QuickPurchase({
         <div className="selection-label">
           <span>COR — {color}</span>
         </div>
-        <div className="swatches">
+        {product.colors.length > 1 && <div className="swatches">
           {product.colors.map((item) => (
             <button
               key={item.name}
@@ -634,7 +632,7 @@ export function QuickPurchase({
               <span style={{ backgroundColor: item.hex }} />
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       <div className="selection-group">
         <div className="selection-label">

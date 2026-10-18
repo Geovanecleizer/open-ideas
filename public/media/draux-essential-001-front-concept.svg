@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+ <title id="title">DRAUX Essential 001 — frente · conceito</title>
+ <desc id="desc">Ilustração digital do design proposto. Não representa camiseta fabricada, nem textura ou gramatura verificadas.</desc>
+ <defs>
+ <linearGradient id="cotton" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#353533"/><stop offset=".55" stop-color="#262625"/><stop offset="1" stop-color="#353533"/></linearGradient>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".23" numOctaves="3" seed="7" type="fractalNoise" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".08"/></feComponentTransfer></filter>
+ </defs>
+ <rect width="900" height="1200" fill="#F3F1ED"/>
+ <text x="66" y="90" font-family="Arial,sans-serif" font-size="16" fill="#67635c" letter-spacing="5">DRAUX / CHAPTER 001</text>
+ <text x="835" y="90" font-family="Arial,sans-serif" font-size="15" text-anchor="end" fill="#67635c" letter-spacing="3">FRENTE</text>
+ <ellipse cx="451" cy="1038" rx="282" ry="24" fill="#10100e" opacity=".1"/>
+ <g><path d="M343 283 Q313 286 291 299 L143 361 L52 529 Q45 548 61 555 L180 610 Q195 615 206 598 L261 499 L259 995 Q259 1010 276 1013 L626 1013 Q644 1010 642 993 L640 499 L696 598 Q705 615 719 610 L839 555 Q856 548 846 529 L758 362 L610 299 Q581 285 558 283 L534 275 L368 275 Z" fill="url(#cotton)" stroke="#1c1c1b" stroke-width="4"/><path d="M260 499 L265 979 Q451 995 638 979 L640 499 M206 595 L180 600 M696 595 L719 600 M307 292 L295 309 M593 292 L607 309" fill="none" stroke="#575653" stroke-opacity=".7" stroke-width="4"/><path d="M370 272 C390 341 511 341 532 272 L534 272 C519 363 386 364 368 272 Z" fill="#1c1c1b" stroke="#64635f" stroke-width="3"/><path d="M369 276 C386 316 515 323 534 276" stroke="#797874" stroke-opacity=".45" fill="none" stroke-width="3"/><text x="449" y="486" fill="#ddd9cf" text-anchor="middle" font-size="25" letter-spacing="6" font-family="Georgia,serif">DRAUX</text><text x="147" y="545" fill="#ddd9cf" text-anchor="middle" font-size="35" font-family="Georgia,serif">D</text></g>
+ <text x="450" y="1089" fill="#242424" font-family="Georgia,serif" font-size="31" letter-spacing="2" text-anchor="middle">ESSENTIAL 001</text>
+ <text x="450" y="1120" fill="#77716a" font-family="Arial,sans-serif" font-size="14" letter-spacing="4" text-anchor="middle">PRETO WASHED</text>
+ <text x="450" y="1160" fill="#827c74" font-family="Arial,sans-serif" font-size="12" letter-spacing="2.8" text-anchor="middle">PROPOSTA VISUAL · NÃO É FOTO DA PEÇA FÍSICA</text>
+ </svg>

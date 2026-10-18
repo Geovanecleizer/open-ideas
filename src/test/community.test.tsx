@@ -17,7 +17,7 @@ const demoRealPost: CommunityPost = {
   postUrl: "https://www.instagram.com/p/EXEMPLO/",
   caption: "Camiseta preta na rua",
   permissionConfirmed: true,
-  wearingRuvorConfirmed: true,
+  wearingDrauxConfirmed: true,
   approved: true,
 };
 
@@ -37,7 +37,7 @@ describe("DRAUX Na Rua", () => {
 
   it("publishes only posts with explicit authorization, confirmed garment and approval", () => {
     const noPermission = { ...demoRealPost, id: "no-consent", permissionConfirmed: false };
-    const noGarment = { ...demoRealPost, id: "other-brand", wearingRuvorConfirmed: false };
+    const noGarment = { ...demoRealPost, id: "other-brand", wearingDrauxConfirmed: false };
     const notApproved = { ...demoRealPost, id: "pending", approved: false };
     const approved = approvedCommunityPosts([noPermission, noGarment, notApproved, demoRealPost]);
     expect(approved.map((post) => post.id)).toEqual(["post-a"]);

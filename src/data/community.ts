@@ -14,7 +14,7 @@ export type CommunityPost = {
   postUrl?: string;
   caption?: string;
   permissionConfirmed: boolean;
-  wearingRuvorConfirmed: boolean;
+  wearingDrauxConfirmed: boolean;
   approved: boolean;
 };
 
@@ -24,7 +24,7 @@ export const communityPosts: CommunityPost[] = [];
 
 export const communityPreview = [
   { id: "preview-core", image: "/media/catalog-charcoal-man.webp", alt: "Referência editorial masculina com camiseta preta" },
-  { id: "preview-sand", image: "/media/catalog-sand-man.webp", alt: "Referência editorial masculina com camiseta areia" },
+  { id: "preview-sand", image: "/media/draux-signature-002-back-concept.svg", alt: "Arte conceitual da Signature 002 com estampa DRAUX" },
   { id: "preview-city", image: "/media/collection-man-editorial.webp", alt: "Fotografia editorial masculina em ambiente urbano" },
   { id: "preview-detail", image: "/media/detail-collar.webp", alt: "Detalhe de gola e tecido da coleção em estudo" },
 ] as const;
@@ -37,7 +37,7 @@ export function approvedCommunityPosts(posts: readonly CommunityPost[] = communi
       (post) =>
         post.approved &&
         post.permissionConfirmed &&
-        post.wearingRuvorConfirmed &&
+        post.wearingDrauxConfirmed &&
         Boolean(post.image.trim()) &&
         instagramHandle.test(post.handle.replace(/^@/, "")) &&
         Number.isFinite(Date.parse(post.publishedAt)),

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/homem")({
   head: () => ({
     meta: [
       { title: "Camisetas Masculinas | DRAUX" },
-      { name: "description", content: "Explore a seleção masculina DRAUX: camisetas oversized, cores essenciais e design contemporâneo. Prévia ilustrativa." },
+      { name: "description", content: "Chapter 001 da DRAUX: duas propostas masculinas, Essential 001 preto washed e Signature 002 chumbo washed. Prévia ilustrativa." },
     ],
   }),
 });
