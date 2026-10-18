@@ -114,9 +114,6 @@ function ProductPage() {
     setSelectedView(slides[next]!.id);
   };
   const front = activeColor.front ?? activeProduct.packshot;
-  const supporting = activeProduct.images.find(
-    (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
-  );
   const highlights = [
     {
       image: front,
@@ -126,17 +123,15 @@ function ProductPage() {
     },
     {
       image: activeColor.image,
-      alt: `Caimento da camiseta ${activeProduct.name} no corpo`,
-      title: "Veja no corpo",
-      description: "Uma referência visual do caimento e das proporções.",
+      alt: `Conceito visual das costas de ${activeProduct.name}`,
+      title: "Veja as costas",
+      description: "Proposta gráfica para as costas, ainda sem peça física produzida.",
     },
     {
-      image: supporting?.src ?? activeProduct.images[0].src,
-      alt: supporting?.alt ?? `Editorial com ${activeProduct.name}`,
-      title: supporting?.src.includes("/detail-") ? "De perto" : "Outros ângulos",
-      description: supporting?.src.includes("/detail-")
-        ? "Imagem editorial aproximada para conhecer o acabamento."
-        : "Outra composição para descobrir possibilidades de uso.",
+      image: "/media/detail-collar.webp",
+      alt: "Referência visual de gola e malha; não é imagem da peça física final",
+      title: "Acabamento em estudo",
+      description: "Gola estruturada e costuras reforçadas são propostas a testar em amostras.",
     },
   ];
 
@@ -160,7 +155,7 @@ function ProductPage() {
               <span>VISTAS DA PEÇA</span>
               <span>{activeColor.name}</span>
             </div>
-            {(activeProduct.packshot.includes("/core-conceito-") || slide.id.startsWith("concept-")) && (
+            {(activeProduct.packshot.endsWith("-concept.svg") || slide.id.startsWith("concept-")) && (
               <p className="product-gallery-caption">
                 Visualização conceitual — não é fotografia da peça física final.
               </p>
@@ -335,7 +330,7 @@ function ProductPage() {
           <div className="related-heading">
             <div>
               <span className="eyebrow">SUA PRÓXIMA ESCOLHA</span>
-              <h2 id="related-heading">Você também pode <em>gostar.</em></h2>
+              <h2 id="related-heading">A outra peça <em>do capítulo.</em></h2>
             </div>
             <div className="related-controls">
               <button
