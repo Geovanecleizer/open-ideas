@@ -25,7 +25,8 @@ describe("DRAUX visual identity", () => {
     const about = read("src/routes/$page.tsx");
     expect(storefront).toContain("/brand/draux-wordmark-dark.svg");
     expect(storefront).toContain("/brand/draux-wordmark-light.svg");
-    expect(home).toContain("/brand/draux-wordmark-light.svg");
+    expect(home).toContain("DRAUX / CHAPTER 001");
+    expect(home).toContain("Duas peças.");
     expect(about).toContain("/brand/draux-monogram-light.svg");
     expect(about).toContain("brand-identity-panel");
   });
