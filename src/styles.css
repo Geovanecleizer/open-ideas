@@ -5946,3 +5946,79 @@ h3 {
 @media (max-width: 960px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .hero-cinema-video { display: none; } }
+
+/* DRAUX identity 01 — custom vector wordmark, independent of web fonts. */
+.brand-logo { display: block; width: 100%; height: auto; }
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(138px, 12.5vw, 174px);
+  min-width: 138px;
+  line-height: 0;
+}
+.site-header .wordmark .brand-logo { width: 100%; }
+.mobile-brand-logo { display: inline-flex; align-items: center; width: 145px; }
+.mobile-brand-logo img { display: block; width: 100%; height: auto; }
+.footer-logo {
+  display: inline-block;
+  width: clamp(220px, 24vw, 300px);
+  max-width: 100%;
+  line-height: 0;
+}
+.draux-collaboration-brand {
+  display: inline-flex;
+  align-items: center;
+  width: clamp(136px, 13vw, 176px);
+  line-height: 0;
+  flex-shrink: 0;
+}
+.draux-collaboration-brand img { display: block; width: 100%; height: auto; }
+.brand-identity-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(210px, .7fr);
+  gap: clamp(26px, 6vw, 92px);
+  align-items: center;
+  background: #242424;
+  color: #F4F2ED;
+  padding: clamp(55px, 8vw, 116px) 5.6vw;
+}
+.brand-identity-panel__signature .eyebrow {
+  color: #B5B1AA;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+.brand-identity-panel__wordmark {
+  display: block;
+  width: min(100%, 660px);
+  height: auto;
+  margin: 28px 0 22px;
+}
+.brand-identity-panel__signature p {
+  color: #B5B1AA;
+  font-size: clamp(12px, 1.2vw, 15px);
+  letter-spacing: .06em;
+}
+.brand-identity-panel__symbol {
+  min-height: 290px;
+  border: 1px solid rgba(244,242,237,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.brand-identity-panel__symbol img { display: block; width: clamp(120px, 13vw, 190px); height: auto; }
+.brand-identity-panel__symbol span {
+  font: 600 10px "Manrope", Arial, sans-serif;
+  letter-spacing: .2em;
+  color: #B5B1AA;
+}
+@media (max-width: 700px) {
+  .site-header .wordmark { width: 136px; min-width: 0; }
+  .footer-logo { width: min(250px, 75vw); }
+  .draux-collaboration-brand { width: 150px; }
+  .brand-identity-panel { grid-template-columns: 1fr; padding: 58px 6vw; }
+  .brand-identity-panel__symbol { min-height: 200px; }
+  .brand-identity-panel__symbol img { width: 128px; }
+}

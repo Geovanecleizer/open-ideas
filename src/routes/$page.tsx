@@ -84,6 +84,32 @@ export function InformationPage({ page }: { page: string }) {
           <p>{content.intro}</p>
         </div>
         {page === "sobre" && (
+          <section className="brand-identity-panel" aria-label="Identidade visual da DRAUX">
+            <div className="brand-identity-panel__signature">
+              <span className="eyebrow">DRAUX / IDENTIDADE</span>
+              <img
+                className="brand-identity-panel__wordmark"
+                src="/brand/draux-wordmark-light.svg"
+                alt="Logotipo DRAUX"
+                width={742}
+                height={160}
+                loading="lazy"
+              />
+              <p>Traço preciso. Proporção livre. Presença sem excesso.</p>
+            </div>
+            <div className="brand-identity-panel__symbol">
+              <img
+                src="/brand/draux-monogram-light.svg"
+                alt="Monograma D da DRAUX"
+                width={170}
+                height={160}
+                loading="lazy"
+              />
+              <span>01 / ASSINATURA</span>
+            </div>
+          </section>
+        )}
+        {page === "sobre" && (
           <div className="info-split">
             <img src="/media/collection-man-editorial.webp" alt="Campanha DRAUX em cenário urbano" />
             <div>

@@ -37,6 +37,7 @@ pnpm build
 - `src/components/storefront.tsx` — cabeçalho, navegação, sacola e rodapé.
 - `src/components/social-shop.tsx` — demonstração editorial inspirada em redes sociais, não posts reais.
 - `src/styles.css` — identidade visual e responsividade.
+- `public/brand/` — logotipo DRAUX desenhado em SVG, monograma, variantes claras/escuras e prancha visual; veja `public/brand/README.md`.
 - `public/media/` — fotos, estudos digitais e vídeos.
 - `src/routes/$page.tsx` — páginas institucionais.
 

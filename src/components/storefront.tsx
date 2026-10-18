@@ -64,7 +64,13 @@ export function Header() {
           ))}
         </nav>
         <Link className="wordmark" to="/" aria-label="DRAUX, início">
-          DRAUX
+          <img
+            className="brand-logo"
+            src="/brand/draux-wordmark-dark.svg"
+            alt=""
+            width={742}
+            height={160}
+          />
         </Link>
         <div className="header-actions">
           <button
@@ -92,7 +98,9 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="drawer-head">
-              <strong>DRAUX</strong>
+              <strong className="mobile-brand-logo">
+                <img src="/brand/draux-wordmark-dark.svg" alt="DRAUX" width={742} height={160} />
+              </strong>
               <button
                 className="icon-button"
                 onClick={() => setMenuOpen(false)}
@@ -294,11 +302,18 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div>
-          <Link className="footer-logo" to="/">
-            DRAUX
+          <Link className="footer-logo" to="/" aria-label="DRAUX, voltar ao início">
+            <img
+              className="brand-logo"
+              src="/brand/draux-wordmark-light.svg"
+              alt=""
+              width={742}
+              height={160}
+              loading="lazy"
+            />
           </Link>
           <p>
-            Essenciais para viver a rua.
+            Presença sem excesso.
             <br />
             Brasil.
           </p>

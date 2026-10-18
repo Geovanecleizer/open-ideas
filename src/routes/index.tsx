@@ -91,7 +91,9 @@ function CollaborationBand() {
   return (
     <aside className="draux-collaboration-band" aria-label="Faixa institucional da DRAUX">
       <div className="draux-collaboration-inner section-shell">
-        <span className="draux-collaboration-brand">DRAUX</span>
+        <span className="draux-collaboration-brand">
+          <img src="/brand/draux-wordmark-light.svg" alt="DRAUX" width={742} height={160} loading="lazy" />
+        </span>
         <span>DESIGN AUTORAL</span>
         <span>BRASIL</span>
         <span>STREETWEAR CONTEMPORÂNEO</span>
