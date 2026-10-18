@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Streetwear masculino contemporâneo. Conheça a coleção em desenvolvimento da DRAUX.",
       },
       { name: "author", content: "DRAUX" },
+      { name: "theme-color", content: "#242424" },
       { property: "og:title", content: "DRAUX — Presença sem excesso" },
       { property: "og:description", content: "Streetwear masculino contemporâneo. Design sem excesso." },
       { property: "og:type", content: "website" },

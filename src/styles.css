@@ -6022,3 +6022,12 @@ h3 {
   .brand-identity-panel__symbol { min-height: 200px; }
   .brand-identity-panel__symbol img { width: 128px; }
 }
+
+/* Consistent brand treatment for social previews and footer. */
+.site-footer { background: #242424; color: #F4F2ED; }
+.site-footer .footer-top p { color: #B5B1AA; }
+.social-revamp-avatar {
+  background: #242424;
+  border-color: #dedbd4;
+}
+.social-revamp-avatar img { display: block; width: 28px; height: auto; }

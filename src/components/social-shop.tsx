@@ -110,9 +110,11 @@ export function SocialShopSection() {
 
         <article className="social-revamp-post" aria-label="Simulação editorial de publicação DRAUX">
           <header className="social-revamp-post-header">
-            <div className="social-revamp-avatar" aria-hidden="true">R.</div>
+            <div className="social-revamp-avatar" aria-hidden="true">
+              <img src="/brand/draux-monogram-light.svg" alt="" width={170} height={160} loading="lazy" />
+            </div>
             <div className="social-revamp-profile">
-              <strong>drauxworld</strong>
+              <strong>DRAUX</strong>
               <span>Prévia editorial · Brasil</span>
             </div>
             <Instagram size={20} aria-hidden="true" />
@@ -154,7 +156,7 @@ export function SocialShopSection() {
             </button>
           </div>
           <div className="social-revamp-post-details">
-            <strong>drauxworld <span>• {product.name}</span></strong>
+            <strong>DRAUX <span>• {product.name}</span></strong>
             <small>Simulação visual para apresentação do site.</small>
           </div>
           <Link to="/produto/$slug" params={{ slug: product.slug }} className="social-revamp-post-cta">
@@ -164,7 +166,9 @@ export function SocialShopSection() {
 
         <article className="social-revamp-catalog" aria-label="Modelo editorial de anúncio de catálogo DRAUX">
           <header className="social-revamp-catalog-header">
-            <div className="social-revamp-avatar" aria-hidden="true">R.</div>
+            <div className="social-revamp-avatar" aria-hidden="true">
+              <img src="/brand/draux-monogram-light.svg" alt="" width={170} height={160} loading="lazy" />
+            </div>
             <div>
               <strong>DRAUX</strong>
               <span>CATÁLOGO / PRÉVIA VISUAL</span>
