@@ -9,7 +9,7 @@
 <circle cx="840" cy="200" r="360" fill="#fff" opacity=".17"/>
 <ellipse cx="500" cy="1001" rx="275" ry="30" fill="#696b67" opacity=".14" filter="url(#drop)"/>
 <g><path d="M348 247 Q394 215 437 215 L562 215 Q606 219 652 248 L801 352 L716 477 L647 447 L650 966 Q500 998 350 966 L353 447 L284 477 L199 352 Z" fill="url(#fabric)" stroke="#bcb6ae" stroke-width="4"/><path d="M445 214 Q501 236 557 214" fill="none" stroke="#bcb6ae" stroke-width="16"/><path d="M359 255 Q500 294 643 255" fill="none" stroke="#f5f0e8" stroke-width="4" opacity=".43"/><path d="M350 445 L300 460 M650 445 L701 463 M356 948 Q500 983 646 948" fill="none" stroke="#f5f0e8" stroke-width="3" opacity=".6" stroke-dasharray="5 6"/><path d="M472 233 L527 233" stroke="#bcb6ae" stroke-width="5" opacity=".2"/></g>
-<text x="68" y="77" fill="#50544b" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">RUVOR / CONCEITO VISUAL</text>
+<text x="68" y="77" fill="#50544b" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">DRAUX / CONCEITO VISUAL</text>
 <text x="68" y="1125" fill="#666b63" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">OFF-WHITE  /  COSTAS</text>
 <text x="68" y="1157" fill="#777b72" font-family="Arial,sans-serif" font-size="14">SIMULAÇÃO DIGITAL — NÃO É FOTO DA PEÇA FINAL</text>
 </svg>
