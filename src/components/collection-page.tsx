@@ -7,6 +7,7 @@ export function CollectionPage({ audience }: { audience: "homem" }) {
   const [sort, setSort] = useState("featured");
   const [color, setColor] = useState("todas");
   const [size, setSize] = useState("todos");
+  const [view, setView] = useState<"editorial" | "compact">("editorial");
   const options = audienceProducts(audience);
   const filtered = filteredCollectionProducts(
     audience,
@@ -76,7 +77,28 @@ export function CollectionPage({ audience }: { audience: "homem" }) {
               </label>
             </div>
           </div>
-          <div className="product-grid" data-count={filtered.length}>
+          <div className="collection-grid-controls" role="group" aria-label="Exibição da coleção">
+            <span>VISUALIZAÇÃO</span>
+            <button
+              type="button"
+              className={view === "editorial" ? "is-active" : ""}
+              aria-pressed={view === "editorial"}
+              onClick={() => setView("editorial")}
+              aria-label="Grade editorial, duas colunas no desktop"
+            >
+              <span aria-hidden="true">▥</span> Editorial
+            </button>
+            <button
+              type="button"
+              className={view === "compact" ? "is-active" : ""}
+              aria-pressed={view === "compact"}
+              onClick={() => setView("compact")}
+              aria-label="Grade compacta, quatro colunas no desktop"
+            >
+              <span aria-hidden="true">▦</span> Compacta
+            </button>
+          </div>
+          <div className={`product-grid collection-grid--${view}`} data-count={filtered.length}>
             {filtered.map((product, index) => (
               <ProductCard
                 key={`${product.id}-${color}`}
