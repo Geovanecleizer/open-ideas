@@ -44,3 +44,7 @@ pnpm build
 O site é uma **prévia**, não uma loja operacional. Antes de vender, confirme fichas técnicas, medidas, estoque, preços, meios de pagamento, frete, atendimento, políticas comerciais, autorização de uso de mídia e registro de marca.
 
 Nenhuma alteração no GitHub publica automaticamente o site: a publicação depende do serviço de hospedagem conectado e de sua configuração.
+
+## Microinterações editoriais
+
+O menu móvel agora ocupa a tela e troca imagens editoriais conforme o link em foco/hover, com Escape, foco contido e rolagem bloqueada durante a abertura. O cabeçalho realça a separação ao rolar, o contador da sacola sinaliza alterações e as amostras de cor antecipam a imagem ao passar o mouse (a seleção definitiva continua por clique). Seções abaixo da dobra ganham entrada suave com IntersectionObserver; todas as transições respeitam `prefers-reduced-motion`. Não foi adicionado cálculo de frete grátis porque a loja ainda é uma prévia sem regras logísticas reais.
