@@ -22,6 +22,17 @@ export const promotion: { enabled: boolean; label: string; endsAt: string } = {
   endsAt: "",
 };
 
+// Frete cortesia só pode ser mostrado após checkout, elegibilidade e regra
+// comercial estarem realmente confirmados. Não habilitar com valores fictícios.
+export type ShippingOffer = {
+  enabled: boolean;
+  minimumSubtotal: number | null;
+};
+export const shippingOffer: ShippingOffer = {
+  enabled: false,
+  minimumSubtotal: null,
+};
+
 export type Audience = "homem" | "unissex";
 export type Product = {
   id: string;
