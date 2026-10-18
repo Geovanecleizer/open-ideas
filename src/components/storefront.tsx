@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatPrice, products, resolveProductColor, shop, type Product } from "../data/store";
 import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
+import { EditorialMenu } from "./editorial-menu";
 
 const nav = [
   { label: "Coleção", to: "/homem" },
@@ -25,7 +26,15 @@ const nav = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { count, setIsOpen } = useCart();
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 36);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen && !searchOpen) return;
@@ -43,11 +52,13 @@ export function Header() {
     <>
       <CampaignMarquee />
       <PromotionCountdown />
-      <header className="site-header">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <button
           className="icon-button mobile-menu-button"
           onClick={() => setMenuOpen(true)}
           aria-label="Abrir menu"
+          aria-expanded={menuOpen}
+          aria-controls="draux-editorial-menu"
         >
           <Menu size={22} strokeWidth={1.7} />
         </button>
@@ -86,39 +97,11 @@ export function Header() {
             aria-label={`Abrir sacola, ${count} itens`}
           >
             <ShoppingBag size={20} strokeWidth={1.7} />
-            {count > 0 && <span>{count}</span>}
+            {count > 0 && <span key={count} className="bag-count">{count}</span>}
           </button>
         </div>
       </header>
-      {menuOpen && (
-        <div className="overlay" onClick={() => setMenuOpen(false)}>
-          <aside
-            className="mobile-menu"
-            onClick={(event) => event.stopPropagation()}
-            aria-label="Menu"
-          >
-            <div className="drawer-head">
-              <strong className="mobile-brand-logo">
-                <img src="/brand/draux-wordmark-dark.svg" alt="DRAUX" width={742} height={160} />
-              </strong>
-              <button
-                className="icon-button"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Fechar menu"
-              >
-                <X size={23} />
-              </button>
-            </div>
-            {nav.map((item) => (
-              <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
-                {item.label}
-                <ArrowRight size={19} />
-              </Link>
-            ))}
-            <p>Presença sem excesso.</p>
-          </aside>
-        </div>
-      )}
+      {menuOpen && <EditorialMenu items={nav} onClose={() => setMenuOpen(false)} />}
       {searchOpen && <SearchPanel close={() => setSearchOpen(false)} />}
       <CartDrawer />
     </>
@@ -365,11 +348,12 @@ export function ProductCard({
       ? initialColor
       : product.colors[0].name,
   );
+  const [previewColor, setPreviewColor] = useState<string | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
   const [quickVariant, setQuickVariant] = useState(product);
   const dialog = useRef<HTMLDialogElement>(null);
-  const { resolved: active, color: activeColor } = resolveProductColor(product, color);
+  const { resolved: active, color: activeColor } = resolveProductColor(product, previewColor ?? color);
 
   useEffect(() => {
     const element = dialog.current;
@@ -391,6 +375,7 @@ export function ProductCard({
         >
           <img
             className="product-card-packshot"
+            key={`${active.slug}-${active.packshot}`}
             src={active.packshot}
             alt={`${active.name}, peça isolada`}
             loading={index < 4 ? "eager" : "lazy"}
@@ -436,15 +421,19 @@ export function ProductCard({
         </div>
         <b>{formatPrice(active.price)}</b>
       </div>
-      <div className="card-swatches" role="group" aria-label={`Cores de ${product.name}`}>
+      <div className="card-swatches" role="group" aria-label={`Cores de ${product.name}`} onPointerLeave={() => setPreviewColor(null)}>
         {product.colors.map((item) => (
           <button
             key={item.name}
             title={item.name}
             aria-label={`Mostrar ${item.name}`}
             aria-pressed={color === item.name}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setPreviewColor(item.name);
+            }}
             onClick={() => {
               setColor(item.name);
+              setPreviewColor(null);
             }}
           >
             <span style={{ backgroundColor: item.hex }} />

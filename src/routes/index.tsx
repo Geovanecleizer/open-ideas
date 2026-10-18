@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { products, shop, type Product } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
@@ -105,6 +105,32 @@ function CollaborationBand() {
 
 function Home() {
   const [videoSrc, setVideoSrc] = useState<string>(shop.heroVideoDesktop);
+
+  // Progressive enhancement: without motion support, all content stays visible.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = document.querySelectorAll<HTMLElement>(
+      ".home-collection-heading, .home-collection-shelf, .home-collection-interlude, .draux-collaboration-band",
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("draux-reveal-pending");
+        entry.target.classList.add("draux-reveal-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      section.classList.add("draux-reveal-pending");
+      observer.observe(section);
+    });
+    return () => {
+      observer.disconnect();
+      sections.forEach((section) => section.classList.remove("draux-reveal-pending", "draux-reveal-visible"));
+    };
+  }, []);
+
   return (
     <>
       <Header />
