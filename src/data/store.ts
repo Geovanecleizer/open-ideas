@@ -98,7 +98,7 @@ export const products: [Product, ...Product[]] = [
       { src: "/media/draux-signature-002-front-concept.svg", alt: "Ilustração da DRAUX Signature 002 com logotipo discreto na frente" },
       { src: "/media/draux-signature-002-back-concept.svg", alt: "Ilustração da estampa DRAUX Signature 002 nas costas" },
     ],
-    details: "Proposta de camiseta oversized boxy chumbo washed, com assinatura discreta na frente. Nas costas, composição DRAUX em destaque, frase PRESENÇA SEM EXCESSO. e gráfico urbano monocromático. Estampa, lavagem e gramatura dependem de aprovação de amostras. Imagens e preço são conceituais; não há disponibilidade comercial confirmada.",
+    details: "Proposta de camiseta oversized boxy chumbo washed, com assinatura discreta na frente. Nas costas, composição DRAUX em destaque, frase PRESENÇA SEM EXCESSO. e gráfico urbano monocromático. Estampa, lavagem e gramatura dependem de aprovação de amostras. Imagens e preço são ilustrativos; não há disponibilidade comercial confirmada.",
   },
 ];
 
