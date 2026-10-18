@@ -12,7 +12,8 @@ import {
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { formatPrice, products, resolveProductColor, shop, type Product } from "../data/store";
+import { formatPrice, products, resolveProductColor, shop, shippingOffer, type Product } from "../data/store";
+import { calculateShippingProgress } from "../lib/shipping";
 import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
 import { EditorialMenu } from "./editorial-menu";
@@ -178,6 +179,7 @@ function SearchPanel({ close }: { close: () => void }) {
 
 export function CartDrawer() {
   const { items, subtotal, isOpen, setIsOpen, updateQuantity, removeItem } = useCart();
+  const shipping = calculateShippingProgress(subtotal, shippingOffer, shop.checkoutEnabled);
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setIsOpen(false);
@@ -211,6 +213,20 @@ export function CartDrawer() {
         </div>
         {items.length ? (
           <>
+            {shipping && (
+              <div className="cart-shipping" aria-label="Progresso para frete cortesia">
+                <p role="status" aria-live="polite">
+                  {shipping.remaining > 0
+                    ? `Adicione mais ${formatPrice(shipping.remaining)} para frete cortesia.`
+                    : "Seu pedido atingiu o valor para frete cortesia."}
+                </p>
+                <div className="cart-shipping-track" role="progressbar"
+                  aria-label="Progresso para frete cortesia" aria-valuemin={0}
+                  aria-valuemax={100} aria-valuenow={Math.round(shipping.percent)}>
+                  <span style={{ width: `${shipping.percent}%` }} />
+                </div>
+              </div>
+            )}
             <div className="cart-lines">
               {items.map((item) => {
                 const product = products.find((entry) => entry.id === item.productId);
@@ -350,6 +366,11 @@ export function ProductCard({
       : product.colors[0].name,
   );
   const [previewColor, setPreviewColor] = useState<string | null>(null);
+  const [showEditorial, setShowEditorial] = useState(false);
+  const [quickSizesOpen, setQuickSizesOpen] = useState(false);
+  const touchOrigin = useRef<{ x: number; y: number } | null>(null);
+  const ignoreNavigation = useRef(false);
+  const { addItem } = useCart();
   const [quickOpen, setQuickOpen] = useState(false);
   const [quickImage, setQuickImage] = useState(product.packshot);
   const [quickVariant, setQuickVariant] = useState(product);
@@ -366,13 +387,35 @@ export function ProductCard({
   }, [quickOpen]);
 
   return (
-    <article className="product-card">
+    <article className={`product-card${showEditorial ? " is-editorial" : ""}`}>
       <div className="product-card-media">
         <Link
           to="/produto/$slug"
           params={{ slug: active.slug }}
           className="product-card-image"
           aria-label={`Ver ${active.name}`}
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            if (touch) touchOrigin.current = { x: touch.clientX, y: touch.clientY };
+          }}
+          onTouchEnd={(event) => {
+            const touch = event.changedTouches[0];
+            const origin = touchOrigin.current;
+            touchOrigin.current = null;
+            if (!touch || !origin) return;
+            const dx = touch.clientX - origin.x;
+            const dy = touch.clientY - origin.y;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              ignoreNavigation.current = true;
+              setShowEditorial((previous) => !previous);
+            }
+          }}
+          onClick={(event) => {
+            if (ignoreNavigation.current) {
+              event.preventDefault();
+              ignoreNavigation.current = false;
+            }
+          }}
         >
           <img
             className="product-card-packshot"
@@ -385,6 +428,7 @@ export function ProductCard({
           />
           <img
             className="product-card-model"
+            key={activeColor.image}
             src={activeColor.image}
             alt=""
             aria-hidden="true"
@@ -402,13 +446,57 @@ export function ProductCard({
           </span>
         </Link>
         <button
+          type="button"
+          className="product-card-view-toggle"
+          onClick={() => setShowEditorial((value) => !value)}
+          aria-pressed={showEditorial}
+          aria-label={showEditorial ? "Mostrar peça isolada" : "Ver peça no corpo"}
+        >
+          {showEditorial ? "PEÇA" : "NO CORPO"}
+        </button>
+        <div
+          className={`card-quick-sizes${quickSizesOpen ? " is-open" : ""}`}
+          id={`quick-sizes-${product.id}-${index}`}
+          role="group"
+          aria-label={`Adicionar ${active.name} à sacola por tamanho`}
+        >
+          <span className="card-quick-sizes-label">ESCOLHA O TAMANHO</span>
+          <div className="card-quick-sizes-options">
+            {active.sizes.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-label={`Adicionar ${active.name}, tamanho ${item}, à sacola`}
+                onClick={() => {
+                  addItem(active.id, activeColor.name, item, 1);
+                  setQuickSizesOpen(false);
+                }}
+              >
+                {item}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="card-quick-sizes-more"
+              aria-label={`Outras opções de ${active.name}`}
+              onClick={() => {
+                setQuickImage(active.packshot);
+                setQuickVariant(active);
+                setQuickOpen(true);
+                setQuickSizesOpen(false);
+              }}
+            >
+              Mais
+            </button>
+          </div>
+        </div>
+        <button
+          type="button"
           className="quick-add-button"
-          onClick={() => {
-            setQuickImage(active.packshot);
-            setQuickVariant(active);
-            setQuickOpen(true);
-          }}
-          aria-label={`Compra rápida: ${active.name}`}
+          onClick={() => setQuickSizesOpen((value) => !value)}
+          aria-label={`Escolher tamanho de ${active.name}`}
+          aria-controls={`quick-sizes-${product.id}-${index}`}
+          aria-expanded={quickSizesOpen}
         >
           <Plus size={19} strokeWidth={1.4} />
         </button>
@@ -434,6 +522,8 @@ export function ProductCard({
             }}
             onClick={() => {
               setColor(item.name);
+              setShowEditorial(false);
+              setQuickSizesOpen(false);
               setPreviewColor(null);
             }}
           >
@@ -491,15 +581,20 @@ export function QuickPurchase({
   product,
   compact = false,
   onColorChange,
+  onSizeChange,
+  selectedSize,
   onAdded,
 }: {
   product: Product;
   compact?: boolean;
   onColorChange?: (image: string, video?: string, variant?: Product) => void;
+  onSizeChange?: (size: string) => void;
+  selectedSize?: string;
   onAdded?: () => void;
 }) {
   const [color, setColor] = useState(product.colors[0].name);
-  const [size, setSize] = useState("");
+  const [internalSize, setInternalSize] = useState("");
+  const size = selectedSize ?? internalSize;
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState("");
   const { addItem } = useCart();
@@ -551,7 +646,8 @@ export function QuickPurchase({
               type="button"
               aria-pressed={size === item}
               onClick={() => {
-                setSize(item);
+                setInternalSize(item);
+                onSizeChange?.(item);
                 setError("");
               }}
             >
