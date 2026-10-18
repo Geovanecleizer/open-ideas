@@ -33,9 +33,17 @@ export function MotionMedia({
       if (document.hidden || motion.matches || !visible) {
         video.pause();
       } else {
-        void video.play().catch(() => {
-          // Autoplay rejection is normal on some devices. The poster stays visible.
-        });
+        try {
+          const attempt = video.play();
+          // Some embedded/older browsers don't return a Promise from play().
+          if (attempt && typeof attempt.catch === "function") {
+            void attempt.catch(() => {
+              // Autoplay rejection is normal; the poster remains available.
+            });
+          }
+        } catch {
+          // Playback APIs may be unavailable; keep the static poster.
+        }
       }
     };
     const observer =
