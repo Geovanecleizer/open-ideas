@@ -44,6 +44,7 @@ function ProductPage() {
   const relatedRef = useRef<HTMLDivElement>(null);
   const buyPanelRef = useRef<HTMLDivElement>(null);
   const [buyPanelVisible, setBuyPanelVisible] = useState(true);
+  const [buyPanelPassed, setBuyPanelPassed] = useState(false);
   const moveFeatures = (direction: -1 | 1) => {
     const track = featuresRef.current;
     if (!track) return;
@@ -60,7 +61,10 @@ function ProductPage() {
     const panel = buyPanelRef.current;
     if (!panel || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
-      ([entry]) => setBuyPanelVisible(Boolean(entry?.isIntersecting)),
+      ([entry]) => {
+        setBuyPanelVisible(Boolean(entry?.isIntersecting));
+        setBuyPanelPassed(panel.getBoundingClientRect().bottom < 64);
+      },
       { threshold: 0.15 },
     );
     observer.observe(panel);
@@ -357,7 +361,7 @@ function ProductPage() {
           </div>
         </section>
 
-        {!buyPanelVisible && !footerVisible && (
+        {!buyPanelVisible && buyPanelPassed && !footerVisible && (
           <div className="product-mobile-action" aria-label="Compra rápida no celular">
             <img className="product-mobile-action__thumb"
               src={activeProduct.packshot}
