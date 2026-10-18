@@ -19,22 +19,20 @@ import { MotionMedia } from "./motion-media";
 const looks = [
   {
     product: products[0]!,
-    video: "/media/product-core-black.mp4",
-    videoPoster: "/media/catalog-charcoal-man.webp",
+    video: "",
+    videoPoster: "/media/draux-essential-001-front-concept.svg",
     pictures: [
-      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core preto washed DRAUX" },
-      { src: "/media/catalog-charcoal-man.webp", alt: "Modelo masculino com camiseta preta" },
-      { src: "/media/detail-collar.webp", alt: "Detalhe de gola e tecido" },
+      { src: "/media/draux-essential-001-front-concept.svg", alt: "Conceito Essential 001, frente" },
+      { src: "/media/draux-essential-001-back-concept.svg", alt: "Conceito Essential 001, costas" },
     ],
   },
   {
     product: products[1]!,
-    video: "/media/product-core-sand.mp4",
-    videoPoster: "/media/catalog-sand-man.webp",
+    video: "",
+    videoPoster: "/media/draux-signature-002-front-concept.svg",
     pictures: [
-      { src: "/media/packshot-core-sand.webp", alt: "Camiseta Core areia DRAUX" },
-      { src: "/media/catalog-sand-man.webp", alt: "Modelo masculino com camiseta areia" },
-      { src: "/media/collection-man-editorial.webp", alt: "Editorial masculino da coleção" },
+      { src: "/media/draux-signature-002-front-concept.svg", alt: "Conceito Signature 002, frente" },
+      { src: "/media/draux-signature-002-back-concept.svg", alt: "Conceito Signature 002, estampa nas costas" },
     ],
   },
 ] as const;
@@ -97,7 +95,7 @@ export function SocialShopSection() {
       </div>
 
       <div className="social-revamp-grid section-shell">
-        <div className="social-revamp-film" aria-label="Vídeo editorial da DRAUX">
+        <div className="social-revamp-film" aria-label="Prévias visuais conceituais da DRAUX">
           <MotionMedia
             key={selected.video}
             src={selected.video}
@@ -105,7 +103,7 @@ export function SocialShopSection() {
             alt={`Campanha em movimento da ${product.name}`}
             className="social-revamp-film-media"
           />
-          <span className="social-revamp-film-tag">DRAUX / EM MOVIMENTO</span>
+          <span className="social-revamp-film-tag">DRAUX / CONCEITO</span>
         </div>
 
         <article className="social-revamp-post" aria-label="Simulação editorial de publicação DRAUX">
@@ -189,7 +187,7 @@ export function SocialShopSection() {
               <span>{formatPrice(product.price)} · preço ilustrativo</span>
             </div>
             <Link to="/produto/$slug" params={{ slug: product.slug }}>
-              Comprar agora <ArrowUpRight size={16} />
+              Conhecer conceito <ArrowUpRight size={16} />
             </Link>
           </div>
           <div className="social-revamp-catalog-footer">

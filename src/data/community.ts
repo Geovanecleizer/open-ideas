@@ -24,7 +24,7 @@ export const communityPosts: CommunityPost[] = [];
 
 export const communityPreview = [
   { id: "preview-core", image: "/media/catalog-charcoal-man.webp", alt: "Referência editorial masculina com camiseta preta" },
-  { id: "preview-sand", image: "/media/catalog-sand-man.webp", alt: "Referência editorial masculina com camiseta areia" },
+  { id: "preview-sand", image: "/media/draux-signature-002-back-concept.svg", alt: "Arte conceitual da Signature 002 com estampa DRAUX" },
   { id: "preview-city", image: "/media/collection-man-editorial.webp", alt: "Fotografia editorial masculina em ambiente urbano" },
   { id: "preview-detail", image: "/media/detail-collar.webp", alt: "Detalhe de gola e tecido da coleção em estudo" },
 ] as const;
