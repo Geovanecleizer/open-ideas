@@ -12,46 +12,46 @@ function DynamicInformationPage() {
 
 const pages: Record<string, { eyebrow: string; title: string; intro: string }> = {
   sobre: {
-    eyebrow: "RUVOR / NOSSA PROPOSTA",
-    title: "Presença em cada caminho.",
+    eyebrow: "DRAUX / NOSSA PROPOSTA",
+    title: "A forma define a presença.",
     intro:
-      "RUVOR nasce em Belo Horizonte como uma proposta de streetwear essencial: formas amplas, cores fáceis de usar e uma direção visual feita para a vida real.",
+      "A DRAUX nasce da atenção ao essencial: proporções amplas, tons precisos e detalhes que constroem uma identidade própria.",
   },
   "guia-de-medidas": {
-    eyebrow: "RUVOR / TAMANHOS",
+    eyebrow: "DRAUX / TAMANHOS",
     title: "O caimento certo começa aqui.",
     intro:
       "Escolha com calma. As medidas finais de cada peça serão publicadas após a validação das amostras físicas.",
   },
   "entrega-e-trocas": {
-    eyebrow: "RUVOR / INFORMAÇÕES",
+    eyebrow: "DRAUX / INFORMAÇÕES",
     title: "Entrega e trocas.",
     intro: "As condições de frete, prazos e troca serão confirmadas antes da abertura da loja.",
   },
   contato: {
-    eyebrow: "RUVOR / CONVERSA",
+    eyebrow: "DRAUX / CONVERSA",
     title: "Vamos conversar.",
     intro:
-      "A RUVOR está em fase de construção. O canal oficial de atendimento será disponibilizado antes das vendas.",
+      "A DRAUX está em fase de construção. O canal oficial de atendimento será disponibilizado antes das vendas.",
   },
   privacidade: {
-    eyebrow: "RUVOR / LEGAL",
+    eyebrow: "DRAUX / LEGAL",
     title: "Privacidade.",
     intro: "Esta prévia não coleta dados para compra nem processa pagamentos.",
   },
   termos: {
-    eyebrow: "RUVOR / LEGAL",
+    eyebrow: "DRAUX / LEGAL",
     title: "Termos da prévia.",
     intro:
       "Esta versão apresenta o conceito da loja. Produtos, preços e conteúdos ainda podem mudar.",
   },
   conta: {
-    eyebrow: "RUVOR / SUA CONTA",
+    eyebrow: "DRAUX / SUA CONTA",
     title: "Sua conta.",
     intro: "O acesso de clientes será ativado quando a operação de vendas estiver pronta.",
   },
   finalizar: {
-    eyebrow: "RUVOR / SACOLA",
+    eyebrow: "DRAUX / SACOLA",
     title: "Próxima etapa.",
     intro: "Esta é uma demonstração da loja. O pagamento ainda não está ativo.",
   },
@@ -85,18 +85,16 @@ export function InformationPage({ page }: { page: string }) {
         </div>
         {page === "sobre" && (
           <div className="info-split">
-            <img src="/media/look-city.webp" alt="Campanha RUVOR em cenário urbano" />
+            <img src="/media/collection-man-editorial.webp" alt="Campanha DRAUX em cenário urbano" />
             <div>
               <span className="eyebrow">O QUE GUIA A MARCA</span>
               <h2>
-                Essencial por escolha.
+                Design sem excesso.
                 <br />
-                <em>Não por falta de ideia.</em>
+                <em>Presença por definição.</em>
               </h2>
               <p>
-                O primeiro capítulo é simples: camisetas com linguagem visual forte e espaço para
-                estilos diferentes. Homens e mulheres podem vestir a mesma atitude, cada um à sua
-                maneira.
+                O primeiro capítulo começa com camisetas masculinas de silhueta ampla e linguagem visual precisa. Cada detalhe contribui para uma peça com identidade própria.
               </p>
               <p>
                 O projeto ainda está sendo preparado. Esta prévia mostra a direção criativa;
@@ -161,7 +159,7 @@ export function InformationPage({ page }: { page: string }) {
             <h2>Dados nesta versão</h2>
             <p>
               A sacola de demonstração é guardada apenas no armazenamento local do seu navegador.
-              Ela não envia pedidos à RUVOR. Esta prévia não pede nome, endereço ou dados de
+              Ela não envia pedidos à DRAUX. Esta prévia não pede nome, endereço ou dados de
               pagamento.
             </p>
             <p>Uma política completa será publicada antes do lançamento comercial.</p>

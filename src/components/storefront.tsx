@@ -17,10 +17,8 @@ import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
 const nav = [
-  { label: "Home", to: "/" },
-  { label: "Homem", to: "/homem" },
-  { label: "Mulher", to: "/mulher" },
-  { label: "Sobre", to: "/sobre" },
+  { label: "Coleção", to: "/homem" },
+  { label: "A marca", to: "/sobre" },
   { label: "Na Rua", to: "/na-rua" },
 ] as const;
 
@@ -65,8 +63,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link className="wordmark" to="/" aria-label="RUVOR, início">
-          RUVOR<span className="wordmark-dot">.</span>
+        <Link className="wordmark" to="/" aria-label="DRAUX, início">
+          DRAUX<span className="wordmark-dot">.</span>
         </Link>
         <div className="header-actions">
           <button
@@ -94,7 +92,7 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="drawer-head">
-              <strong>RUVOR.</strong>
+              <strong>DRAUX.</strong>
               <button
                 className="icon-button"
                 onClick={() => setMenuOpen(false)}
@@ -109,7 +107,7 @@ export function Header() {
                 <ArrowRight size={19} />
               </Link>
             ))}
-            <p>Essenciais para viver a rua.</p>
+            <p>Presença sem excesso.</p>
           </aside>
         </div>
       )}
@@ -275,7 +273,7 @@ export function CartDrawer() {
           <div className="empty-cart">
             <ShoppingBag size={42} strokeWidth={1.2} />
             <h3>Sua sacola está vazia.</h3>
-            <p>Encontre a peça que vai com você.</p>
+            <p>Conheça a seleção DRAUX.</p>
             <Link
               className="button button-dark"
               to="/"
@@ -297,19 +295,18 @@ export function Footer() {
       <div className="footer-top">
         <div>
           <Link className="footer-logo" to="/">
-            RUVOR.
+            DRAUX.
           </Link>
           <p>
             Essenciais para viver a rua.
             <br />
-            Belo Horizonte, Brasil.
+            Brasil.
           </p>
         </div>
         <div className="footer-links">
           <div>
             <span>EXPLORAR</span>
             <Link to="/homem">Homem</Link>
-            <Link to="/mulher">Mulher</Link>
             <Link to="/na-rua">Na Rua</Link>
           </div>
           <div>
@@ -332,7 +329,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} RUVOR. Marca em desenvolvimento.</span>
+        <span>© {new Date().getFullYear()} DRAUX. Marca em desenvolvimento.</span>
         <span>Brasil · BRL R$</span>
       </div>
     </footer>
@@ -397,7 +394,7 @@ export function ProductCard({
           <span className="product-badge">
              {active.packshot.includes("/core-conceito-")
                ? "CONCEITO"
-               : product.audience === "unissex" ? "UNISSEX" : "RELAXED"}
+               : "ESSENTIAL"}
            </span>
           <span className="product-motion-hint" aria-hidden="true">
             Veja no corpo <ArrowRight size={13} />

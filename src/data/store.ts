@@ -1,12 +1,12 @@
 export const shop = {
-  name: "RUVOR",
-  tagline: "Essenciais para viver a rua.",
+  name: "DRAUX",
+  tagline: "Presença sem excesso.",
   location: "Belo Horizonte, Brasil",
   checkoutEnabled: false,
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
   instagramHandle: "",
-  heroVideoDesktop: "/media/hero-motion.mp4",
+  heroVideoDesktop: "/media/hero-ruvor-otimizado.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
   // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
@@ -48,7 +48,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-preto",
     name: "Camiseta Core",
     subtitle: "Oversized · preto washed",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -86,14 +86,10 @@ export const products: [Product, ...Product[]] = [
     images: [
       { src: "/media/catalog-charcoal-man.webp", alt: "Modelo vestindo camiseta oversized preta" },
       {
-        src: "/media/catalog-charcoal-woman.webp",
-        alt: "Modelo vestindo camiseta preta em outro caimento",
-      },
-      {
         src: "/media/detail-collar.webp",
         alt: "Detalhe editorial da gola e textura da camiseta preta",
       },
-      { src: "/media/look-city.webp", alt: "Camiseta preta em look urbano" },
+      { src: "/media/collection-man-editorial.webp", alt: "Camiseta preta em look urbano" },
     ],
     video: "/media/product-core-black.mp4",
     details:
@@ -105,7 +101,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-areia",
     name: "Camiseta Core Areia",
     subtitle: "Oversized · areia",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -141,7 +137,7 @@ export const products: [Product, ...Product[]] = [
     sizes: ["P", "M", "G", "GG"],
     images: [
       { src: "/media/catalog-sand-man.webp", alt: "Modelo vestindo camiseta oversized areia" },
-      { src: "/media/look-city.webp", alt: "Look urbano com camisetas RUVOR" },
+      { src: "/media/collection-man-editorial.webp", alt: "Look urbano com camisetas DRAUX" },
     ],
     video: "/media/product-core-sand.mp4",
     details:
@@ -153,7 +149,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-offwhite",
     name: "Camiseta Core Off-white",
     subtitle: "Oversized · off-white · visual conceitual",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -200,7 +196,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-chumbo",
     name: "Camiseta Core Chumbo",
     subtitle: "Oversized · chumbo · visual conceitual",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -240,68 +236,6 @@ export const products: [Product, ...Product[]] = [
       { src: "/media/detail-core-chumbo-concept.svg", alt: "Ilustração conceitual de acabamento e gola em chumbo" },
     ],
     details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
-  },
-  {
-    id: "rv-003",
-    packshot: "/media/packshot-relaxed-offwhite.webp",
-    slug: "camiseta-relaxed-offwhite",
-    name: "Camiseta Relaxed",
-    subtitle: "Ampla · off-white",
-    audience: "mulher",
-    price: 139,
-    colors: [
-      {
-        name: "Off-white",
-        hex: "#e9e3d8",
-        image: "/media/catalog-bone-woman.webp",
-        video: "/media/product-relaxed-offwhite.mp4",
-      },
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-woman.webp",
-        video: "/media/product-relaxed-black.mp4",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/catalog-bone-woman.webp", alt: "Modelo vestindo camiseta ampla off-white" },
-      { src: "/media/look-city.webp", alt: "Camiseta off-white em cena urbana" },
-    ],
-    video: "/media/product-relaxed-offwhite.mp4",
-    details:
-      "Proposta de camiseta ampla para composições sem esforço. Imagens, valores e medidas desta prévia são ilustrativos.",
-  },
-  {
-    id: "rv-004",
-    packshot: "/media/packshot-relaxed-black.webp",
-    slug: "camiseta-relaxed-preto",
-    name: "Camiseta Relaxed Preto",
-    subtitle: "Ampla · preto washed",
-    audience: "mulher",
-    price: 139,
-    colors: [
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-woman.webp",
-        video: "/media/product-relaxed-black.mp4",
-      },
-      {
-        name: "Off-white",
-        hex: "#e9e3d8",
-        image: "/media/catalog-bone-woman.webp",
-        video: "/media/product-relaxed-offwhite.mp4",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/catalog-charcoal-woman.webp", alt: "Modelo vestindo camiseta preta relaxed" },
-      { src: "/media/detail-collar.webp", alt: "Detalhe editorial de camiseta preta" },
-    ],
-    video: "/media/product-relaxed-black.mp4",
-    details:
-      "A mesma linguagem essencial em preto washed. Imagens, valores e medidas desta prévia são ilustrativos.",
   },
 ];
 
