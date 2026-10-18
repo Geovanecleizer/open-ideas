@@ -1,8 +1,8 @@
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CartProvider, useCart } from "../lib/cart";
-import { CartDrawer, ProductCard } from "../components/storefront";
+import { CartDrawer, ProductCard, QuickPurchase } from "../components/storefront";
 import { products } from "../data/store";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -43,6 +43,20 @@ function EmptyCartFixture() {
   );
 }
 
+function openOptions(productName = "Camiseta Core") {
+  fireEvent.click(screen.getByRole("button", { name: `Escolher tamanho de ${productName}` }));
+  fireEvent.click(screen.getByRole("button", { name: `Outras opções de ${productName}` }));
+}
+
+function ControlledSizeFixture() {
+  const [size, setSize] = useState("M");
+  return (
+    <CartProvider>
+      <QuickPurchase product={products[0]} selectedSize={size} onSizeChange={setSize} />
+    </CartProvider>
+  );
+}
+
 describe("Catalog quick purchase", () => {
   beforeEach(() => {
     localStorage.clear();
@@ -78,6 +92,33 @@ describe("Catalog quick purchase", () => {
     expect(screen.queryByRole("dialog", { name: "Sacola" })).not.toBeInTheDocument();
   });
 
+  it("adds a selected size from the catalog in one click without opening a modal", () => {
+    render(<StoreFixture />);
+    fireEvent.click(screen.getByRole("button", { name: "Escolher tamanho de Camiseta Core" }));
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar Camiseta Core, tamanho M, à sacola" }));
+    expect(JSON.parse(screen.getByTestId("cart").textContent!)).toEqual([
+      expect.objectContaining({ productId: "rv-001", color: "Preto washed", size: "M", quantity: 1 }),
+    ]);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("lets touch users swipe the on-model image and toggle back", () => {
+    const { container } = render(<StoreFixture />);
+    const link = screen.getByRole("link", { name: "Ver Camiseta Core" });
+    fireEvent.touchStart(link, { touches: [{ clientX: 220, clientY: 100 }] });
+    fireEvent.touchEnd(link, { changedTouches: [{ clientX: 110, clientY: 103 }] });
+    expect(container.querySelector(".product-card")).toHaveClass("is-editorial");
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar peça isolada" }));
+    expect(container.querySelector(".product-card")).not.toHaveClass("is-editorial");
+  });
+
+  it("keeps primary size and controlled sticky size in sync", () => {
+    render(<ControlledSizeFixture />);
+    expect(screen.getByRole("button", { name: /^M$/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: /^G$/ }));
+    expect(screen.getByRole("button", { name: /^G$/ })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("opens the selected color, requires a size, and adds the matching item", () => {
     render(<StoreFixture />);
     fireEvent.click(screen.getByRole("button", { name: "Mostrar Areia" }));
@@ -85,7 +126,7 @@ describe("Catalog quick purchase", () => {
       "href",
       "/produto/camiseta-core-areia",
     );
-    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core Areia" }));
+    openOptions("Camiseta Core Areia");
     const dialog = screen.getByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: /Adicionar à sacola/ }));
     expect(within(dialog).getByRole("alert")).toHaveTextContent("Escolha um tamanho");
@@ -100,7 +141,7 @@ describe("Catalog quick purchase", () => {
 
   it("keeps the selected variant consistent throughout quick purchase", () => {
     render(<StoreFixture />);
-    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core" }));
+    openOptions();
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "Camiseta Core" })).toBeInTheDocument();
 
@@ -119,7 +160,7 @@ describe("Catalog quick purchase", () => {
 
   it("opens product details for the colour chosen inside quick purchase", () => {
     const { container } = render(<StoreFixture />);
-    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core" }));
+    openOptions();
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("link", { name: "Ver todos os detalhes" })).toHaveAttribute(
       "href",
@@ -163,7 +204,7 @@ describe("Catalog quick purchase", () => {
       throw new DOMException("Blocked", "SecurityError");
     });
     render(<StoreFixture />);
-    fireEvent.click(screen.getByRole("button", { name: "Compra rápida: Camiseta Core" }));
+    openOptions();
     fireEvent.click(screen.getByRole("button", { name: /^G$/ }));
     fireEvent.click(screen.getByRole("button", { name: /Adicionar à sacola/ }));
     expect(screen.getByTestId("cart")).toHaveTextContent('"size":"G"');

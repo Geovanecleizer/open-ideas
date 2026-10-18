@@ -6182,3 +6182,266 @@ h3 {
   .draux-reveal-pending,
   .draux-reveal-visible { opacity: 1; transform: none; transition: none; }
 }
+
+/* DRAUX — v2 commerce interactions. Only lightweight CSS, no animation library. */
+.cart-shipping {
+  padding: 18px 30px 16px;
+  border-bottom: 1px solid #dfddd6;
+  background: #f6f5f0;
+}
+.cart-shipping p {
+  margin: 0 0 10px;
+  color: #242424;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.cart-shipping-track {
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  background: #dbdad4;
+}
+.cart-shipping-track > span {
+  display: block;
+  height: 100%;
+  background: #242424;
+  transition: width .32s ease;
+}
+/* Model photo was already layered on hover. Keep a persistent toggle for touch and keyboard. */
+.product-card.is-editorial .product-card-image > img.product-card-model {
+  opacity: 1;
+  transform: scale(1);
+}
+.product-card.is-editorial .product-card-image > img.product-card-packshot {
+  transform: scale(1);
+}
+.product-card-view-toggle {
+  display: none;
+}
+.card-quick-sizes {
+  position: absolute;
+  z-index: 5;
+  bottom: 66px;
+  left: 11px;
+  right: 11px;
+  padding: 12px;
+  background: rgba(248,247,243,.97);
+  border: 1px solid rgba(36,36,36,.1);
+  box-shadow: 0 8px 26px rgba(21,21,21,.12);
+  opacity: 0;
+  transform: translateY(9px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.card-quick-sizes.is-open,
+.product-card-media:focus-within .card-quick-sizes {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+}
+.card-quick-sizes-label {
+  display: block;
+  margin: 0 0 8px;
+  font: 700 9px "Manrope", Arial, sans-serif;
+  letter-spacing: .12em;
+  color: #55544f;
+}
+.card-quick-sizes-options {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.card-quick-sizes-options button {
+  flex: 1 0 33px;
+  min-height: 36px;
+  padding: 5px;
+  background: transparent;
+  border: 1px solid #bdbbb5;
+  color: #242424;
+  font: 700 11px "Manrope", Arial, sans-serif;
+  transition: background .18s ease, color .18s ease;
+}
+.card-quick-sizes-options button:hover,
+.card-quick-sizes-options button:focus-visible {
+  color: #F4F2ED;
+  background: #242424;
+}
+.card-quick-sizes-options .card-quick-sizes-more {
+  flex-grow: 1.4;
+  min-width: 54px;
+  font-size: 10px;
+  font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card-media:hover .card-quick-sizes {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .product-card-view-toggle {
+    position: absolute;
+    display: inline-flex;
+    z-index: 4;
+    align-items: center;
+    bottom: 12px;
+    left: 12px;
+    min-height: 40px;
+    padding: 9px 10px;
+    font: 700 9px "Manrope", Arial, sans-serif;
+    letter-spacing: .1em;
+    color: #242424;
+    background: rgba(248,247,243,.94);
+    border: 1px solid rgba(36,36,36,.15);
+  }
+}
+/* Two editorial columns or four catalog columns on desktop, adaptive on mobile. */
+.collection-grid-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 26px 0 18px;
+}
+.collection-grid-controls > span {
+  margin-right: 12px;
+  font: 700 9px "Manrope", Arial, sans-serif;
+  letter-spacing: .14em;
+  color: #66645e;
+}
+.collection-grid-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #d2d0c9;
+  background: transparent;
+  color: #4c4a46;
+  font: 600 11px "Manrope", Arial, sans-serif;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.collection-grid-controls button > span { font-size: 16px; line-height: 1; }
+.collection-grid-controls button.is-active {
+  background: #242424;
+  border-color: #242424;
+  color: #F4F2ED;
+}
+.collection-page .product-grid.collection-grid--editorial,
+.collection-page .product-grid.collection-grid--compact {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  align-items: start;
+}
+.collection-page .product-grid.collection-grid--editorial {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+.collection-page .product-grid.collection-grid--compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 10px;
+}
+@media (max-width: 900px) and (min-width: 701px) {
+  .collection-page .product-grid.collection-grid--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .cart-shipping { padding-inline: 22px; }
+  .collection-grid-controls { margin: 16px 0 18px; }
+  .collection-grid-controls > span { display: none; }
+  .collection-grid-controls button { flex: 1; justify-content: center; }
+  .collection-page .product-grid.collection-grid--editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .collection-page .product-grid.collection-grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 8px;
+  }
+  .product-mobile-action {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 72px minmax(102px, auto);
+    align-items: center;
+    gap: 8px;
+    min-height: 79px;
+    padding: 8px 4vw max(8px, env(safe-area-inset-bottom));
+    background: rgba(248,247,244,.97);
+    border-top-color: #d4d2cd;
+    box-shadow: 0 -6px 24px rgba(36,36,36,.1);
+  }
+  .product-mobile-action__thumb {
+    display: block;
+    width: 44px;
+    height: 58px;
+    object-fit: contain;
+    background: #eae9e4;
+  }
+  .product-mobile-action > .product-mobile-action__copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .product-mobile-action__copy span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 10px "Manrope", Arial, sans-serif;
+  }
+  .product-mobile-action__copy strong {
+    font: 700 12px "Manrope", Arial, sans-serif;
+  }
+  .product-mobile-action__size select {
+    display: block;
+    width: 72px;
+    height: 44px;
+    padding: 0 5px;
+    color: #242424;
+    background: #fff;
+    border: 1px solid #c9c7c0;
+    font-size: 12px;
+  }
+  .product-mobile-action__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px;
+    color: #F4F2ED;
+    background: #242424;
+    border: 0;
+    white-space: nowrap;
+    font: 700 10px "Manrope", Arial, sans-serif;
+  }
+  .product-mobile-action__error {
+    position: absolute;
+    bottom: calc(100% + 1px);
+    right: 12px;
+    display: block;
+    padding: 7px 11px;
+    color: #fff;
+    background: #242424;
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .product-mobile-action {
+    grid-template-columns: minmax(0, 1fr) 70px 102px;
+  }
+  .product-mobile-action__thumb { display: none; }
+  .product-mobile-action__size select { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-shipping-track > span,
+  .card-quick-sizes,
+  .card-quick-sizes-options button,
+  .collection-grid-controls button { transition: none; }
+}

@@ -11,6 +11,7 @@ import {
   type ProductGalleryItem,
 } from "../../data/store";
 import { MotionMedia } from "../../components/motion-media";
+import { useCart } from "../../lib/cart";
 
 export const Route = createFileRoute("/produto/$slug")({
   component: ProductPage,
@@ -34,11 +35,16 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const product = productBySlug(slug);
   const [selectedColor, setSelectedColor] = useState(product?.colors[0].name ?? "");
+  const [selectedSize, setSelectedSize] = useState("");
+  const [stickyError, setStickyError] = useState("");
+  const [footerVisible, setFooterVisible] = useState(false);
+  const { addItem } = useCart();
   const [selectedView, setSelectedView] = useState<ProductGalleryItem["id"]>("front");
   const featuresRef = useRef<HTMLDivElement>(null);
   const relatedRef = useRef<HTMLDivElement>(null);
   const buyPanelRef = useRef<HTMLDivElement>(null);
-  const [buyPanelVisible, setBuyPanelVisible] = useState(false);
+  const [buyPanelVisible, setBuyPanelVisible] = useState(true);
+  const [buyPanelPassed, setBuyPanelPassed] = useState(false);
   const moveFeatures = (direction: -1 | 1) => {
     const track = featuresRef.current;
     if (!track) return;
@@ -55,16 +61,33 @@ function ProductPage() {
     const panel = buyPanelRef.current;
     if (!panel || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
-      ([entry]) => setBuyPanelVisible(Boolean(entry?.isIntersecting)),
+      ([entry]) => {
+        setBuyPanelVisible(Boolean(entry?.isIntersecting));
+        setBuyPanelPassed(panel.getBoundingClientRect().bottom < 64);
+      },
       { threshold: 0.15 },
     );
     observer.observe(panel);
     return () => observer.disconnect();
   }, [product]);
 
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const footer = document.querySelector(".product-page + .site-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [product]);
+
   // A mesma rota pode permanecer montada durante a navegação entre camisetas.
   useEffect(() => {
     setSelectedColor(product?.colors[0].name ?? "");
+    setSelectedSize("");
+    setStickyError("");
     setSelectedView("front");
   }, [product]);
 
@@ -226,19 +249,28 @@ function ProductPage() {
             </div>
           </div>
 
-          <div className="product-buy" id="opcoes-produto" ref={buyPanelRef}>
+          <div className="product-buy" id="opcoes-produto">
             <Link className="product-back-link" to={"/homem"}>
               <ArrowLeft size={15} /> Voltar à coleção
             </Link>
-            <QuickPurchase
-              key={product.id}
-              product={product}
-              onColorChange={(image) => {
-                const nextColor = product.colors.find((option) => option.image === image);
-                setSelectedColor(nextColor?.name ?? product.colors[0].name);
-                setSelectedView("front");
-              }}
-            />
+            <div ref={buyPanelRef} className="product-primary-purchase">
+              <QuickPurchase
+                key={product.id}
+                product={product}
+                selectedSize={selectedSize}
+                onSizeChange={(size) => {
+                  setSelectedSize(size);
+                  setStickyError("");
+                }}
+                onColorChange={(image) => {
+                  const nextColor = product.colors.find((option) => option.image === image);
+                  setSelectedColor(nextColor?.name ?? product.colors[0].name);
+                  setSelectedSize("");
+                  setStickyError("");
+                  setSelectedView("front");
+                }}
+              />
+            </div>
             <div className="product-accordions">
               <details open>
                 <summary>Descrição da peça</summary>
@@ -329,13 +361,49 @@ function ProductPage() {
           </div>
         </section>
 
-        {!buyPanelVisible && (
-          <div className="product-mobile-action">
-            <div>
+        {!buyPanelVisible && buyPanelPassed && !footerVisible && (
+          <div className="product-mobile-action" aria-label="Compra rápida no celular">
+            <img className="product-mobile-action__thumb"
+              src={activeProduct.packshot}
+              alt=""
+              width={90}
+              height={120}
+            />
+            <div className="product-mobile-action__copy">
               <span>{activeProduct.name}</span>
               <strong>{formatPrice(activeProduct.price)}</strong>
             </div>
-            <a href="#opcoes-produto">Escolher tamanho <ArrowRight size={16} /></a>
+            <label className="product-mobile-action__size">
+              <span className="sr-only">Selecionar tamanho</span>
+              <select
+                value={selectedSize}
+                aria-label="Selecionar tamanho para sacola"
+                onChange={(event) => {
+                  setSelectedSize(event.target.value);
+                  setStickyError("");
+                }}
+              >
+                <option value="">Tam.</option>
+                {activeProduct.sizes.map((size) => (
+                  <option key={size} value={size}>{size}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="product-mobile-action__add"
+              onClick={() => {
+                if (!selectedSize) {
+                  setStickyError("Escolha um tamanho.");
+                  return;
+                }
+                addItem(activeProduct.id, activeColor.name, selectedSize, 1);
+                setStickyError("");
+              }}
+            >
+              Adicionar <ArrowRight size={15} aria-hidden="true" />
+            </button>
+            {stickyError && <span className="product-mobile-action__error" role="alert">{stickyError}</span>}
           </div>
         )}
       </main>

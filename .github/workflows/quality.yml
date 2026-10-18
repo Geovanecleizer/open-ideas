@@ -1,0 +1,31 @@
+name: DRAUX quality checks
+
+on:
+  push:
+    branches:
+      - main
+      - draux-vitrine-compra-mobile-grid-2026
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      # O manifest da branch principal já divergia do lockfile; permitir atualização local apenas no CI.
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test
+      - run: pnpm build

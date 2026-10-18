@@ -46,7 +46,7 @@ describe("DRAUX product media", () => {
       ...products[0],
       colors: [
         { ...products[0].colors[0], back: "/media/core-black-back.webp" },
-        products[0].colors[1],
+        products[0].colors[1]!,
       ],
     };
     const slides = productGallery(product, "Preto washed");
