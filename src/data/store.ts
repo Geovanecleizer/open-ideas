@@ -147,6 +147,7 @@ export function productGallery(product: Product, selectedColor: string): Product
   const front = color.front ?? resolved.packshot;
   const back = color.back;
   const conceptBack = color.conceptBack;
+  const visualBack = back ?? conceptBack;
   const conceptSide = color.conceptSide;
   const supporting = resolved.images.find(
     (image) => image.src.includes("/detail-") || image.src.includes("/look-city"),
@@ -163,12 +164,12 @@ export function productGallery(product: Product, selectedColor: string): Product
     {
       id: "duo",
       kind: "duo",
-      label: back ? "Frente + verso" : "Frente + no corpo",
+      label: visualBack ? "Frente + costas" : "Frente + no corpo",
       front,
-      secondary: back ?? color.image,
-      secondaryLabel: back ? "VERSO" : "NO CORPO",
-      alt: back
-        ? `Frente e verso de ${resolved.name} na cor ${selectedColor}`
+      secondary: visualBack ?? color.image,
+      secondaryLabel: back ? "VERSO" : conceptBack ? "COSTAS · CONCEITO" : "NO CORPO",
+      alt: visualBack
+        ? `Conceito de frente e costas de ${resolved.name} na cor ${selectedColor}`
         : `Frente de ${resolved.name} e visualização da peça no corpo`,
     },
     ...(back
@@ -198,13 +199,13 @@ export function productGallery(product: Product, selectedColor: string): Product
           alt: `Ilustração conceitual da lateral de ${resolved.name} na cor ${selectedColor}`,
         }] satisfies ProductGalleryItem[])
       : []),
-    {
-      id: "model",
-      kind: "image",
-      label: color.image.includes("-conceito-") ? "No corpo · conceito" : "No corpo",
+    ...(color.image !== visualBack ? [{
+      id: "model" as const,
+      kind: "image" as const,
+      label: "No corpo · referência",
       src: color.image,
-      alt: `Camiseta ${resolved.name} na cor ${selectedColor} no corpo`,
-    },
+      alt: `Referência editorial de ${resolved.name} na cor ${selectedColor}`,
+    }] : []),
     ...(supporting
       ? ([{
           id: "detail" as const,
