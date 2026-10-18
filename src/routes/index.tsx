@@ -102,7 +102,7 @@ function CollaborationBand() {
 }
 
 function Home() {
-  const [videoSrc, setVideoSrc] = useState(shop.heroVideoDesktop);
+  const [videoSrc, setVideoSrc] = useState<string>(shop.heroVideoDesktop);
   return (
     <>
       <Header />
