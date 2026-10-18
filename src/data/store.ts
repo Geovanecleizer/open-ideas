@@ -52,206 +52,58 @@ export type Product = {
   details: string;
 };
 
+// CHAPTER 001 — somente duas peças autorais na vitrine.
+// Off-white, areia e novas modelagens estão FORA do lançamento atual.
+// Estes mockups representam DIREÇÃO DE DESIGN, não produtos confeccionados.
 export const products: [Product, ...Product[]] = [
   {
-    id: "rv-001",
-    packshot: "/media/packshot-core-black.webp",
-    slug: "camiseta-core-preto",
-    name: "Camiseta Core",
-    subtitle: "Oversized · preto washed",
+    id: "draux-essential-001",
+    slug: "camiseta-essential-001",
+    name: "DRAUX Essential 001",
+    subtitle: "Oversized boxy · preto washed",
     audience: "homem",
-    price: 149,
-    colors: [
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-man.webp",
-        video: "/media/product-core-black.mp4",
-        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
-        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
-      },
-      {
-        name: "Areia",
-        hex: "#c8b9a4",
-        image: "/media/catalog-sand-man.webp",
-        video: "/media/product-core-sand.mp4",
-      },
-      {
-        name: "Off-white",
-        hex: "#ebe6dd",
-        image: "/media/core-conceito-offwhite-no-corpo.svg",
-        front: "/media/core-conceito-offwhite-frente.svg",
-        conceptBack: "/media/core-conceito-offwhite-costas.svg",
-        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
-      },
-      {
-        name: "Chumbo",
-        hex: "#51545a",
-        image: "/media/core-conceito-chumbo-no-corpo.svg",
-        front: "/media/core-conceito-chumbo-frente.svg",
-        conceptBack: "/media/core-conceito-chumbo-costas.svg",
-        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
-      },
-    ],
+    price: 149, // Valor ilustrativo, não é uma oferta comercial.
+    packshot: "/media/draux-essential-001-front-concept.svg",
+    colors: [{
+      name: "Preto washed",
+      hex: "#282827",
+      image: "/media/draux-essential-001-back-concept.svg",
+      front: "/media/draux-essential-001-front-concept.svg",
+      conceptBack: "/media/draux-essential-001-back-concept.svg",
+    }],
     sizes: ["P", "M", "G", "GG"],
     images: [
-      { src: "/media/catalog-charcoal-man.webp", alt: "Modelo vestindo camiseta oversized preta" },
-      {
-        src: "/media/detail-collar.webp",
-        alt: "Detalhe editorial da gola e textura da camiseta preta",
-      },
-      { src: "/media/collection-man-editorial.webp", alt: "Camiseta preta em look urbano" },
+      { src: "/media/draux-essential-001-front-concept.svg", alt: "Ilustração de proposta da DRAUX Essential 001, frente" },
+      { src: "/media/draux-essential-001-back-concept.svg", alt: "Ilustração de proposta da DRAUX Essential 001, costas sem estampa" },
     ],
-    video: "/media/product-core-black.mp4",
-    details:
-      "Uma silhueta ampla e limpa para combinar do seu jeito. Imagens, valores e medidas desta prévia são ilustrativos.",
+    details: "Proposta de camiseta oversized boxy em preto washed. Assinatura DRAUX discreta no peito, monograma D na manga e costas limpas. Gola mais estruturada e malha encorpada são especificações a validar em protótipo. Imagens, tamanhos e preço são ilustrativos; estoque, tecido e caimento ainda não foram confirmados.",
   },
   {
-    id: "rv-002",
-    packshot: "/media/packshot-core-sand.webp",
-    slug: "camiseta-core-areia",
-    name: "Camiseta Core Areia",
-    subtitle: "Oversized · areia",
+    id: "draux-signature-002",
+    slug: "camiseta-signature-002",
+    name: "DRAUX Signature 002",
+    subtitle: "Oversized boxy · chumbo washed",
     audience: "homem",
-    price: 149,
-    colors: [
-      {
-        name: "Areia",
-        hex: "#c8b9a4",
-        image: "/media/catalog-sand-man.webp",
-        video: "/media/product-core-sand.mp4",
-      },
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-man.webp",
-        video: "/media/product-core-black.mp4",
-      },
-
-      {
-        name: "Off-white",
-        hex: "#ebe6dd",
-        image: "/media/core-conceito-offwhite-no-corpo.svg",
-        front: "/media/core-conceito-offwhite-frente.svg",
-        conceptBack: "/media/core-conceito-offwhite-costas.svg",
-        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
-      },
-      {
-        name: "Chumbo",
-        hex: "#51545a",
-        image: "/media/core-conceito-chumbo-no-corpo.svg",
-        front: "/media/core-conceito-chumbo-frente.svg",
-        conceptBack: "/media/core-conceito-chumbo-costas.svg",
-        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
-      },
-    ],
+    price: 149, // Valor ilustrativo, não é uma oferta comercial.
+    packshot: "/media/draux-signature-002-front-concept.svg",
+    colors: [{
+      name: "Chumbo washed",
+      hex: "#454541",
+      image: "/media/draux-signature-002-back-concept.svg",
+      front: "/media/draux-signature-002-front-concept.svg",
+      conceptBack: "/media/draux-signature-002-back-concept.svg",
+    }],
     sizes: ["P", "M", "G", "GG"],
     images: [
-      { src: "/media/catalog-sand-man.webp", alt: "Modelo vestindo camiseta oversized areia" },
-      { src: "/media/collection-man-editorial.webp", alt: "Look urbano com camisetas DRAUX" },
+      { src: "/media/draux-signature-002-front-concept.svg", alt: "Ilustração da DRAUX Signature 002 com logotipo discreto na frente" },
+      { src: "/media/draux-signature-002-back-concept.svg", alt: "Ilustração da estampa DRAUX Signature 002 nas costas" },
     ],
-    video: "/media/product-core-sand.mp4",
-    details:
-      "Tom neutro e modelagem solta para uma proposta de uso diário. Imagens, valores e medidas desta prévia são ilustrativos.",
-  },
-  {
-    id: "rv-005",
-    packshot: "/media/core-conceito-offwhite-frente.svg",
-    slug: "camiseta-core-offwhite",
-    name: "Camiseta Core Off-white",
-    subtitle: "Oversized · off-white · visual conceitual",
-    audience: "homem",
-    price: 149,
-    colors: [
-      {
-        name: "Off-white",
-        hex: "#ebe6dd",
-        image: "/media/core-conceito-offwhite-no-corpo.svg",
-        front: "/media/core-conceito-offwhite-frente.svg",
-        conceptBack: "/media/core-conceito-offwhite-costas.svg",
-        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
-      },
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-man.webp",
-        video: "/media/product-core-black.mp4",
-        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
-        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
-      },
-      {
-        name: "Areia",
-        hex: "#c8b9a4",
-        image: "/media/catalog-sand-man.webp",
-        video: "/media/product-core-sand.mp4",
-      },
-      {
-        name: "Chumbo",
-        hex: "#51545a",
-        image: "/media/core-conceito-chumbo-no-corpo.svg",
-        front: "/media/core-conceito-chumbo-frente.svg",
-        conceptBack: "/media/core-conceito-chumbo-costas.svg",
-        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-offwhite-no-corpo.svg", alt: "Simulação ilustrativa de camiseta Core off-white no corpo" },
-      { src: "/media/detail-core-offwhite-concept.svg", alt: "Ilustração conceitual de acabamento e gola em off-white" },
-    ],
-    details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
-  },
-  {
-    id: "rv-006",
-    packshot: "/media/core-conceito-chumbo-frente.svg",
-    slug: "camiseta-core-chumbo",
-    name: "Camiseta Core Chumbo",
-    subtitle: "Oversized · chumbo · visual conceitual",
-    audience: "homem",
-    price: 149,
-    colors: [
-      {
-        name: "Chumbo",
-        hex: "#51545a",
-        image: "/media/core-conceito-chumbo-no-corpo.svg",
-        front: "/media/core-conceito-chumbo-frente.svg",
-        conceptBack: "/media/core-conceito-chumbo-costas.svg",
-        conceptSide: "/media/core-conceito-chumbo-lateral.svg",
-      },
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-man.webp",
-        video: "/media/product-core-black.mp4",
-        conceptBack: "/media/core-conceito-preto-washed-costas.svg",
-        conceptSide: "/media/core-conceito-preto-washed-lateral.svg",
-      },
-      {
-        name: "Areia",
-        hex: "#c8b9a4",
-        image: "/media/catalog-sand-man.webp",
-        video: "/media/product-core-sand.mp4",
-      },
-      {
-        name: "Off-white",
-        hex: "#ebe6dd",
-        image: "/media/core-conceito-offwhite-no-corpo.svg",
-        front: "/media/core-conceito-offwhite-frente.svg",
-        conceptBack: "/media/core-conceito-offwhite-costas.svg",
-        conceptSide: "/media/core-conceito-offwhite-lateral.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-chumbo-no-corpo.svg", alt: "Simulação ilustrativa de camiseta Core chumbo no corpo" },
-      { src: "/media/detail-core-chumbo-concept.svg", alt: "Ilustração conceitual de acabamento e gola em chumbo" },
-    ],
-    details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
+    details: "Proposta de camiseta oversized boxy chumbo washed, com assinatura discreta na frente. Nas costas, composição DRAUX em destaque, frase PRESENÇA SEM EXCESSO. e gráfico urbano monocromático. Estampa, lavagem e gramatura dependem de aprovação de amostras. Imagens e preço são conceituais; não há disponibilidade comercial confirmada.",
   },
 ];
 
-/** Cores incluídas na seção editorial da Home; sem estoque ou preço definitivo. */
-export const featuredCoreColors = ["Preto washed", "Off-white", "Chumbo"] as const;
+/** Uma peça principal e uma de expressão — sem variações extras no Chapter 001. */
+export const featuredCoreColors = ["Preto washed"] as const;
 export const featuredProduct = products[0];
 
 export function formatPrice(value: number) {
@@ -285,18 +137,9 @@ export type ProductGalleryItem =
   | { id: "video"; kind: "video"; label: string; src: string; poster: string; alt: string };
 
 export function resolveProductColor(product: Product, selectedColor: string) {
-  const resolved =
-    product.colors[0].name === selectedColor
-      ? product
-      : products.find(
-          (candidate) =>
-            candidate.audience === product.audience && candidate.colors[0].name === selectedColor,
-        ) ?? product;
-  const color =
-    resolved.colors.find((option) => option.name === selectedColor) ??
-    product.colors.find((option) => option.name === selectedColor) ??
-    product.colors[0];
-  return { resolved, color };
+  // Cores nunca mudam a identidade ou o modelo da peça.
+  const color = product.colors.find((option) => option.name === selectedColor) ?? product.colors[0];
+  return { resolved: product, color };
 }
 
 export function productGallery(product: Product, selectedColor: string): ProductGalleryItem[] {
