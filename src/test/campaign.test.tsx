@@ -40,7 +40,7 @@ describe("DRAUX moving banner", () => {
     const { container } = render(<CampaignMarquee />);
     const groups = container.querySelectorAll(".campaign-marquee-group");
     expect(groups).toHaveLength(2);
-    expect(groups[0].textContent).toBe(groups[1].textContent);
+    expect(groups[0]!.textContent).toBe(groups[1]!.textContent);
     expect(screen.getByLabelText(/PRETO WASHED/)).toBeInTheDocument();
   });
 });

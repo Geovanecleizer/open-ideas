@@ -65,7 +65,7 @@ export function FeaturedCoreSection() {
                 onClick={() => setMediaIndex(index)}
               >
                 <img
-                  src={view.kind === "video" ? view.poster : view.kind === "duo" ? view.front : view.src}
+                  src={view.kind === "video" ? view.poster : view.src}
                   alt=""
                   loading="lazy"
                 />

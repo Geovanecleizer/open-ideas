@@ -69,7 +69,7 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
+              activeOptions={{ exact: true }}
               activeProps={{ className: "active" }}
             >
               {item.label}
@@ -358,7 +358,7 @@ export function ProductCard({
 }: {
   product: Product;
   index?: number;
-  initialColor?: string;
+  initialColor?: string | undefined;
 }) {
   const [color, setColor] = useState(
     initialColor && product.colors.some((option) => option.name === initialColor)
