@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#242424"/><path d="M18 15h12c13 0 20 7 20 18s-7 18-20 18H18zm10 9v18h2c7 0 10-3 10-9s-3-9-10-9z" fill="#f3f0e8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">DRAUX</title>
+  <rect width="160" height="160" rx="24" fill="#242424"/>
+  <g transform="translate(8 4) scale(.9)">
+    <path d="M30 27h14v106H30z M44 27h37c37 0 60 21 60 53s-23 53-60 53H44v-8h37c32 0 47-18 47-45S113 35 81 35H44z" fill="#F4F2ED" fill-rule="evenodd"/>
+  </g>
+</svg>
