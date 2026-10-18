@@ -407,9 +407,11 @@ export function ProductCard({
             const dy = touch.clientY - origin.y;
             if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
               ignoreNavigation.current = true;
+              window.setTimeout(() => { ignoreNavigation.current = false; }, 500);
               setShowEditorial((previous) => !previous);
             }
           }}
+          onTouchCancel={() => { touchOrigin.current = null; }}
           onClick={(event) => {
             if (ignoreNavigation.current) {
               event.preventDefault();
@@ -454,6 +456,16 @@ export function ProductCard({
         >
           {showEditorial ? "PEÇA" : "NO CORPO"}
         </button>
+        <button
+          type="button"
+          className="quick-add-button"
+          onClick={() => setQuickSizesOpen((value) => !value)}
+          aria-label={`Escolher tamanho de ${active.name}`}
+          aria-controls={`quick-sizes-${product.id}-${index}`}
+          aria-expanded={quickSizesOpen}
+        >
+          <Plus size={19} strokeWidth={1.4} />
+        </button>
         <div
           className={`card-quick-sizes${quickSizesOpen ? " is-open" : ""}`}
           id={`quick-sizes-${product.id}-${index}`}
@@ -490,16 +502,7 @@ export function ProductCard({
             </button>
           </div>
         </div>
-        <button
-          type="button"
-          className="quick-add-button"
-          onClick={() => setQuickSizesOpen((value) => !value)}
-          aria-label={`Escolher tamanho de ${active.name}`}
-          aria-controls={`quick-sizes-${product.id}-${index}`}
-          aria-expanded={quickSizesOpen}
-        >
-          <Plus size={19} strokeWidth={1.4} />
-        </button>
+
       </div>
       <div className="product-card-meta">
         <div>
