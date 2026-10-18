@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { products, shop, type Product } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
@@ -16,14 +17,6 @@ const menLooks: PreviewLook[] = [
   { product: products[1]!, color: "Areia" },
   { product: products[2]!, color: "Off-white" },
   { product: products[3]!, color: "Chumbo" },
-  { product: products[5]!, color: "Preto washed" },
-];
-const womenLooks: PreviewLook[] = [
-  { product: products[4]!, color: "Off-white" },
-  { product: products[5]!, color: "Preto washed" },
-  { product: products[2]!, color: "Off-white" },
-  { product: products[3]!, color: "Chumbo" },
-  { product: products[1]!, color: "Areia" },
 ];
 
 function CollectionShelf({
@@ -33,7 +26,7 @@ function CollectionShelf({
   items,
 }: {
   title: string;
-  audience: "homem" | "mulher";
+  audience: "homem";
   subtitle: string;
   items: PreviewLook[];
 }) {
@@ -44,18 +37,18 @@ function CollectionShelf({
     >
       <div className="home-shelf-top">
         <div>
-          <span className="eyebrow">RUVOR / COLEÇÃO EM DESTAQUE</span>
+          <span className="eyebrow">DRAUX / COLEÇÃO EM DESTAQUE</span>
           <h3 id={`home-${audience}-heading`}>{title}<em>.</em></h3>
         </div>
         <div className="home-shelf-aside">
           <p>{subtitle}</p>
-          <Link to={audience === "homem" ? "/homem" : "/mulher"}>
-            Ver coleção {audience === "homem" ? "masculina" : "feminina"}
+          <Link to="/homem">
+            Explorar camisetas
             <ArrowUpRight size={16} />
           </Link>
         </div>
       </div>
-      <div className="home-shelf-grid" aria-label={`Cinco looks da seleção ${title}`}>
+      <div className="home-shelf-grid" aria-label={`Quatro referências da seleção ${title}`}>
         {items.map(({ product, color }, index) => (
           <ProductCard
             key={`${audience}-${product.slug}-${color}`}
@@ -66,7 +59,7 @@ function CollectionShelf({
         ))}
       </div>
       <p className="home-shelf-caption">
-        Cinco referências visuais da coleção demonstrativa. Cores e imagens não representam estoque confirmado.
+        Referências visuais da coleção em desenvolvimento. Imagens, preços e disponibilidade são ilustrativos.
       </p>
     </section>
   );
@@ -76,19 +69,19 @@ function CollectionInterlude() {
   return (
     <section className="home-collection-interlude" aria-label="Manifesto visual da coleção">
       <div className="home-collection-interlude-copy">
-        <span className="eyebrow">RUVOR / DUAS PERSPECTIVAS</span>
-        <p>O mesmo ritmo.<br /><em>Infinitas formas.</em></p>
-        <span className="home-interlude-detail">CRIADA PARA QUEM VESTE A PRÓPRIA HISTÓRIA.</span>
+        <span className="eyebrow">DRAUX / NOSSA VISÃO</span>
+        <p>A forma define<br /><em>a presença.</em></p>
+        <span className="home-interlude-detail">PROPORÇÃO. TEXTURA. IDENTIDADE.</span>
       </div>
       <div className="home-collection-interlude-image">
         <img
-          src="/media/look-city.webp"
+          src="/media/collection-man-editorial.webp"
           loading="lazy"
-          alt="Editorial RUVOR em cenário urbano com duas pessoas"
+          alt="Editorial masculino DRAUX em cenário urbano"
           width={1100}
           height={1200}
         />
-        <span>RUVOR / BELO HORIZONTE</span>
+        <span>DRAUX / ESSENTIAL 001</span>
       </div>
     </section>
   );
@@ -96,34 +89,36 @@ function CollectionInterlude() {
 
 function CollaborationBand() {
   return (
-    <aside className="ruvor-collaboration-band" aria-label="Faixa institucional da RUVOR">
-      <div className="ruvor-collaboration-inner section-shell">
-        <span className="ruvor-collaboration-brand">RUVOR<span>.</span></span>
-        <span>MODA AUTORAL</span>
+    <aside className="draux-collaboration-band" aria-label="Faixa institucional da DRAUX">
+      <div className="draux-collaboration-inner section-shell">
+        <span className="draux-collaboration-brand">DRAUX<span>.</span></span>
+        <span>DESIGN AUTORAL</span>
         <span>BELO HORIZONTE</span>
-        <span>CULTURA DE RUA</span>
-        <Link to="/sobre">COLABORAÇÕES ABERTAS <ArrowUpRight size={15} /></Link>
+        <span>STREETWEAR CONTEMPORÂNEO</span>
+        <Link to="/sobre">CONHEÇA A MARCA <ArrowUpRight size={15} /></Link>
       </div>
     </aside>
   );
 }
 
 function Home() {
+  const [videoSrc, setVideoSrc] = useState(shop.heroVideoDesktop);
   return (
     <>
       <Header />
       <main>
-        <section className="hero" aria-label="Campanha RUVOR em vídeo">
+        <section className="hero" aria-label="Campanha DRAUX em vídeo">
           <div className="hero-visual hero-cinema">
             <img
               src={shop.heroPoster}
               className="hero-cinema-poster"
-              alt="Campanha RUVOR em Belo Horizonte"
+              alt="Campanha DRAUX em Belo Horizonte"
               fetchPriority="high"
             />
             <video
               className="hero-cinema-video"
-              src={shop.heroVideoDesktop}
+              src={videoSrc}
+              onError={() => { if (videoSrc !== "/media/hero-motion.mp4") setVideoSrc("/media/hero-motion.mp4"); }}
               autoPlay
               muted
               loop
@@ -136,19 +131,19 @@ function Home() {
           </div>
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">RUVOR / BELO HORIZONTE</span>
+            <span className="eyebrow light">DRAUX / BELO HORIZONTE</span>
             <h1>
-              Seu estilo.
+              Presença.
               <br />
-              <em>Seu movimento.</em>
+              <em>Sem excesso.</em>
             </h1>
-            <p>Camisetas essenciais para vestir do seu jeito.</p>
+            <p>Streetwear contemporâneo. Silhuetas amplas, tons essenciais e identidade própria.</p>
             <div className="hero-links">
               <a href="#colecao" className="button button-light">
                 Explorar coleção <ArrowUpRight size={17} />
               </a>
               <Link to="/sobre" className="hero-secondary-link">
-                Nossa essência <ArrowRight size={16} />
+                A marca <ArrowRight size={16} />
               </Link>
             </div>
           </div>
@@ -158,25 +153,19 @@ function Home() {
         <div className="home-collections" id="colecao">
           <div className="home-collection-heading section-shell">
             <div>
-              <span className="eyebrow">ESCOLHA A SUA DIREÇÃO</span>
-              <h2>Explore a <em>coleção.</em></h2>
+              <span className="eyebrow">ESSENTIAL 001</span>
+              <h2>O essencial, <em>com presença.</em></h2>
             </div>
-            <p>Uma prévia de looks para encontrar seu caimento. Os detalhes estão em cada peça.</p>
+            <p>Conheça as primeiras peças e os detalhes que definem a direção DRAUX.</p>
           </div>
 
           <CollectionShelf
-            title="Homem"
+            title="Essentials"
             audience="homem"
-            subtitle="Essenciais em tons neutros, caimento livre e atitude urbana."
+            subtitle="Camisetas oversized, proporções amplas e uma paleta de tons essenciais."
             items={menLooks}
           />
           <CollectionInterlude />
-          <CollectionShelf
-            title="Mulher"
-            audience="mulher"
-            subtitle="Formas amplas e versáteis para vestir do seu jeito."
-            items={womenLooks}
-          />
         </div>
 
         <CollaborationBand />
