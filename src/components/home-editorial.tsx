@@ -21,7 +21,7 @@ export function BrandRibbon({
     <div
       className={`brand-ribbon brand-ribbon--${tone}`}
       role="region"
-      aria-label={`Mensagem RUVOR: ${phrases.join(" · ")}`}
+      aria-label={`Mensagem DRAUX: ${phrases.join(" · ")}`}
     >
       <div className="brand-ribbon-track" aria-hidden="true">
         <div className="brand-ribbon-group">{words}{words}</div>
@@ -34,15 +34,15 @@ export function BrandRibbon({
 /** Full-width cinematic video directly below the Hero; muted/looping with poster fallback. */
 export function VideoCampaignBanner() {
   return (
-    <section className="video-campaign-banner" aria-label="Campanha RUVOR em vídeo">
+    <section className="video-campaign-banner" aria-label="Campanha DRAUX em vídeo">
       <MotionMedia
         src={shop.editorialVideo}
         poster={shop.editorialPoster}
-        alt="Vídeo da campanha editorial da RUVOR com camiseta em movimento"
+        alt="Vídeo da campanha editorial da DRAUX com camiseta em movimento"
         className="video-campaign-banner-media"
       />
       <div className="video-campaign-banner-overlay" aria-hidden="true">
-        <span>RUVOR / 001</span>
+        <span>DRAUX / 001</span>
         <span>ESSENCIAIS EM MOVIMENTO</span>
       </div>
     </section>

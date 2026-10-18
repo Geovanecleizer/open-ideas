@@ -1,15 +1,12 @@
 export const shop = {
-  name: "RUVOR",
-  tagline: "Essenciais para viver a rua.",
-  location: "Belo Horizonte, Brasil",
+  name: "DRAUX",
+  tagline: "Presença sem excesso.",
+  location: "Brasil",
   checkoutEnabled: false,
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
   instagramHandle: "",
-  // Arquivo otimizado enviado pelo proprietário. Se ainda não estiver no repo,
-  // a Home reproduz o vídeo anterior como alternativa.
   heroVideoDesktop: "/media/hero-ruvor-otimizado.mp4",
-  heroVideoFallback: "/media/product-core-black.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
   // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
@@ -25,7 +22,7 @@ export const promotion: { enabled: boolean; label: string; endsAt: string } = {
   endsAt: "",
 };
 
-export type Audience = "homem" | "mulher" | "unissex";
+export type Audience = "homem" | "unissex";
 export type Product = {
   id: string;
   slug: string;
@@ -51,7 +48,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-preto",
     name: "Camiseta Core",
     subtitle: "Oversized · preto washed",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -89,14 +86,10 @@ export const products: [Product, ...Product[]] = [
     images: [
       { src: "/media/catalog-charcoal-man.webp", alt: "Modelo vestindo camiseta oversized preta" },
       {
-        src: "/media/catalog-charcoal-woman.webp",
-        alt: "Modelo vestindo camiseta preta em outro caimento",
-      },
-      {
         src: "/media/detail-collar.webp",
         alt: "Detalhe editorial da gola e textura da camiseta preta",
       },
-      { src: "/media/look-city.webp", alt: "Camiseta preta em look urbano" },
+      { src: "/media/collection-man-editorial.webp", alt: "Camiseta preta em look urbano" },
     ],
     video: "/media/product-core-black.mp4",
     details:
@@ -108,7 +101,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-areia",
     name: "Camiseta Core Areia",
     subtitle: "Oversized · areia",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -144,7 +137,7 @@ export const products: [Product, ...Product[]] = [
     sizes: ["P", "M", "G", "GG"],
     images: [
       { src: "/media/catalog-sand-man.webp", alt: "Modelo vestindo camiseta oversized areia" },
-      { src: "/media/look-city.webp", alt: "Look urbano com camisetas RUVOR" },
+      { src: "/media/collection-man-editorial.webp", alt: "Look urbano com camisetas DRAUX" },
     ],
     video: "/media/product-core-sand.mp4",
     details:
@@ -156,7 +149,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-offwhite",
     name: "Camiseta Core Off-white",
     subtitle: "Oversized · off-white · visual conceitual",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -203,7 +196,7 @@ export const products: [Product, ...Product[]] = [
     slug: "camiseta-core-chumbo",
     name: "Camiseta Core Chumbo",
     subtitle: "Oversized · chumbo · visual conceitual",
-    audience: "unissex",
+    audience: "homem",
     price: 149,
     colors: [
       {
@@ -244,114 +237,6 @@ export const products: [Product, ...Product[]] = [
     ],
     details: "Estudo de cor e visualização digital. Imagens, preços e medidas são ilustrativos; esta cor não representa estoque confirmado e o checkout está desativado.",
   },
-  {
-    id: "rv-003",
-    packshot: "/media/packshot-relaxed-offwhite.webp",
-    slug: "camiseta-relaxed-offwhite",
-    name: "Camiseta Relaxed",
-    subtitle: "Ampla · off-white",
-    audience: "mulher",
-    price: 139,
-    colors: [
-      {
-        name: "Off-white",
-        hex: "#e9e3d8",
-        image: "/media/catalog-bone-woman.webp",
-        video: "/media/product-relaxed-offwhite.mp4",
-      },
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-woman.webp",
-        video: "/media/product-relaxed-black.mp4",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/catalog-bone-woman.webp", alt: "Modelo vestindo camiseta ampla off-white" },
-      { src: "/media/look-city.webp", alt: "Camiseta off-white em cena urbana" },
-    ],
-    video: "/media/product-relaxed-offwhite.mp4",
-    details:
-      "Proposta de camiseta ampla para composições sem esforço. Imagens, valores e medidas desta prévia são ilustrativos.",
-  },
-  {
-    id: "rv-004",
-    packshot: "/media/packshot-relaxed-black.webp",
-    slug: "camiseta-relaxed-preto",
-    name: "Camiseta Relaxed Preto",
-    subtitle: "Ampla · preto washed",
-    audience: "mulher",
-    price: 139,
-    colors: [
-      {
-        name: "Preto washed",
-        hex: "#2c2a29",
-        image: "/media/catalog-charcoal-woman.webp",
-        video: "/media/product-relaxed-black.mp4",
-      },
-      {
-        name: "Off-white",
-        hex: "#e9e3d8",
-        image: "/media/catalog-bone-woman.webp",
-        video: "/media/product-relaxed-offwhite.mp4",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/catalog-charcoal-woman.webp", alt: "Modelo vestindo camiseta preta relaxed" },
-      { src: "/media/detail-collar.webp", alt: "Detalhe editorial de camiseta preta" },
-    ],
-    video: "/media/product-relaxed-black.mp4",
-    details:
-      "A mesma linguagem essencial em preto washed. Imagens, valores e medidas desta prévia são ilustrativos.",
-  },
-  {
-    id: "rv-007",
-    packshot: "/media/core-conceito-oliva-frente.svg",
-    slug: "camiseta-core-oliva",
-    name: "Camiseta Core Oliva",
-    subtitle: "Oversized · verde oliva · estudo visual",
-    audience: "unissex",
-    price: 149,
-    colors: [
-      {
-        name: "Verde oliva",
-        hex: "#525945",
-        image: "/media/core-conceito-oliva-no-corpo.svg",
-        front: "/media/core-conceito-oliva-frente.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-oliva-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Verde Oliva" },
-    ],
-    details:
-      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
-  },
-  {
-    id: "rv-008",
-    packshot: "/media/core-conceito-marrom-frente.svg",
-    slug: "camiseta-core-marrom",
-    name: "Camiseta Core Marrom",
-    subtitle: "Oversized · marrom · estudo visual",
-    audience: "unissex",
-    price: 149,
-    colors: [
-      {
-        name: "Marrom",
-        hex: "#685447",
-        image: "/media/core-conceito-marrom-no-corpo.svg",
-        front: "/media/core-conceito-marrom-frente.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-marrom-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Marrom" },
-    ],
-    details:
-      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
-  },
 ];
 
 /** Cores incluídas na seção editorial da Home; sem estoque ou preço definitivo. */
@@ -362,7 +247,7 @@ export function formatPrice(value: number) {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 }
 
-export function audienceProducts(audience: "homem" | "mulher") {
+export function audienceProducts(audience: "homem") {
   return products.filter(
     (product) => product.audience === audience || product.audience === "unissex",
   );
@@ -494,7 +379,7 @@ export function productGallery(product: Product, selectedColor: string): Product
  *  separately listed colour variants of a single cut.
  */
 export function filteredCollectionProducts(
-  audience: "homem" | "mulher",
+  audience: "homem",
   color: string,
   size: string,
   sort: "featured" | "price-asc" | "price-desc",

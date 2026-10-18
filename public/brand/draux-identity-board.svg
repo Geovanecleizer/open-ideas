@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">DRAUX — estudo de identidade visual</title>
+  <desc id="desc">Logotipo tipográfico vetorial em grafite, versão clara sobre fundo escuro e monograma D para etiquetas.</desc>
+  <rect width="1200" height="760" fill="#F4F2ED"/>
+  <text x="76" y="76" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#77736D">IDENTIDADE / 01</text>
+  <g transform="translate(63 113) scale(1.42)" fill="#242424" fill-rule="evenodd">
+  <path d="M30 26h14v108H30z M44 26h36c37 0 61 22 61 54s-24 54-61 54H44v-8h36c32 0 48-18 48-46S112 34 80 34H44z"/>
+  <path d="M176 26h14v108h-14z M190 26h36c30 0 49 14 49 37s-19 37-49 37h-36v-8h36c24 0 36-11 36-29s-12-29-36-29h-36z M223 95h16l47 39h-20z"/>
+  <path d="M315 134l43-108h10l-43 108z M358 26h12l53 108h-17z M337 94h60v7h-63z"/>
+  <path d="M458 26h14v64c0 25 11 37 35 37v8c-34 0-49-17-49-45z M507 127c26 0 39-12 39-37V26h8v64c0 30-16 45-47 45z"/>
+  <path d="M596 26h16l99 108h-18z M702 26h9l-99 108h-9z"/>
+  </g>
+  <text x="78" y="332" font-family="Arial,sans-serif" font-size="15" letter-spacing="4.6" fill="#77736D">PRESENÇA SEM EXCESSO.</text>
+  <rect y="370" width="1200" height="390" fill="#242424"/>
+  <g transform="translate(52 457) scale(.92)" fill="#F4F2ED" fill-rule="evenodd">
+  <path d="M30 26h14v108H30z M44 26h36c37 0 61 22 61 54s-24 54-61 54H44v-8h36c32 0 48-18 48-46S112 34 80 34H44z"/>
+  <path d="M176 26h14v108h-14z M190 26h36c30 0 49 14 49 37s-19 37-49 37h-36v-8h36c24 0 36-11 36-29s-12-29-36-29h-36z M223 95h16l47 39h-20z"/>
+  <path d="M315 134l43-108h10l-43 108z M358 26h12l53 108h-17z M337 94h60v7h-63z"/>
+  <path d="M458 26h14v64c0 25 11 37 35 37v8c-34 0-49-17-49-45z M507 127c26 0 39-12 39-37V26h8v64c0 30-16 45-47 45z"/>
+  <path d="M596 26h16l99 108h-18z M702 26h9l-99 108h-9z"/>
+  </g>
+  <text x="77" y="660" font-family="Arial,sans-serif" font-size="14" letter-spacing="3.4" fill="#B5B1AA">STREETWEAR / ESSENTIAL 001</text>
+  <rect x="838" y="417" width="278" height="278" rx="3" fill="#F4F2ED"/>
+  <g transform="translate(856 443) scale(1.58)" fill="#242424" fill-rule="evenodd">
+    <path d="M30 27h14v106H30z M44 27h37c37 0 60 21 60 53s-23 53-60 53H44v-8h37c32 0 47-18 47-45S113 35 81 35H44z"/>
+  </g>
+  <text x="840" y="726" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#A8A49C">MONOGRAMA / ETIQUETA</text>
+</svg>

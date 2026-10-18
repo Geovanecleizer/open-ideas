@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Footer, Header, ProductCard } from "./storefront";
 import { audienceProducts, filteredCollectionProducts } from "../data/store";
 
-export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
+export function CollectionPage({ audience }: { audience: "homem" }) {
   const [sort, setSort] = useState("featured");
   const [color, setColor] = useState("todas");
   const [size, setSize] = useState("todos");
@@ -21,20 +21,16 @@ export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
       <main className="collection-page">
         <div className="collection-cover">
           <img
-            src={
-              audience === "homem"
-                ? "/media/catalog-charcoal-man.webp"
-                : "/media/catalog-bone-woman.webp"
-            }
-            alt={audience === "homem" ? "Coleção masculina" : "Coleção feminina"}
+            src="/media/catalog-charcoal-man.webp"
+            alt="Coleção masculina DRAUX"
           />
           <div>
-            <span className="eyebrow light">RUVOR / COLEÇÃO 01</span>
+            <span className="eyebrow light">DRAUX / COLEÇÃO 01</span>
             <h1>
-              {audience === "homem" ? "Homem" : "Mulher"}
+              Essentials
               <em>.</em>
             </h1>
-            <p>Camisetas essenciais para viver a rua.</p>
+            <p>Camisetas oversized. Design sem excesso.</p>
           </div>
         </div>
         <div className="section-shell collection-content">
@@ -42,12 +38,11 @@ export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
             <div>
               <span className="eyebrow">A COLEÇÃO / 01</span>
               <h2>
-                O seu jeito de <em>vestir.</em>
+                O essencial, <em>com presença.</em>
               </h2>
             </div>
             <p>
-              Peças iniciais em diferentes caimentos e cores. Informações e preços desta prévia são
-              ilustrativos.
+              Uma seleção masculina de camisetas em tons essenciais. Imagens, preços e disponibilidade desta prévia são ilustrativos.
             </p>
           </div>
           <div className="filter-row">
@@ -106,7 +101,7 @@ export function CollectionPage({ audience }: { audience: "homem" | "mulher" }) {
             </div>
           )}
           <div className="collection-outro">
-            <p>Uma coleção pequena, muitas possibilidades.</p>
+            <p>Peças essenciais. Uma identidade que permanece.</p>
             <Link to="/guia-de-medidas" className="arrow-link">
               Encontre seu tamanho →
             </Link>

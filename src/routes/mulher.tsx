@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CollectionPage } from "../components/collection-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
+// Endereço antigo preservado apenas para redirecionar links já compartilhados.
+// Não existe catálogo feminino nesta fase da DRAUX.
 export const Route = createFileRoute("/mulher")({
-  component: () => <CollectionPage audience="mulher" />,
-  head: () => ({
-    meta: [
-      { title: "Camisetas Mulher e Unissex | RUVOR" },
-      { name: "description", content: "Explore camisetas de modelagem ampla nas coleções Mulher e Unissex da RUVOR. Catálogo e preços demonstrativos." },
-    ],
-  }),
+  beforeLoad: () => { throw redirect({ to: "/homem", replace: true }); },
+  component: () => null,
 });

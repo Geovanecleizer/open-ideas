@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { productGallery, products, resolveProductColor, type Product } from "../data/store";
 
-describe("RUVOR product media", () => {
+describe("DRAUX product media", () => {
   it("opens every product on a clean isolated front packshot", () => {
     for (const product of products) {
       const slides = productGallery(product, product.colors[0].name);

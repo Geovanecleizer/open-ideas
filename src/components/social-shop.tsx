@@ -14,27 +14,27 @@ import { useState } from "react";
 import { formatPrice, products } from "../data/store";
 import { MotionMedia } from "./motion-media";
 
-// Editorial previews built with the RUVOR media already in the repository.
+// Editorial previews built with the DRAUX media already in the repository.
 // They are NOT published Instagram content, paid advertisements or partnerships.
 const looks = [
-  {
-    product: products[2]!,
-    video: "/media/product-relaxed-offwhite.mp4",
-    videoPoster: "/media/catalog-bone-woman.webp",
-    pictures: [
-      { src: "/media/packshot-relaxed-offwhite.webp", alt: "Camiseta Relaxed off-white RUVOR" },
-      { src: "/media/catalog-bone-woman.webp", alt: "Camiseta off-white no corpo" },
-      { src: "/media/look-city.webp", alt: "Campanha de rua RUVOR" },
-    ],
-  },
   {
     product: products[0]!,
     video: "/media/product-core-black.mp4",
     videoPoster: "/media/catalog-charcoal-man.webp",
     pictures: [
-      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core preto washed RUVOR" },
-      { src: "/media/catalog-charcoal-man.webp", alt: "Camiseta preta no corpo" },
-      { src: "/media/detail-collar.webp", alt: "Detalhe da camiseta preta" },
+      { src: "/media/packshot-core-black.webp", alt: "Camiseta Core preto washed DRAUX" },
+      { src: "/media/catalog-charcoal-man.webp", alt: "Modelo masculino com camiseta preta" },
+      { src: "/media/detail-collar.webp", alt: "Detalhe de gola e tecido" },
+    ],
+  },
+  {
+    product: products[1]!,
+    video: "/media/product-core-sand.mp4",
+    videoPoster: "/media/catalog-sand-man.webp",
+    pictures: [
+      { src: "/media/packshot-core-sand.webp", alt: "Camiseta Core areia DRAUX" },
+      { src: "/media/catalog-sand-man.webp", alt: "Modelo masculino com camiseta areia" },
+      { src: "/media/collection-man-editorial.webp", alt: "Editorial masculino da coleção" },
     ],
   },
 ] as const;
@@ -66,7 +66,7 @@ export function SocialShopSection() {
     const url = new URL(`/produto/${product.slug}`, window.location.origin).href;
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: `${product.name} — RUVOR`, url });
+        await navigator.share({ title: `${product.name} — DRAUX`, url });
         setNotice("Link enviado para compartilhamento.");
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
@@ -90,14 +90,14 @@ export function SocialShopSection() {
     <section className="social-shop social-shop--revamp" aria-labelledby="social-shop-heading">
       <div className="social-shop-heading section-shell">
         <div>
-          <span className="eyebrow">RUVOR / DO FEED AO SITE</span>
-          <h2 id="social-shop-heading">Viu no feed? <em>Encontre aqui.</em></h2>
+          <span className="eyebrow">DRAUX / DO FEED AO SITE</span>
+          <h2 id="social-shop-heading">Do feed <em>ao detalhe.</em></h2>
         </div>
-        <p>Inspiração no vídeo. Detalhes no site.</p>
+        <p>Explore caimento, textura e as primeiras peças da DRAUX.</p>
       </div>
 
       <div className="social-revamp-grid section-shell">
-        <div className="social-revamp-film" aria-label="Vídeo editorial da RUVOR">
+        <div className="social-revamp-film" aria-label="Vídeo editorial da DRAUX">
           <MotionMedia
             key={selected.video}
             src={selected.video}
@@ -105,15 +105,17 @@ export function SocialShopSection() {
             alt={`Campanha em movimento da ${product.name}`}
             className="social-revamp-film-media"
           />
-          <span className="social-revamp-film-tag">RUVOR / EM MOVIMENTO</span>
+          <span className="social-revamp-film-tag">DRAUX / EM MOVIMENTO</span>
         </div>
 
-        <article className="social-revamp-post" aria-label="Modelo de publicação de produto RUVOR">
+        <article className="social-revamp-post" aria-label="Simulação editorial de publicação DRAUX">
           <header className="social-revamp-post-header">
-            <div className="social-revamp-avatar" aria-hidden="true">R.</div>
+            <div className="social-revamp-avatar" aria-hidden="true">
+              <img src="/brand/draux-monogram-light.svg" alt="" width={170} height={160} loading="lazy" />
+            </div>
             <div className="social-revamp-profile">
-              <strong>ruvor</strong>
-              <span>Preview editorial · Belo Horizonte</span>
+              <strong>DRAUX</strong>
+              <span>Prévia editorial · Brasil</span>
             </div>
             <Instagram size={20} aria-hidden="true" />
           </header>
@@ -154,7 +156,7 @@ export function SocialShopSection() {
             </button>
           </div>
           <div className="social-revamp-post-details">
-            <strong>ruvor <span>• {product.name}</span></strong>
+            <strong>DRAUX <span>• {product.name}</span></strong>
             <small>Simulação visual para apresentação do site.</small>
           </div>
           <Link to="/produto/$slug" params={{ slug: product.slug }} className="social-revamp-post-cta">
@@ -162,11 +164,13 @@ export function SocialShopSection() {
           </Link>
         </article>
 
-        <article className="social-revamp-catalog" aria-label="Modelo editorial de anúncio de catálogo RUVOR">
+        <article className="social-revamp-catalog" aria-label="Modelo editorial de anúncio de catálogo DRAUX">
           <header className="social-revamp-catalog-header">
-            <div className="social-revamp-avatar" aria-hidden="true">R.</div>
+            <div className="social-revamp-avatar" aria-hidden="true">
+              <img src="/brand/draux-monogram-light.svg" alt="" width={170} height={160} loading="lazy" />
+            </div>
             <div>
-              <strong>RUVOR</strong>
+              <strong>DRAUX</strong>
               <span>CATÁLOGO / PRÉVIA VISUAL</span>
             </div>
             <Share2 size={19} aria-hidden="true" />

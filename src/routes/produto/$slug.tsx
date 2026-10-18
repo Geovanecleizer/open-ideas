@@ -16,9 +16,9 @@ export const Route = createFileRoute("/produto/$slug")({
   component: ProductPage,
   head: ({ params }) => {
     const product = productBySlug(params.slug);
-    if (!product) return { meta: [{ title: "Produto não encontrado | RUVOR" }] };
-    const title = `${product.name} — ${product.subtitle} | RUVOR`;
-    const description = `Conheça ${product.name}: ${product.subtitle}. Veja imagens, cores e opções de tamanho nesta prévia da RUVOR. Valores e disponibilidade são ilustrativos.`;
+    if (!product) return { meta: [{ title: "Produto não encontrado | DRAUX" }] };
+    const title = `${product.name} — ${product.subtitle} | DRAUX`;
+    const description = `Conheça ${product.name}: ${product.subtitle}. Veja imagens, cores e opções de tamanho nesta prévia da DRAUX. Valores e disponibilidade são ilustrativos.`;
     return {
       meta: [
         { title },
@@ -124,8 +124,8 @@ function ProductPage() {
         <nav className="breadcrumbs" aria-label="Caminho do produto">
           <Link to="/">Início</Link>
           <span aria-hidden="true">/</span>
-          <Link to={product.audience === "mulher" ? "/mulher" : "/homem"}>
-            {product.audience === "mulher" ? "Mulher" : "Coleção"}
+          <Link to={"/homem"}>
+            {"Coleção"}
           </Link>
           <span aria-hidden="true">/</span>
           <strong>{product.name}</strong>
@@ -227,7 +227,7 @@ function ProductPage() {
           </div>
 
           <div className="product-buy" id="opcoes-produto" ref={buyPanelRef}>
-            <Link className="product-back-link" to={product.audience === "mulher" ? "/mulher" : "/homem"}>
+            <Link className="product-back-link" to={"/homem"}>
               <ArrowLeft size={15} /> Voltar à coleção
             </Link>
             <QuickPurchase

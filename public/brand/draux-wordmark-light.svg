@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 160" role="img" aria-labelledby="title">
+  <title id="title">DRAUX — logotipo</title>
+  <g fill="#F4F2ED" fill-rule="evenodd">
+  <path d="M30 26h14v108H30z M44 26h36c37 0 61 22 61 54s-24 54-61 54H44v-8h36c32 0 48-18 48-46S112 34 80 34H44z"/>
+  <path d="M176 26h14v108h-14z M190 26h36c30 0 49 14 49 37s-19 37-49 37h-36v-8h36c24 0 36-11 36-29s-12-29-36-29h-36z M223 95h16l47 39h-20z"/>
+  <path d="M315 134l43-108h10l-43 108z M358 26h12l53 108h-17z M337 94h60v7h-63z"/>
+  <path d="M458 26h14v64c0 25 11 37 35 37v8c-34 0-49-17-49-45z M507 127c26 0 39-12 39-37V26h8v64c0 30-16 45-47 45z"/>
+  <path d="M596 26h16l99 108h-18z M702 26h9l-99 108h-9z"/>
+  </g>
+</svg>

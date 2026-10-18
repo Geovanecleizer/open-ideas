@@ -12,7 +12,6 @@ describe("App routing", () => {
     for (const path of [
       "/",
       "/homem",
-      "/mulher",
       "/produto/camiseta-core-preto",
       "/sobre",
       "/na-rua",

@@ -17,8 +17,8 @@ import { useCart } from "../lib/cart";
 import { CampaignMarquee, PromotionCountdown } from "./campaign";
 
 const nav = [
-  { label: "Camisetas", to: "/homem" },
-  { label: "Sobre", to: "/sobre" },
+  { label: "Coleção", to: "/homem" },
+  { label: "A marca", to: "/sobre" },
   { label: "Na Rua", to: "/na-rua" },
 ] as const;
 
@@ -63,8 +63,14 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link className="wordmark" to="/" aria-label="RUVOR, início">
-          RUVOR<span className="wordmark-dot">.</span>
+        <Link className="wordmark" to="/" aria-label="DRAUX, início">
+          <img
+            className="brand-logo"
+            src="/brand/draux-wordmark-dark.svg"
+            alt=""
+            width={742}
+            height={160}
+          />
         </Link>
         <div className="header-actions">
           <button
@@ -92,7 +98,9 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="drawer-head">
-              <strong>RUVOR.</strong>
+              <strong className="mobile-brand-logo">
+                <img src="/brand/draux-wordmark-dark.svg" alt="DRAUX" width={742} height={160} />
+              </strong>
               <button
                 className="icon-button"
                 onClick={() => setMenuOpen(false)}
@@ -107,7 +115,7 @@ export function Header() {
                 <ArrowRight size={19} />
               </Link>
             ))}
-            <p>Essenciais para viver a rua.</p>
+            <p>Presença sem excesso.</p>
           </aside>
         </div>
       )}
@@ -273,7 +281,7 @@ export function CartDrawer() {
           <div className="empty-cart">
             <ShoppingBag size={42} strokeWidth={1.2} />
             <h3>Sua sacola está vazia.</h3>
-            <p>Encontre a peça que vai com você.</p>
+            <p>Conheça a seleção DRAUX.</p>
             <Link
               className="button button-dark"
               to="/"
@@ -294,19 +302,26 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div>
-          <Link className="footer-logo" to="/">
-            RUVOR.
+          <Link className="footer-logo" to="/" aria-label="DRAUX, voltar ao início">
+            <img
+              className="brand-logo"
+              src="/brand/draux-wordmark-light.svg"
+              alt=""
+              width={742}
+              height={160}
+              loading="lazy"
+            />
           </Link>
           <p>
-            Essenciais para viver a rua.
+            Presença sem excesso.
             <br />
-            Belo Horizonte, Brasil.
+            Brasil.
           </p>
         </div>
         <div className="footer-links">
           <div>
             <span>EXPLORAR</span>
-            <Link to="/homem">Camisetas</Link>
+            <Link to="/homem">Homem</Link>
             <Link to="/na-rua">Na Rua</Link>
           </div>
           <div>
@@ -329,7 +344,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} RUVOR. Marca em desenvolvimento.</span>
+        <span>© {new Date().getFullYear()} DRAUX — marca em desenvolvimento.</span>
         <span>Brasil · BRL R$</span>
       </div>
     </footer>
@@ -394,7 +409,7 @@ export function ProductCard({
           <span className="product-badge">
              {active.packshot.includes("/core-conceito-")
                ? "CONCEITO"
-               : product.audience === "unissex" ? "UNISSEX" : "RELAXED"}
+               : "ESSENTIAL"}
            </span>
           <span className="product-motion-hint" aria-hidden="true">
             Veja no corpo <ArrowRight size={13} />
@@ -592,7 +607,7 @@ export function QuickPurchase({
   );
 }
 
-export function BackLink({ to = "/" }: { to?: "/" | "/homem" | "/mulher" }) {
+export function BackLink({ to = "/" }: { to?: "/" | "/homem" }) {
   return (
     <Link to={to} className="back-link">
       <ArrowLeft size={17} /> Voltar
