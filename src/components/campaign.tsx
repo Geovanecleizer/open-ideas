@@ -2,15 +2,32 @@ import { useEffect, useState } from "react";
 import { promotion } from "../data/store";
 
 export function CampaignMarquee() {
-  // Static editorial announcement: avoid displaying discounts, delivery promises
-  // or sponsorships that have not yet been verified for this preview store.
+  const [isOfferLive, setIsOfferLive] = useState(false);
+  useEffect(() => {
+    const update = () =>
+      setIsOfferLive(
+        promotion.enabled &&
+          Boolean(promotion.label.trim()) &&
+          Date.parse(promotion.endsAt) > Date.now(),
+      );
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const message = isOfferLive
+    ? `RUVOR  /  ${promotion.label.toUpperCase()}  /  `
+    : "PRETO WASHED   ✳   AREIA   ✳   OFF-WHITE   ✳   ESCOLHA SEU CAIMENTO   ✳   ";
+  const items = Array.from({ length: 4 }, (_, index) => <span key={index}>{message}</span>);
   return (
-    <div className="campaign-marquee campaign-marquee--static" role="region" aria-label="RUVOR primeira edição, camisetas essenciais">
-      <span>RUVOR / PRIMEIRA EDIÇÃO</span>
-      <span aria-hidden="true" className="campaign-marquee-divider">✳</span>
-      <span>ESSENCIAIS PARA VIVER A RUA</span>
-      <span aria-hidden="true" className="campaign-marquee-divider">✳</span>
-      <span>BELO HORIZONTE</span>
+    <div
+      className="campaign-marquee"
+      role="region"
+      aria-label={message.trim()}
+    >
+      <div className="campaign-marquee-track" aria-hidden="true">
+        <div className="campaign-marquee-group">{items}</div>
+        <div className="campaign-marquee-group">{items}</div>
+      </div>
     </div>
   );
 }

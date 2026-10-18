@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Header } from "../components/storefront";
 import { CommunityGallery } from "../components/street-lookbook";
-import { LookPointSection } from "../components/look-point";
-import { CompactSocialPreview } from "../components/launch-editorial";
 
 export const Route = createFileRoute("/na-rua")({
   component: CommunityPage,
@@ -20,8 +18,6 @@ function CommunityPage() {
       <Header />
       <main>
         <CommunityGallery mode="page" />
-        <LookPointSection />
-        <CompactSocialPreview />
       </main>
       <Footer />
     </>

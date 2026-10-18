@@ -6,10 +6,7 @@ export const shop = {
   instagramUrl: "",
   // Preencha somente depois de confirmar o @ oficial, ex.: "perfil_oficial" sem @.
   instagramHandle: "",
-  // Arquivo otimizado enviado pelo proprietário. Se ainda não estiver no repo,
-  // a Home reproduz o vídeo anterior como alternativa.
-  heroVideoDesktop: "/media/hero-ruvor-otimizado.mp4",
-  heroVideoFallback: "/media/product-core-black.mp4",
+  heroVideoDesktop: "/media/hero-motion.mp4",
   heroVideoMobile: "",
   heroPoster: "/media/campaign-hero.webp",
   // Vídeo já presente no repositório. Substitua por filmagem autorizada em public/media.
@@ -305,52 +302,6 @@ export const products: [Product, ...Product[]] = [
     video: "/media/product-relaxed-black.mp4",
     details:
       "A mesma linguagem essencial em preto washed. Imagens, valores e medidas desta prévia são ilustrativos.",
-  },
-  {
-    id: "rv-007",
-    packshot: "/media/core-conceito-oliva-frente.svg",
-    slug: "camiseta-core-oliva",
-    name: "Camiseta Core Oliva",
-    subtitle: "Oversized · verde oliva · estudo visual",
-    audience: "unissex",
-    price: 149,
-    colors: [
-      {
-        name: "Verde oliva",
-        hex: "#525945",
-        image: "/media/core-conceito-oliva-no-corpo.svg",
-        front: "/media/core-conceito-oliva-frente.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-oliva-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Verde Oliva" },
-    ],
-    details:
-      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
-  },
-  {
-    id: "rv-008",
-    packshot: "/media/core-conceito-marrom-frente.svg",
-    slug: "camiseta-core-marrom",
-    name: "Camiseta Core Marrom",
-    subtitle: "Oversized · marrom · estudo visual",
-    audience: "unissex",
-    price: 149,
-    colors: [
-      {
-        name: "Marrom",
-        hex: "#685447",
-        image: "/media/core-conceito-marrom-no-corpo.svg",
-        front: "/media/core-conceito-marrom-frente.svg",
-      },
-    ],
-    sizes: ["P", "M", "G", "GG"],
-    images: [
-      { src: "/media/core-conceito-marrom-no-corpo.svg", alt: "Ilustração digital masculina da camiseta Core Marrom" },
-    ],
-    details:
-      "Estudo de cor da linha Core. Imagem e preço são ilustrativos; esta cor ainda não representa produto fabricado ou estoque disponível.",
   },
 ];
 
