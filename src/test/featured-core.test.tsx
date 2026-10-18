@@ -34,7 +34,7 @@ describe("DRAUX Essential 001 focus", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ver costas · conceito" }));
     expect(container.querySelector(".core-featured-photo")).toHaveAttribute("src", "/media/draux-essential-001-back-concept.svg");
     expect(screen.getByText(/propostas digitais/)).toBeInTheDocument();
-    const gallery = productGallery(products[1], "Chumbo washed");
+    const gallery = productGallery(products[1]!, "Chumbo washed");
     expect(gallery.some(item => item.id === "concept-back")).toBe(true);
   });
 

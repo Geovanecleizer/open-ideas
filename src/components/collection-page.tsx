@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { Footer, Header, ProductCard } from "./storefront";
 import { audienceProducts } from "../data/store";
 
