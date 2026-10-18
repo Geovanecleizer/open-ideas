@@ -48,3 +48,13 @@ Nenhuma alteração no GitHub publica automaticamente o site: a publicação dep
 ## Microinterações editoriais
 
 O menu móvel agora ocupa a tela e troca imagens editoriais conforme o link em foco/hover, com Escape, foco contido e rolagem bloqueada durante a abertura. O cabeçalho realça a separação ao rolar, o contador da sacola sinaliza alterações e as amostras de cor antecipam a imagem ao passar o mouse (a seleção definitiva continua por clique). Seções abaixo da dobra ganham entrada suave com IntersectionObserver; todas as transições respeitam `prefers-reduced-motion`. Não foi adicionado cálculo de frete grátis porque a loja ainda é uma prévia sem regras logísticas reais.
+
+## Atualização de vitrine e compra no mobile
+
+- **Foto no corpo:** já aparecia no hover de desktop; agora há também alternância por toque e deslize horizontal na foto de cada card. Imagens demonstrativas não devem ser apresentadas como prova física do tecido.
+- **Compra rápida:** ao passar o mouse sobre o card aparece a régua de tamanhos realmente declarados no catálogo. No toque, o botão + revela os tamanhos; clicar no tamanho adiciona a peça à sacola demonstrativa. O modal Mais preserva ajustes de cor e quantidade.
+- **Barra de compra móvel:** surge apenas após a seção de compra passar pela tela, desaparece perto do rodapé e contém miniatura, tamanho e botão funcional. Compartilha seleção de tamanho com a compra principal.
+- **Grade da coleção:** editorial (duas colunas desktop) ou compacta (quatro), com 1/2 colunas no celular. Disponível em /homem e /colecao.
+- **Frete cortesia:** o cálculo e a régua estão preparados em `src/lib/shipping.ts` e `src/data/store.ts`, porém **desativados**. Só ativar após definir política real, valor mínimo elegível, regiões abrangidas e checkout ativo; os preços e frete atuais não são propostas comerciais.
+
+Valide `pnpm test`, `pnpm exec tsc --noEmit` e `pnpm build` após instalar as dependências. Testar interações por toque, tamanhos e comportamento do rodapé em aparelhos reais.
