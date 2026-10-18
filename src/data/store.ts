@@ -22,7 +22,7 @@ export const promotion: { enabled: boolean; label: string; endsAt: string } = {
   endsAt: "",
 };
 
-export type Audience = "homem" | "mulher" | "unissex";
+export type Audience = "homem" | "unissex";
 export type Product = {
   id: string;
   slug: string;
@@ -247,7 +247,7 @@ export function formatPrice(value: number) {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 }
 
-export function audienceProducts(audience: "homem" | "mulher") {
+export function audienceProducts(audience: "homem") {
   return products.filter(
     (product) => product.audience === audience || product.audience === "unissex",
   );
@@ -379,7 +379,7 @@ export function productGallery(product: Product, selectedColor: string): Product
  *  separately listed colour variants of a single cut.
  */
 export function filteredCollectionProducts(
-  audience: "homem" | "mulher",
+  audience: "homem",
   color: string,
   size: string,
   sort: "featured" | "price-asc" | "price-desc",

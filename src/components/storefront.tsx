@@ -592,7 +592,7 @@ export function QuickPurchase({
   );
 }
 
-export function BackLink({ to = "/" }: { to?: "/" | "/homem" | "/mulher" }) {
+export function BackLink({ to = "/" }: { to?: "/" | "/homem" }) {
   return (
     <Link to={to} className="back-link">
       <ArrowLeft size={17} /> Voltar

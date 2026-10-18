@@ -2300,7 +2300,7 @@ h3 {
 }
 
 
-/* RUVOR / Editorial refresh — October 2026 */
+/* DRAUX / Editorial refresh — October 2026 */
 :root {
   --ruvor-ink: #262b25;
   --ruvor-paper: #f7f6f2;
@@ -3151,7 +3151,7 @@ h3 {
   .product-highlights-arrows button { transition: none; }
 }
 
-/* RUVOR V3 — premium product presentation and motion */
+/* DRAUX V3 — premium product presentation and motion */
 .site-header {
   background: rgba(250,249,246,.88);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
@@ -4231,7 +4231,7 @@ h3 {
 }
 
 
-/* RUVOR social-first storefront. One shoppable post/story plus a linked product,
+/* DRAUX social-first storefront. One shoppable post/story plus a linked product,
    with no fake Instagram verification, engagement counts or sponsored labels. */
 .collection-more {
   display: flex;
@@ -5532,12 +5532,12 @@ h3 {
   letter-spacing: .13em;
 }
 /* Institutional band: partnership-style visual without inventing endorsements. */
-.ruvor-collaboration-band {
+.draux-collaboration-band {
   background: #29312c;
   color: #f5f4ef;
   border-block: 1px solid #354138;
 }
-.ruvor-collaboration-inner {
+.draux-collaboration-inner {
   min-height: 99px;
   display: flex;
   align-items: center;
@@ -5545,19 +5545,19 @@ h3 {
   gap: clamp(15px, 2.5vw, 44px);
   flex-wrap: wrap;
 }
-.ruvor-collaboration-brand {
+.draux-collaboration-brand {
   font: 800 clamp(22px, 2.2vw, 32px) "Archivo", Arial, sans-serif;
   letter-spacing: -.06em;
   white-space: nowrap;
 }
-.ruvor-collaboration-brand span { color: #bea48a; }
-.ruvor-collaboration-inner > span:not(.ruvor-collaboration-brand) {
+.draux-collaboration-brand span { color: #bea48a; }
+.draux-collaboration-inner > span:not(.draux-collaboration-brand) {
   font: 700 10px "Archivo", Arial, sans-serif;
   letter-spacing: .15em;
   white-space: nowrap;
   color: #dbe0d7;
 }
-.ruvor-collaboration-inner a {
+.draux-collaboration-inner a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -5567,7 +5567,7 @@ h3 {
   font-weight: 700;
   white-space: nowrap;
 }
-.ruvor-collaboration-inner a:hover { color: #e0c2a2; }
+.draux-collaboration-inner a:hover { color: #e0c2a2; }
 
 /* RUVOR social commerce: aligned, neutral and recognisably brand-owned.
    No fake sponsored labels, verified icons or Instagram wordmark font. */
@@ -5899,13 +5899,13 @@ h3 {
   .home-collection-interlude-copy { padding: 42px 5vw; }
   .home-collection-interlude-copy > p { font-size: clamp(39px, 9vw, 59px); }
   .home-collection-interlude-image { aspect-ratio: 1.5; }
-  .ruvor-collaboration-inner {
+  .draux-collaboration-inner {
     justify-content: flex-start;
     gap: 20px 28px;
     padding-top: 27px;
     padding-bottom: 27px;
   }
-  .ruvor-collaboration-inner > span:not(.ruvor-collaboration-brand) { font-size: 9px; }
+  .draux-collaboration-inner > span:not(.draux-collaboration-brand) { font-size: 9px; }
   .social-shop-heading { flex-direction: column; align-items: start; gap: 12px; }
   .social-shop-heading h2 { font-size: clamp(36px, 9vw, 57px); }
   .social-revamp-grid { grid-template-columns: 1fr; gap: 17px; }
@@ -5933,15 +5933,15 @@ h3 {
   --ruvor-accent: #6b6a67;
   --ruvor-line: #d8d6d1;
 }
-.wordmark, .footer-logo, .ruvor-collaboration-brand {
+.wordmark, .footer-logo, .draux-collaboration-brand {
   font-family: "Bodoni Moda", Georgia, serif;
   font-weight: 400;
   letter-spacing: .005em;
 }
-.wordmark-dot, .ruvor-collaboration-brand span { color: #aaa49a; }
+.wordmark-dot, .draux-collaboration-brand span { color: #aaa49a; }
 .home-shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-collection-interlude { background: #e6e4df; }
-.ruvor-collaboration-band { background: #242424; border-color: #333; }
+.draux-collaboration-band { background: #242424; border-color: #333; }
 .social-shop.social-shop--revamp { background: #f0efeb; }
 @media (max-width: 960px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -51,7 +51,7 @@ describe("DRAUX restored home", () => {
   it("restores the old layout with a single masculine Essentials shelf", () => {
     const source = readFileSync("src/routes/index.tsx", "utf8");
     const looks = source.slice(source.indexOf("const menLooks"), source.indexOf("function CollectionShelf"));
-    expect(looks.match(/product: products\\[/g)).toHaveLength(4);
+    expect(looks.match(/product: products\[/g)).toHaveLength(4);
     expect(source).toContain('title="Essentials"');
     expect(source).not.toContain('title="Mulher"');
     expect(source).toContain("<CollectionInterlude />");

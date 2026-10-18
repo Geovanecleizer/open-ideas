@@ -9,8 +9,8 @@ import { StreetLookbook } from "../components/street-lookbook";
 
 export const Route = createFileRoute("/")({ component: Home });
 
-// Editorial looks curated from the existing preview assortment. The same unisex
-// silhouettes can appear in both categories; no extra stock is implied.
+// Quatro referências editoriais do catálogo masculino demonstrativo.
+// Nenhuma peça ou quantidade em estoque é presumida.
 type PreviewLook = { product: Product; color: string };
 const menLooks: PreviewLook[] = [
   { product: products[0]!, color: "Preto washed" },
@@ -93,7 +93,7 @@ function CollaborationBand() {
       <div className="draux-collaboration-inner section-shell">
         <span className="draux-collaboration-brand">DRAUX<span>.</span></span>
         <span>DESIGN AUTORAL</span>
-        <span>BELO HORIZONTE</span>
+        <span>BRASIL</span>
         <span>STREETWEAR CONTEMPORÂNEO</span>
         <Link to="/sobre">CONHEÇA A MARCA <ArrowUpRight size={15} /></Link>
       </div>
@@ -112,7 +112,7 @@ function Home() {
             <img
               src={shop.heroPoster}
               className="hero-cinema-poster"
-              alt="Campanha DRAUX em Belo Horizonte"
+              alt="Campanha editorial DRAUX"
               fetchPriority="high"
             />
             <video
@@ -131,7 +131,7 @@ function Home() {
           </div>
           <div className="hero-shade" />
           <div className="hero-content">
-            <span className="eyebrow light">DRAUX / BELO HORIZONTE</span>
+            <span className="eyebrow light">DRAUX / ESSENTIAL 001</span>
             <h1>
               Presença.
               <br />
