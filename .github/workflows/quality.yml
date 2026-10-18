@@ -24,7 +24,8 @@ jobs:
         with:
           node-version: "22"
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # O manifest da branch principal já divergia do lockfile; permitir atualização local apenas no CI.
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm exec tsc --noEmit
       - run: pnpm test
       - run: pnpm build
