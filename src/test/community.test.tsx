@@ -11,7 +11,7 @@ vi.mock("@tanstack/react-router", () => ({
 const demoRealPost: CommunityPost = {
   id: "post-a",
   image: "/media/approved-a.webp",
-  alt: "Cliente autorizado com camiseta RUVOR",
+  alt: "Cliente autorizado com camiseta DRAUX",
   handle: "pessoa.autorizada",
   publishedAt: "2026-10-10T12:00:00-03:00",
   postUrl: "https://www.instagram.com/p/EXEMPLO/",
@@ -23,14 +23,14 @@ const demoRealPost: CommunityPost = {
 
 afterEach(cleanup);
 
-describe("RUVOR Na Rua", () => {
+describe("DRAUX Na Rua", () => {
   it("shows exactly four clearly labeled examples while no customer posts are approved", () => {
     const { container } = render(<CommunityGallery mode="home" />);
     expect(communityPreview).toHaveLength(4);
     expect(container.querySelectorAll(".community-feed-card")).toHaveLength(4);
     expect(screen.getAllByText("EXEMPLO VISUAL")).toHaveLength(4);
     expect(screen.getAllByText("@seu_perfil")).toHaveLength(4);
-    expect(screen.getByText(/não são publicações de clientes usando RUVOR/)).toBeInTheDocument();
+    expect(screen.getByText(/não são publicações de clientes usando DRAUX/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ver a comunidade/ })).toHaveAttribute("href", "/na-rua");
     expect(container.querySelectorAll(".community-feed-photo a")).toHaveLength(0);
   });

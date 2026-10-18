@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CampaignMarquee, PromotionCountdown } from "../components/campaign";
 import { promotion } from "../data/store";
 
-describe("RUVOR moving banner", () => {
+describe("DRAUX moving banner", () => {
   it("scrolls from right to left using the seamless -50% loop", () => {
     const css = readFileSync("src/styles.css", "utf8");
     expect(css).toContain("animation: ruvor-ticker-left-v8 19s linear infinite !important;");

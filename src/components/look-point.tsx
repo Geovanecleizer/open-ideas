@@ -23,13 +23,13 @@ export function LookPointSection() {
             O look em <em>movimento.</em>
           </h2>
         </div>
-        <p>Selecione um ponto na foto para encontrar a camiseta.</p>
+        <p>Explore as peças do primeiro capítulo. A imagem é uma referência editorial.</p>
       </div>
       <div className="look-layout">
         <div className="look-image">
           <img
-            src="/media/look-city.webp"
-            alt="Duas pessoas usando camisetas RUVOR preta e off-white em cenário urbano"
+            src="/media/collection-man-editorial.webp"
+            alt="Fotografia editorial masculina DRAUX em cenário urbano"
             loading="lazy"
             width={1100}
             height={1200}
@@ -52,7 +52,7 @@ export function LookPointSection() {
           >
             +
           </button>
-          <span className="image-caption">RUVOR / POINT 001</span>
+          <span className="image-caption">DRAUX / POINT 001</span>
         </div>
         <div className="look-panel">
           <div className="look-panel-top">
