@@ -1,3 +1,4 @@
+import { AccessGate } from "../shop/AccessGate";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -85,6 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Streetwear masculino contemporâneo. Conheça a coleção em desenvolvimento da DRAUX.",
       },
       { name: "author", content: "DRAUX" },
+      { name: "robots", content: "noindex,nofollow,noarchive" },
       { name: "theme-color", content: "#242424" },
       { property: "og:title", content: "DRAUX — Presença sem excesso" },
       { property: "og:description", content: "Streetwear masculino contemporâneo. Design sem excesso." },
@@ -140,7 +142,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
-        <Outlet />
+        <AccessGate><Outlet /></AccessGate>
       </CartProvider>
     </QueryClientProvider>
   );

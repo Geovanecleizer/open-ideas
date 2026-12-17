@@ -1,17 +1,19 @@
 # DRAUX | Prévia da coleção
 
-A página inicial termina no título LATEST. O botão SHOP NOW abre /colecao com cinco peças. As vitrines da página inicial compartilham o catálogo de 21 referências. Os endereços antigos de produtos continuam disponíveis. A home anterior pode ser consultada em /?chapter=001.
+A página inicial termina em LATEST. SHOP NOW abre /colecao com cinco peças. A vitrine usa 21 referências. A página inicial anterior continua em /?chapter=001.
 
-## Fotografias
+## Acesso
 
-A prévia carrega as fotos públicas do catálogo de referência da LFDY consultado em 16/12/2026. URLs externas podem mudar. Para visualizar com fotos locais, copie o conteúdo da pasta images da versão offline para public/lookbook e defina VITE_DRAUX_LOCAL=true antes de iniciar o projeto. As imagens não estão versionadas.
+As páginas pedem uma senha compartilhada. Ela fica fora do repositório. O navegador deriva a chave com PBKDF2 e abre o catálogo e as fotos de public/capsule com AES-GCM. Os arquivos cifrados podem ser baixados por qualquer visitante. A página de entrada e os arquivos da coleção antiga são públicos.
 
-Antes do uso comercial, substitua a mídia e os itens de referência pelos produtos da marca ou confirme a autorização de uso. Preços em euros e especificações são ilustrativos. A sacola não envia pedidos e não processa pagamentos. As páginas de prévia usam noindex.
+Recarregar ou abrir em outra aba exige a senha. Sair também apaga a sacola e os favoritos deste navegador. Use uma senha forte e exclusiva. A prévia não gerencia contas individuais.
 
-## Vídeos de produto
+## Conteúdo
 
-A última posição de cada galeria aceita uma prévia temporária pelo botão Testar vídeo. Para colocar um vídeo fixo, salve um arquivo MP4 em public/videos, encontre o slug da peça em src/shop/catalog.json e preencha video com o caminho público, por exemplo /videos/moletom.mp4. Refaça o build. Prefira H.264 e áudio AAC.
+As fotos de referência da LFDY foram consultadas em 16/12/2026. Antes de usar comercialmente, confirme a autorização ou substitua pelas fotos dos produtos da marca. Os preços em euros e as especificações são ilustrativos. A sacola não envia pedidos e não processa pagamentos.
+
+A última posição de cada galeria aceita uma prévia temporária pelo botão Testar vídeo. O arquivo fica no aparelho. Para uma versão fixa, configure o campo video no catálogo privado com o endereço do vídeo autorizado e gere novamente os pacotes cifrados. Um MP4 colocado na pasta public fica acessível diretamente.
 
 ## Validação
 
-Use pnpm install --no-frozen-lockfile (o lockfile original diverge do manifesto), pnpm exec tsc --noEmit, pnpm test e pnpm build. Para desenvolvimento, use pnpm dev. O build é destinado ao ambiente Cloudflare da configuração Lovable. O comando vite preview da configuração original procura dist/server/server.js em vez de .output/server/index.mjs.
+Use pnpm install --no-frozen-lockfile, pnpm exec tsc --noEmit, pnpm test e pnpm build. Para desenvolvimento, use pnpm dev. O build é destinado ao ambiente Cloudflare da configuração Lovable.

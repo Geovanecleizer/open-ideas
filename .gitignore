@@ -34,3 +34,7 @@ dist-ssr
 
 # Local reference photography
 /public/lookbook/
+
+# Private inputs for the encrypted collection
+DRAUX-acesso.txt
+/src/shop/catalog.json

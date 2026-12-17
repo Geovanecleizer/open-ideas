@@ -1,4 +1,4 @@
-import { findProduct } from "../../shop/lookbook";
+import { useCollection } from "../../shop/lookbook";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
@@ -15,15 +15,13 @@ import { MotionMedia } from "../../components/motion-media";
 import { useCart } from "../../lib/cart";
 
 import { Store } from "../../shop/Store";
-function Detail(){const {slug}=Route.useParams();const item=findProduct(slug);
+function Detail(){const {slug}=Route.useParams();const {catalog}=useCollection();const item=catalog.products.find(p=>p.slug===slug);
 return item?<Store key={slug} page="item" product={item}/>:<ProductPage/>}
 export const Route = createFileRoute("/produto/$slug")({
   component: Detail,
   head: ({ params }) => {
-    const item=findProduct(params.slug);
-    if(item) return {meta:[{title:item.name+" | DRAUX"},{name:"robots",content:"noindex"},{name:"description",content:item.details.join(". ")}]};
     const product = productBySlug(params.slug);
-    if (!product) return { meta: [{ title: "Produto não encontrado | DRAUX" }] };
+    if (!product) return { meta: [{ title: "Coleção | DRAUX" }] };
     const title = `${product.name} — ${product.subtitle} | DRAUX`;
     const description = `Conheça ${product.name}: ${product.subtitle}. Veja imagens, cores e opções de tamanho nesta prévia da DRAUX. Valores e disponibilidade são ilustrativos.`;
     return {

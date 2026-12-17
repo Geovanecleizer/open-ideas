@@ -13,27 +13,11 @@ import {
   Play,
   Trash2,
 } from "lucide-react";
-import { catalog, findProduct } from "./lookbook";
+import { useCollection, type Product } from "./lookbook";
+import { Shot } from "./Shot";
 import "./shop.css";
 
-export type Product = (typeof catalog.products)[number];
-const { products, banners, rows, more } = catalog;
-const portable = import.meta.env["VITE_DRAUX_PORTABLE"] === "true";
-const route = (path: string) => (portable ? "#" + path : path);
-const productUrl = (slug: string) => route("/produto/" + slug);
-
-const bySlug = (slug: string) => findProduct(slug)!;
-const shop = catalog.shop.map(bySlug);
-const files: Record<string, string> = catalog.urls;
-function asset(name: string, width?: number) {
-  if (portable)
-    return (
-      (window as Window & { drauxPhotos?: Record<string, string> }).drauxPhotos?.[name] ??
-      "./images/" + name
-    );
-  if (import.meta.env["VITE_DRAUX_LOCAL"] === "true") return "/lookbook/" + name;
-  return files[name] + (width ? "&width=" + width : "");
-}
+const productUrl = (slug: string) => "/produto/" + slug;
 const labels = [
   "Shop now",
   "Bestsellers",
@@ -56,10 +40,12 @@ type Drawer =
   | "Prévia"
   | "Seleção";
 function useStorage<T>(name: string, initial: T) {
+  const { catalog } = useCollection();
   const [value, set] = useState(initial);
   const [ready, init] = useState(false);
   useEffect(() => {
     try {
+      const findProduct = (slug: string) => catalog.products.find((p) => p.slug === slug);
       const s = JSON.parse(localStorage.getItem(name) || "null");
       if (Array.isArray(s)) {
         const valid = s.filter((entry) =>
@@ -77,7 +63,7 @@ function useStorage<T>(name: string, initial: T) {
       /* private mode */
     }
     init(true);
-  }, [name]);
+  }, [name, catalog]);
   useEffect(() => {
     if (ready)
       try {
@@ -149,7 +135,7 @@ function Guide({ p }: { p: Product }) {
   return (
     <div className="dx-guide">
       <h2>{p.name}</h2>
-      {p.guide && <img alt="Como medir a peça" src={asset(p.guide, 600)} />}
+      {p.guide && <Shot alt="Como medir a peça" src={p.guide} />}
       <div className="dx-sizes">
         {["CM", "INCHES"].map((s, i) => (
           <button key={s} aria-pressed={inch === !!i} onClick={() => set(!!i)}>
@@ -185,9 +171,7 @@ function Video({ p }: { p: Product }) {
     },
     [demo],
   );
-  const source = portable
-    ? (window as Window & { drauxVideos?: Record<string, string> }).drauxVideos?.[p.slug]
-    : p.video;
+  const source = p.video;
   const url = demo || source;
   return (
     <div className="dx-video">
@@ -272,8 +256,8 @@ function Photos({ p }: { p: Product }) {
               select(i);
             }}
           >
-            <img
-              src={asset(f, 1066)}
+            <Shot
+              src={f}
               loading={i < 2 ? "eager" : "lazy"}
               alt={p.name + " · " + p.color + " · " + (i + 1)}
             />
@@ -306,7 +290,7 @@ function Photos({ p }: { p: Product }) {
             aria-label="Alternar zoom"
             onClick={() => enlarge(!large)}
           >
-            <img src={asset(p.images[zoom]!)} alt={p.name} />
+            <Shot src={p.images[zoom]!} alt={p.name} />
           </button>
           <button onClick={() => step(1)} className="dx-next" aria-label="Próxima">
             <ChevronRight />
@@ -318,6 +302,23 @@ function Photos({ p }: { p: Product }) {
 }
 type Page = { page: "home" | "shop" } | { page: "item"; product: Product };
 export function Store(props: Page) {
+  const { catalog, dispose } = useCollection();
+  const { products, banners, rows, more } = catalog;
+  const findProduct = (slug: string) => products.find((v) => v.slug === slug);
+  const bySlug = (slug: string) => findProduct(slug)!;
+  const shop = catalog.shop.map(bySlug);
+  function logout() {
+    dispose();
+    try {
+      localStorage.removeItem("draux-wishlist-v2");
+      localStorage.removeItem("draux-preview-bag-eur-v2");
+    } catch {
+      /* private browsing */
+    }
+    location.replace("/");
+    if (location.pathname === "/") location.reload();
+  }
+
   const home = props.page === "home",
     p = props.page === "item" ? props.product : undefined;
   const [drawer, open] = useState<Drawer | null>(null);
@@ -376,12 +377,8 @@ export function Store(props: Page) {
       <article className="dx-card" key={item.slug}>
         <a href={productUrl(item.slug)}>
           <div className="dx-photo">
-            <img
-              loading="lazy"
-              src={asset(item.images[j]!, 720)}
-              alt={item.name + " · " + item.color}
-            />
-            <img loading="lazy" src={asset(item.images[j === 0 ? 1 : 0]!, 720)} alt="" />
+            <Shot loading="lazy" src={item.images[j]!} alt={item.name + " · " + item.color} />
+            <Shot loading="lazy" src={item.images[j === 0 ? 1 : 0]!} alt="" />
           </div>
           <div className="dx-meta">
             <b>{item.name}</b>
@@ -389,7 +386,7 @@ export function Store(props: Page) {
             {grid && (
               <div className="dx-chips">
                 {item.swatches?.slice(0, 5).map((v) => (
-                  <img key={v.slug} src={asset(v.picture, 120)} alt="" />
+                  <Shot key={v.slug} src={v.picture} alt="" />
                 ))}
                 {(item.swatches?.length ?? 0) > 5 && (
                   <small> +{item.swatches!.length - 5} cores</small>
@@ -415,7 +412,7 @@ export function Store(props: Page) {
   }
   const menu = (
     <>
-      <a href={route("/colecao")}>New in</a>
+      <a href="/colecao">New in</a>
       <button onClick={() => browse("See all", products)}>See all</button>
       <button onClick={() => collection(1)}>Highlights</button>
       <button
@@ -476,8 +473,8 @@ export function Store(props: Page) {
             <Search />
           </button>
         </div>
-        <a className="dx-logo" href={route("/")}>
-          <img alt="DRAUX" src={(portable ? "./" : "/") + "brand/draux-wordmark-dark.svg"} />
+        <a className="dx-logo" href="/">
+          <img alt="DRAUX" src="/brand/draux-wordmark-dark.svg" />
         </a>
         <div className="dx-icons">
           <button aria-label="Pesquisar" onClick={() => open("Busca")}>
@@ -493,6 +490,9 @@ export function Store(props: Page) {
             <ShoppingBag />
             {count > 0 && <small>{count}</small>}
           </button>
+          <button type="button" className="leave" onClick={logout}>
+            Sair
+          </button>
         </div>
       </header>
       {home && (
@@ -501,9 +501,9 @@ export function Store(props: Page) {
             const picture = (
               <>
                 <picture>
-                  <source media="(max-width:767px)" srcSet={asset(mob!)} />
-                  <img
-                    src={asset(wide!)}
+                  <Shot
+                    src={wide!}
+                    mobile={mob!}
                     alt=""
                     loading={i ? "lazy" : "eager"}
                     fetchPriority={i ? "auto" : "high"}
@@ -515,7 +515,7 @@ export function Store(props: Page) {
             return (
               <section key={wide}>
                 {i === 0 ? (
-                  <a className="dx-banner" href={route("/colecao")}>
+                  <a className="dx-banner" href="/colecao">
                     {picture}
                   </a>
                 ) : (
@@ -535,7 +535,7 @@ export function Store(props: Page) {
                           open("Prévia");
                         }}
                       >
-                        <img loading="lazy" src={asset(img!, 900)} alt="" />
+                        <Shot loading="lazy" src={img!} alt="" />
                         <b>{name}</b>
                       </button>
                     ))}
@@ -594,9 +594,7 @@ export function Store(props: Page) {
                 Cor: {p.color}
                 <div className="dx-colors">
                   {(p.swatches ?? [{ slug: p.slug, picture: p.images[0]! }]).map((v, i) => {
-                    const img = (
-                      <img alt={p.name + " · opção " + (i + 1)} src={asset(v.picture, 240)} />
-                    );
+                    const img = <Shot alt={p.name + " · opção " + (i + 1)} src={v.picture} />;
                     return findProduct(v.slug) ? (
                       <a key={v.slug} aria-current={v.slug === p.slug} href={productUrl(v.slug)}>
                         {img}
@@ -719,9 +717,9 @@ export function Store(props: Page) {
           {drawer === "Guia de tamanhos" && p && <Guide p={p} />}
           {drawer === "Prévia" && (
             <>
-              <img alt="Detalhe da coleção" src={asset(preview, 900)} />
+              <Shot alt="Detalhe da coleção" src={preview} />
               <p>Foto de referência. Esta opção não faz parte da seleção da loja.</p>
-              <a className="dx-action" href={route("/colecao")}>
+              <a className="dx-action" href="/colecao">
                 Shop now
               </a>
             </>
@@ -789,7 +787,7 @@ export function Store(props: Page) {
                 return (
                   <div className="dx-line" key={slug + s}>
                     <a href={productUrl(slug)}>
-                      <img src={asset(v.images[0]!, 240)} alt={v.name} />
+                      <Shot src={v.images[0]!} alt={v.name} />
                     </a>
                     <div>
                       <b>{v.name}</b>
