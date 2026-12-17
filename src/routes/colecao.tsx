@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CollectionPage } from "../components/collection-page";
-
-// Endereço neutro da coleção, mantendo /homem funcional para links existentes.
+import { Store } from "../shop/Store";
 export const Route = createFileRoute("/colecao")({
-  component: () => <CollectionPage audience="homem" />,
+  component: () => <Store page="shop" />,
   head: () => ({
     meta: [
-      { title: "Coleção Masculina | DRAUX" },
-      { name: "description", content: "Conheça o Chapter 001 da DRAUX: Essential 001 e Signature 002. Dois conceitos de camisetas masculinas, ainda em desenvolvimento." },
+      { title: "Shop now | DRAUX" },
+      { name: "robots", content: "noindex" },
+      { name: "description", content: "Cinco peças da seleção de streetwear. Prévia da DRAUX." },
     ],
   }),
 });
