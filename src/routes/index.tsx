@@ -4,7 +4,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { products, shop } from "../data/store";
 import { Footer, Header, ProductCard, ScrollCue } from "../components/storefront";
 
-export const Route = createFileRoute("/")({ component: Home });
+import {Store} from "../shop/Store";
+export const Route = createFileRoute("/")({
+ validateSearch: (s: Record<string,unknown>)=>String(s["chapter"])==="001"?{chapter:"001"}:{},
+ component: Landing,
+ head:()=>({meta:[{title:"DRAUX — Collection preview"},{name:"robots",content:"noindex"}]})
+});
+function Landing(){const search=Route.useSearch();return search.chapter==="001"?<Home/>:<Store page="home"/>}
 
 function Home() {
   const [videoSrc, setVideoSrc] = useState<string>(shop.heroVideoDesktop);

@@ -1,0 +1,2069 @@
+{
+  "products": [
+    {
+      "slug": "live-fast-money-wipe-hooded",
+      "name": "LFDY Money Wipe Hooded",
+      "color": "Black",
+      "sku": "LF2600-21960",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "TT-26-11-6709.jpg",
+        "TT-26-11-6717.jpg",
+        "15_LFDY-002_5230096b-5150-4a50-833e-c73126037a32.jpg",
+        "15_LFDY-004_3229c8e3-3a7a-4082-8076-999fec03947c.jpg",
+        "15_LFDY-006_89b3f6fd-5991-4c67-9b32-e9c633584ee8.jpg",
+        "15_LFDY-008_0e8e64df-54d5-40ee-972b-9f6832f56c52.jpg",
+        "15_LFDY-013_3c798c20-a71c-460c-bb15-497679694985.jpg",
+        "15_LFDY-032_5f9a4519-d7cc-41cd-a955-4c35c0f20e23.jpg",
+        "15_LFDY-046_7b5e5ca2-85f8-4dfa-8701-d7da97226fec.jpg"
+      ],
+      "swatches": [
+        {
+          "slug": "live-fast-money-wipe-hooded",
+          "picture": "TT-26-11-6709.jpg",
+          "label": "LFDY Money Wipe Hooded"
+        },
+        {
+          "slug": "lfdy-money-wipe-hooded",
+          "picture": "NB-26-5-4050Kopie.jpg",
+          "label": "LFDY Money Wipe Hooded"
+        }
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "65",
+          "65",
+          "62",
+          "66"
+        ],
+        [
+          "M",
+          "67",
+          "67",
+          "63",
+          "68"
+        ],
+        [
+          "L",
+          "69",
+          "69",
+          "64",
+          "70"
+        ],
+        [
+          "XL",
+          "71",
+          "71",
+          "65",
+          "73"
+        ],
+        [
+          "XXL",
+          "73",
+          "73",
+          "66",
+          "76"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hoodie_size_guide.size-guide-basic-5-hoodie.jpg",
+      "details": [
+        "Corte oversized",
+        "Estampa na frente e etiqueta lateral",
+        "Capuz com ilhoses sem cordão",
+        "Punhos e barra em ribana com pespontos",
+        "65% algodão e 35% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-money-wipe-tee",
+      "name": "LFDY Money Wipe Tee",
+      "color": "Washed white",
+      "sku": "LF2606-20516",
+      "price": 49,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "NB-26-5-3682Kopie_ae517b93-6a31-42ad-8c4e-563bcbcb158d.png",
+        "NB-26-5-3685Kopie_fa079b8a-060e-4c83-8245-d7745839cbce.png",
+        "16_LFDY-002_2493f85a-b578-49bd-be5a-793f5e17f6ee.jpg",
+        "16_LFDY-004_8198e476-b32b-49ef-ac0a-69541b0f7073.jpg",
+        "16_LFDY-008_18b2b1eb-fdad-40e8-bb1c-248a3e07b040.jpg",
+        "16_LFDY-010_46a86218-e018-4311-afd0-75d2cd41a36e.jpg",
+        "16_LFDY-006_3fb71834-aa07-43a2-99c9-1b30b5869b98.jpg",
+        "16_LFDY-012.jpg",
+        "16_LFDY-029_b952b91a-0f0c-4561-ac10-dfc038dbbd62.jpg"
+      ],
+      "swatches": [
+        {
+          "slug": "lfdy-money-wipe-tee",
+          "picture": "NB-26-5-3682Kopie_ae517b93-6a31-42ad-8c4e-563bcbcb158d.png",
+          "label": "LFDY Money Wipe Tee"
+        },
+        {
+          "slug": "lfdy-money-wipe-tee-1",
+          "picture": "NB-26-5-3748Kopie.jpg",
+          "label": "LFDY Money Wipe Tee"
+        }
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Peito",
+          "Ombros",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "54,5",
+          "46,5",
+          "20",
+          "67"
+        ],
+        [
+          "M",
+          "57,5",
+          "49,5",
+          "21",
+          "69"
+        ],
+        [
+          "L",
+          "59,5",
+          "51,5",
+          "22",
+          "71"
+        ],
+        [
+          "XL",
+          "62,5",
+          "54,5",
+          "23",
+          "74"
+        ],
+        [
+          "XXL",
+          "64,5",
+          "56,5",
+          "24",
+          "77"
+        ]
+      ],
+      "guide": "size_guide.size-guide-regular-tee-short.jpg",
+      "details": [
+        "Corte regular",
+        "Estampa frontal e etiqueta na costura lateral",
+        "Malha de algodão puro"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-money-wipe-tee-1",
+      "name": "LFDY Money Wipe Tee",
+      "color": "Washed black",
+      "sku": "LF2606-20515",
+      "price": 49,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "NB-26-5-3748Kopie.jpg",
+        "NB-26-5-3749Kopie.jpg",
+        "21_LFDY-002_fd988776-0489-4e7f-86cf-7fd0b7a0360f.jpg",
+        "21_LFDY-004.png",
+        "21_LFDY-008_71b601be-27b2-4290-aac5-d2c23da54c1f.jpg",
+        "21_LFDY-012_083a3853-9ccf-44c7-9e3c-d752ed685005.jpg",
+        "21_LFDY-006_66dc11f6-bd69-445e-9e9e-95c8de5c9c8b.jpg",
+        "21_LFDY-017.png",
+        "21_LFDY-032_8ffba8f0-b9ca-42a3-a883-88a6debcb8a4.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Peito",
+          "Ombros",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "54,5",
+          "46,5",
+          "20",
+          "67"
+        ],
+        [
+          "M",
+          "57,5",
+          "49,5",
+          "21",
+          "69"
+        ],
+        [
+          "L",
+          "59,5",
+          "51,5",
+          "22",
+          "71"
+        ],
+        [
+          "XL",
+          "62,5",
+          "54,5",
+          "23",
+          "74"
+        ],
+        [
+          "XXL",
+          "64,5",
+          "56,5",
+          "24",
+          "77"
+        ]
+      ],
+      "guide": "size_guide.size-guide-regular-tee-short.jpg",
+      "details": [
+        "Corte regular",
+        "Estampa frontal e etiqueta na costura lateral",
+        "Malha de algodão puro"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "basic-wide-jogger-17",
+      "name": "Basic Wide Jogger",
+      "color": "deep black",
+      "sku": "LF2506-18349",
+      "price": 79,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste XL.",
+      "images": [
+        "NB-26-8-6109.jpg",
+        "NB-26-8-6111.jpg",
+        "14_LFDY-010_eacefa73-443a-4634-833f-225c95fa0549.jpg",
+        "14_LFDY-026.jpg",
+        "14_LFDY-004.jpg",
+        "14_LFDY-013.jpg",
+        "14_LFDY-015.jpg",
+        "14_LFDY-018.jpg",
+        "13_LFDY-050_ba45a786-79e2-47f6-8b1a-9670afd1c05d.jpg",
+        "0002_01_FITTING-520.jpg"
+      ],
+      "swatches": [
+        {
+          "slug": "basic-wide-jogger-17",
+          "picture": "NB-26-8-6109.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "lfdy-basic-wide-jogger-1",
+          "picture": "TT_2026_10_09570.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-19",
+          "picture": "NB-26-8-6087.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-20",
+          "picture": "NB-26-8-6093.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-21",
+          "picture": "NB-26-8-6100.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-8",
+          "picture": "NB-26-8-6286.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-14",
+          "picture": "NB-26-8-6049.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-15",
+          "picture": "NB-26-8-6355-front.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-18",
+          "picture": "NB-26-8-6109_b7001965-fe12-42c6-907d-7e8c5749d543.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "basic-wide-jogger-16",
+          "picture": "NB-26-8-6065.jpg",
+          "label": "Basic Wide Jogger"
+        },
+        {
+          "slug": "lfdy-basic-wide-jogger",
+          "picture": "NB-26-8-63552-front.jpg",
+          "label": "Basic Wide Jogger"
+        }
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Cintura",
+          "Entreperna",
+          "Barra"
+        ],
+        [
+          "S",
+          "34",
+          "78",
+          "23"
+        ],
+        [
+          "M",
+          "36",
+          "79",
+          "24"
+        ],
+        [
+          "L",
+          "38",
+          "80",
+          "25"
+        ],
+        [
+          "XL",
+          "40",
+          "81",
+          "26"
+        ]
+      ],
+      "guide": "size_guide.size-guide-wide-jogger.jpg",
+      "details": [
+        "Modelagem ampla com pernas largas e barra aberta",
+        "Para um visual oversized, escolha um tamanho acima",
+        "Cós elástico com cordão externo",
+        "Bolsos laterais com puxadores personalizados e bolso aplicado atrás",
+        "Logo estampado na perna",
+        "65% algodão e 35% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Pants & Denims",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-puffer-jacket-4",
+      "name": "Live Fast Puffer Jacket",
+      "color": "Shiny Brown",
+      "sku": "LF2610-20853",
+      "price": 249,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste L.",
+      "images": [
+        "NB-26-7-5123.png",
+        "NB-26-7-5123.jpg",
+        "43_LFDY-004_f69fbaa0-565e-4b5e-ac7a-7776d2914c64.jpg",
+        "43_LFDY-006_91f0c8d7-c05d-4cec-b1bf-3ba43616ea43.jpg",
+        "43_LFDY-010_38c58b4f-6304-473f-9058-cc52abf66bba.jpg",
+        "43_LFDY-012_45abad3a-7470-40bd-a642-73211f3c0f4c.jpg",
+        "43_LFDY-014_04fe3562-6ff2-40c3-b72b-238af1d789b2.jpg",
+        "43_LFDY-021.jpg",
+        "43_LFDY-008_eedfa154-a566-48a2-8294-64d6f41f269a.jpg",
+        "43_LFDY-016_87d1cc95-94f5-456e-8477-96b4bb2a26f6.jpg",
+        "43_LFDY-018_bae4d2a7-e597-4952-9b28-6a374093c7c4.jpg",
+        "43_LFDY-024_7d27f20a-9fc6-469e-ad51-74722d2c86c9.jpg",
+        "43_LFDY-053.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-173.jpg"
+      ],
+      "swatches": [
+        {
+          "slug": "lfdy-puffer-jacket-4",
+          "picture": "NB-26-7-5123.png",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "lfdy-puffer-jacket-5",
+          "picture": "NB-26-7-5137.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "lfdy-puffer-jacket-6",
+          "picture": "NB-26-7-5174.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "lfdy-puffer-jacket-7",
+          "picture": "NB-26-7-5165.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "lfdy-puffer-jacket-8",
+          "picture": "NB-26-7-5153.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-3",
+          "picture": "TT-26-10-6088.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-1",
+          "picture": "TT-26-2-16872_1.png",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-2",
+          "picture": "TT-26-3-3365.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-5",
+          "picture": "NB-25-9-2360.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-6",
+          "picture": "NB-25-9-2349_4ab8857e-92eb-44cd-8265-f1004f5e2325.jpg",
+          "label": "Live Fast Puffer Jacket"
+        },
+        {
+          "slug": "live-fast-puffer-jacket-7",
+          "picture": "NB-25-9-2334.jpg",
+          "label": "Live Fast Puffer Jacket"
+        }
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "52",
+          "64",
+          "66",
+          "69"
+        ],
+        [
+          "M",
+          "54",
+          "66",
+          "67",
+          "71"
+        ],
+        [
+          "L",
+          "56",
+          "68",
+          "68",
+          "73"
+        ],
+        [
+          "XL",
+          "58",
+          "70",
+          "69",
+          "75"
+        ]
+      ],
+      "guide": "size_guide.size-guide-puffer-jacket.jpg",
+      "details": [
+        "Modelagem oversized e superfície repelente à água",
+        "Estampas refletivas na frente e nas costas",
+        "Barra ajustável por elásticos internos",
+        "Vivo personalizado nos punhos e na abertura do capuz",
+        "Bolsos laterais e zíper com fita no puxador",
+        "Exterior e enchimento em poliéster, forro em poliamida (100% de cada fibra)"
+      ],
+      "care": "Não use alvejante nem ferro. A peça admite limpeza profissional.",
+      "category": "Jackets & Vests",
+      "video": ""
+    },
+    {
+      "slug": "boxy-knit-zip-jacket-2",
+      "name": "Boxy Knit Zip Jacket",
+      "color": "creme",
+      "sku": "LF2601-20813",
+      "price": 139,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "TT-26-2-16358.png",
+        "TT-26-2-16359.png",
+        "01_LFDY-015_5d71f884-258a-40b5-88a6-3185593372b4.jpg",
+        "01_LFDY-086.jpg",
+        "01_LFDY-012_c03c981a-c580-4dde-ac56-0f0950d2b5a5.jpg",
+        "01_LFDY-009_4a4ddbd0-3ec3-4301-81f4-d0eeae44a707.jpg",
+        "01_LFDY-018_b67934fb-b83b-4b96-bdbf-06c069afb6bb.jpg",
+        "01_LFDY-019_adf3083c-97f9-48f5-a20f-eb03f0735ddc.jpg",
+        "01_LFDY-032_f98ad381-888d-442e-80ef-9e9f3566705e.jpg",
+        "01_LFDY-076_8a4cfe7e-5538-472e-b227-253fa44d7a99.jpg",
+        "0037_25_LFDY-001.jpg"
+      ],
+      "swatches": [
+        {
+          "slug": "boxy-knit-zip-jacket-2",
+          "picture": "TT-26-2-16358.png",
+          "label": "Boxy Knit Zip Jacket"
+        },
+        {
+          "slug": "lfdy-boxy-knit-jacket",
+          "picture": "NB-26-8-5703_d95baa59-7648-45b5-9b2b-819139fd32cf.jpg",
+          "label": "Boxy Knit Zip Jacket"
+        },
+        {
+          "slug": "boxy-knit-zip-jacket",
+          "picture": "NB-25-9-2176_dceacd02-5379-4b3f-b323-0882a4570625.jpg",
+          "label": "Boxy Knit Zip Jacket"
+        },
+        {
+          "slug": "boxy-knit-zip-jacket-1",
+          "picture": "TT-26-2-16363.png",
+          "label": "Boxy Knit Zip Jacket"
+        }
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "67",
+          "88",
+          "63"
+        ],
+        [
+          "M",
+          "69",
+          "89",
+          "65"
+        ],
+        [
+          "L",
+          "71",
+          "90",
+          "67"
+        ],
+        [
+          "XL",
+          "73",
+          "91",
+          "69"
+        ]
+      ],
+      "guide": "Jacket_Raglan_928fa910-2846-450c-a219-a4a82e685540.jpg",
+      "details": [
+        "Tricô em intársia de corte amplo",
+        "Gola alta, mangas raglã e zíper frontal",
+        "Bolsos laterais, punhos e barra canelados",
+        "Bordado no peito e desenho tecido nas costas",
+        "70% poliéster e 30% acrílico"
+      ],
+      "care": "Use o ciclo para peças muito delicadas e seque na horizontal. Evite alvejante e secadora.",
+      "category": "Jackets & Vests",
+      "video": ""
+    },
+    {
+      "slug": "basic-heavy-tee-2",
+      "name": "Basic Heavy Tee",
+      "color": "Washed Black",
+      "sku": "LF2503-17914",
+      "price": 35,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 185 cm e 73 kg veste L.",
+      "images": [
+        "TT-26-2-16798_e9e31db4-553c-43e2-8850-fc144ef63938.png",
+        "TT-26-2-16800_1_d347a52d-e765-4566-bd7a-f2add4e17001.png",
+        "67_LFDY-002.jpg",
+        "67_LFDY-007.jpg",
+        "67_LFDY-010.jpg",
+        "67_LFDY-012.jpg",
+        "67_LFDY-016.jpg",
+        "67_LFDY-031.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "52",
+          "60,5",
+          "24",
+          "69"
+        ],
+        [
+          "M",
+          "54",
+          "62,5",
+          "25",
+          "71"
+        ],
+        [
+          "L",
+          "56",
+          "64,5",
+          "26",
+          "73"
+        ],
+        [
+          "XL",
+          "58",
+          "66,5",
+          "27",
+          "76"
+        ],
+        [
+          "XXL",
+          "60",
+          "68,5",
+          "28",
+          "79"
+        ]
+      ],
+      "guide": "size_guide.size-guide-oversize-tee_size_guide.size-guide-oversize-tee-Long.jpg",
+      "details": [
+        "Camiseta ampla com etiqueta lateral",
+        "Algodão puro de 280 g/m²"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "basic-510-hooded-zip-3",
+      "name": "Basic 510 Hooded Zip",
+      "color": "Black",
+      "sku": "LF2503-17912",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 188 cm e 77 kg veste M.",
+      "images": [
+        "NB_56420_df287a90-2281-43dc-8c4b-e8654eb21f23.png",
+        "NB_56415_3aa46af9-c10f-40d4-8898-3e70afeb4c16.png",
+        "33_LFDY-010_4ec4056d-5195-4c32-add1-e85a7b83b40e_1.png",
+        "33_LFDY-004_5159864e-0acf-416b-9de6-dc19f56055f2.png",
+        "33_LFDY-012_b83ddde7-72b6-4764-86f8-8795627b8822.png",
+        "33_LFDY-006_02b40172-133a-4daa-a9de-949d8de36e7c_1.png",
+        "33_LFDY-008_b3a9072a-dcb9-4044-9755-d129c6700380.png",
+        "33_LFDY-019_ebafb518-9e4a-4b2d-b29c-4778370c6206.png",
+        "33_LFDY-069_cc3d32d9-ce38-485e-afdb-33d1c8ee7d06.png"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "66",
+          "68",
+          "60",
+          "67"
+        ],
+        [
+          "M",
+          "68",
+          "70",
+          "61",
+          "68"
+        ],
+        [
+          "L",
+          "70",
+          "72",
+          "62",
+          "69"
+        ],
+        [
+          "XL",
+          "72",
+          "74",
+          "63",
+          "71"
+        ],
+        [
+          "XXL",
+          "74",
+          "76",
+          "64",
+          "73"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hooded-zip.jpg",
+      "details": [
+        "Moletom amplo e levemente curto com lavagem vintage",
+        "Estampas nos dois lados e acabamentos canelados",
+        "510 g/m², 65% algodão e 35% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora. A lavagem pode intensificar o efeito vintage.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "camouflage-lounge-pants",
+      "name": "Camouflage Lounge Pants",
+      "color": "Camouflage",
+      "sku": "LF2606-20410",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste XL.",
+      "images": [
+        "NB-26-5-3917Kopie.jpg",
+        "NB-26-5-3920Kopie.jpg",
+        "72_LFDY-004_b2353347-6f36-49ab-8d66-383a05230d46.jpg",
+        "72_LFDY-014_b06819de-28ce-427c-a112-ebfde3fb560f.jpg",
+        "72_LFDY-002.jpg",
+        "72_LFDY-008_7c772e3d-1055-4b94-8101-d0248ec65276.jpg",
+        "72_LFDY-012.jpg",
+        "72_LFDY-016.jpg",
+        "72_LFDY-026.jpg",
+        "15_LFDY-046.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Cintura",
+          "Entreperna",
+          "Barra"
+        ],
+        [
+          "S",
+          "40",
+          "75",
+          "25"
+        ],
+        [
+          "M",
+          "42",
+          "76",
+          "26"
+        ],
+        [
+          "L",
+          "44",
+          "77",
+          "27"
+        ],
+        [
+          "XL",
+          "47",
+          "78",
+          "28"
+        ]
+      ],
+      "guide": "Pants_Wide_Legs.jpg",
+      "details": [
+        "Calça larga em algodão puro com estampa camuflada",
+        "Elástico na cintura, cordão de ajuste e bolsos laterais",
+        "Etiqueta no bolso traseiro"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Pants & Denims",
+      "video": ""
+    },
+    {
+      "slug": "lined-split-zip-hooded",
+      "name": "Split Hooded Jacket",
+      "color": "Black",
+      "sku": "LF2610-21461",
+      "price": 109,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste M.",
+      "images": [
+        "NB-26-9-6392.jpg",
+        "NB-26-9-6395.jpg",
+        "22_LFDY-002_d49f8c7f-aef4-4f88-8cc5-9573c3fa2988.jpg",
+        "22_LFDY-006_be68e57b-7188-4554-9836-a45c0176b79d.jpg",
+        "22_LFDY-004_d3fe8b34-83c9-4f84-8055-2a380a4da35e.jpg",
+        "22_LFDY-008_2332d02d-c650-463e-bc72-141a468a48e9.jpg",
+        "22_LFDY-010_0ec23f3c-3e13-4e7b-8ea1-d83e8ca7a198.jpg",
+        "22_LFDY-013_44ac976e-bf59-4cd4-9c88-062b5f03fdbd.jpg",
+        "22_LFDY-045_375cb28a-e9f8-40ca-93ce-652d3b645f63.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-370.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "66",
+          "68",
+          "60",
+          "67"
+        ],
+        [
+          "M",
+          "68",
+          "70",
+          "61",
+          "68"
+        ],
+        [
+          "L",
+          "70",
+          "72",
+          "62",
+          "69"
+        ],
+        [
+          "XL",
+          "72",
+          "74",
+          "63",
+          "71"
+        ],
+        [
+          "XXL",
+          "74",
+          "76",
+          "64",
+          "73"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hooded-zip.jpg",
+      "details": [
+        "Casaco amplo com forro xadrez e capuz ajustável",
+        "Detalhe bordado e estampado no peito, zíper personalizado e etiqueta lateral",
+        "Punhos e barra canelados",
+        "Exterior com 72% algodão e 28% poliéster. Forro com 59% algodão e 41% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Jackets & Vests",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-active-fleece-hooded-zip-6",
+      "name": "LFDY Active Fleece Hooded Zip",
+      "color": "Light Grey",
+      "sku": "LF2610-21156",
+      "price": 109,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste M.",
+      "images": [
+        "NB-26-9-6508.jpg",
+        "NB-26-9-6512.jpg",
+        "20_LFDY-002_29284276-c533-4d9c-b0c4-f6da038e4cd1.jpg",
+        "20_LFDY-014_5e55f705-2f41-48bc-90e8-305f90843086.jpg",
+        "20_LFDY-011_3c9aca84-a22a-41b8-8f12-7a366de82a7f.jpg",
+        "20_LFDY-007_fb694fd2-410e-40b8-bb71-65a6a3f62ec9.jpg",
+        "20_LFDY-003.jpg",
+        "20_LFDY-016_12820f58-5077-4968-ba0b-5c6056ae1012.jpg",
+        "20_LFDY-009_ff236322-8c03-4d58-ab73-d74ed5b9f6d0.jpg",
+        "20_LFDY-018_133bb5a3-2e75-48c2-9981-d485c617c7bf.jpg",
+        "20_LFDY-048.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-611_b5ab333d-4020-4f50-ac50-00cc52ba2e17.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "66",
+          "60",
+          "58",
+          "70"
+        ],
+        [
+          "M",
+          "68",
+          "62",
+          "59",
+          "71"
+        ],
+        [
+          "L",
+          "70",
+          "64",
+          "60",
+          "72"
+        ],
+        [
+          "XL",
+          "72",
+          "66",
+          "61",
+          "74"
+        ],
+        [
+          "XXL",
+          "74",
+          "68",
+          "62",
+          "76"
+        ]
+      ],
+      "guide": "Hooded_Zip_bcda8147-84d3-4254-8bb3-f9e518aa2f16.jpg",
+      "details": [
+        "Corte amplo, estampa na frente e nas costas",
+        "Costuras planas e barra canelada",
+        "Algodão por fora e poliéster por dentro"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-active-fleece-jogger-5",
+      "name": "LFDY Active Fleece Jogger",
+      "color": "Light Grey",
+      "sku": "LF2610-21162",
+      "price": 99,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste XL.",
+      "images": [
+        "NB-26-9-6627.jpg",
+        "NB-26-9-6633.jpg",
+        "61_LFDY-005_43c35d98-8a3b-4c54-9960-07b711d2e35b.jpg",
+        "61_LFDY-011_875a14dc-e2f0-40a1-8c67-8135871c2eee.jpg",
+        "61_LFDY-002_a8cddc97-a0c1-4497-9d39-c54d87e4abd3.jpg",
+        "61_LFDY-007_538c292e-c400-45c8-a264-d45bbe30fcf3.jpg",
+        "61_LFDY-009_0b575745-9e38-44c4-b89c-6ad0c41789bb.jpg",
+        "61_LFDY-013_bea2fbbd-2cf4-4698-b8c7-581da6918da4.jpg",
+        "61_LFDY-014_3c010d51-1a18-4f14-9963-2d9a0d4ca386.jpg",
+        "61_LFDY-018_275e9385-165b-49a8-847a-de76ca80abe1.jpg",
+        "20_LFDY-066.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-611.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Cintura",
+          "Entreperna",
+          "Barra"
+        ],
+        [
+          "S",
+          "38,5",
+          "78",
+          "23"
+        ],
+        [
+          "M",
+          "40,5",
+          "79",
+          "24"
+        ],
+        [
+          "L",
+          "42,5",
+          "80",
+          "25"
+        ],
+        [
+          "XL",
+          "45,5",
+          "81",
+          "26"
+        ]
+      ],
+      "guide": "Pants_0e92a259-e8b6-41fe-8757-317271fe1d1d.jpg",
+      "details": [
+        "Calça ampla com estampa na perna e etiqueta lateral",
+        "Costuras planas, bolsos com zíper e elásticos de ajuste nas barras",
+        "Algodão por fora e poliéster por dentro"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Pants & Denims",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-split-jogger-2",
+      "name": "LFDY Split Jogger",
+      "color": "washed black",
+      "sku": "LF2610-21549",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste XL.",
+      "images": [
+        "NB-26-9-6401.jpg",
+        "NB-26-9-6404.jpg",
+        "62_LFDY-006_588efbc6-d257-4c18-bbc8-d9a189dfca8f.jpg",
+        "62_LFDY-004_44e38b11-24c8-434f-b9d5-f985a167b321.jpg",
+        "62_LFDY-002_d0a8dd21-75ba-4600-bf5e-ddd0acf0fed6.jpg",
+        "62_LFDY-008_4e510f29-b1a3-4c02-80bc-cfa86a869fd7.jpg",
+        "62_LFDY-010_abd3c24d-e1a0-4fa3-9217-c60630ef7f08.jpg",
+        "62_LFDY-023_2abd0cbf-f475-4f9f-bfca-721c2eb4d57e.jpg",
+        "62_LFDY-024.jpg",
+        "62_LFDY-013_ef47e2b0-5605-4418-9c08-90aa9d9b828a.jpg",
+        "22_LFDY-036.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-207.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Cintura",
+          "Entreperna",
+          "Barra"
+        ],
+        [
+          "S",
+          "35,5",
+          "72",
+          "14"
+        ],
+        [
+          "M",
+          "37,5",
+          "73",
+          "14,5"
+        ],
+        [
+          "L",
+          "39,5",
+          "74",
+          "15"
+        ],
+        [
+          "XL",
+          "41,5",
+          "75",
+          "15,5"
+        ],
+        [
+          "XXL",
+          "43,5",
+          "76",
+          "16"
+        ]
+      ],
+      "guide": "Loose_Jogger.jpg",
+      "details": [
+        "Corte solto com recortes, estampa, bordado e etiqueta na perna",
+        "Cintura ajustável, bolsos com zíper e bolso traseiro",
+        "72% algodão e 28% poliéster. Forro dos bolsos com 59% algodão e 41% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Pants & Denims",
+      "video": ""
+    },
+    {
+      "slug": "live-fast-boucle-sweater-8",
+      "name": "Live Fast Boucle Sweater",
+      "color": "Black/Anthra",
+      "sku": "LF2610-21135",
+      "price": 129,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste M.",
+      "images": [
+        "NB-26-9-6442.jpg",
+        "NB-26-9-6444.jpg",
+        "48_LFDY-002_87328fe3-1be5-4c54-a9d9-6cf5537fd8b0.jpg",
+        "48_LFDY-008_dfa2923b-75fd-4650-a1bd-94f87b85121c.jpg",
+        "48_LFDY-004_d1a0f7ea-9031-4951-999f-fad886160bdf.jpg",
+        "48_LFDY-027_1702952a-796e-436a-92e9-cfcb137bc707.jpg",
+        "48_LFDY-006_83602f7e-cba8-4222-bb5a-4cf51e0edb8b.jpg",
+        "48_LFDY-017_2e745fd1-a696-455e-9503-29edd01a9eb8.jpg",
+        "48_LFDY-033_297055da-bcc2-43b9-836e-11e419890a5d.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-657.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "72",
+          "66",
+          "55",
+          "63"
+        ],
+        [
+          "M",
+          "74",
+          "68",
+          "56",
+          "65"
+        ],
+        [
+          "L",
+          "76",
+          "70",
+          "57",
+          "67"
+        ],
+        [
+          "XL",
+          "78",
+          "72",
+          "58",
+          "69"
+        ]
+      ],
+      "guide": "size_guide.size-guide-boucle-sweater.jpg",
+      "details": [
+        "Tricô amplo com desenho no peito e nas costas",
+        "Punhos e barra integrados à malha",
+        "98% poliéster e 2% elastano"
+      ],
+      "care": "Use o ciclo para peças muito delicadas e seque na horizontal. Evite alvejante e secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "live-fast-college-hooded-8",
+      "name": "Live Fast College Hooded",
+      "color": "Washed Black",
+      "sku": "LF2607-21324",
+      "price": 85,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 180 cm e 70 kg veste M.",
+      "images": [
+        "NB-26-5-4057Kopie_d0c40619-56d9-4e01-abf6-c06753726680.jpg",
+        "NB-26-5-4061Kopie_d3f01968-c561-4c85-83a1-e52d98922713.jpg",
+        "09_LFDY-005_9a4e3b2a-15eb-417c-8833-018dc5ee6a39.jpg",
+        "09_LFDY-007_84091461-2c45-4d95-a6d9-313b7911cc16.jpg",
+        "25_LFDY-017_39346d80-2243-4fa0-85cf-d8cefb779fed.jpg",
+        "09_LFDY-010_513530a3-bd82-4e71-a6f5-1e57acf51a8f.jpg",
+        "09_LFDY-035_7b1be380-36f4-4230-a09e-6a79a77d0032.jpg",
+        "0014_01_FITTING-444.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "65",
+          "65",
+          "62",
+          "66"
+        ],
+        [
+          "M",
+          "67",
+          "67",
+          "63",
+          "68"
+        ],
+        [
+          "L",
+          "69",
+          "69",
+          "64",
+          "70"
+        ],
+        [
+          "XL",
+          "71",
+          "71",
+          "65",
+          "73"
+        ],
+        [
+          "XXL",
+          "73",
+          "73",
+          "66",
+          "76"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hoodie_size_guide.size-guide-basic-5-hoodie.jpg",
+      "details": [
+        "Moletom amplo com estampa frontal e cordão",
+        "Bolso canguru, punhos e barra canelados, etiqueta lateral",
+        "65% algodão e 35% poliéster"
+      ],
+      "care": "Lave em ciclo suave a 30 °C com cores semelhantes e sem amaciante.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "basic-hooded-zip-15",
+      "name": "Basic Hooded Zip",
+      "color": "deep black",
+      "sku": "LF2506-18352",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "NB-25-8-1940.jpg",
+        "NB-25-8-1942.jpg",
+        "13_LFDY-007_28c36bec-897f-4d01-a9ba-5a025fcc8ae7.jpg",
+        "13_LFDY-009_862ec746-704d-4658-a160-23ab92c57e55.jpg",
+        "13_LFDY-011_fb89b62f-26fe-43c4-8df8-aae5f385e655.jpg",
+        "13_LFDY-016_c1adfab0-e88a-4e20-8c6d-923b192e8e4b.jpg",
+        "13_LFDY-019_09bf448e-5b16-477d-b46a-47c0942196f2.jpg",
+        "13_LFDY-050_8355b5ef-eef8-4ca5-9422-52ec91441b6e.jpg",
+        "0005_01_FITTING-510_20cdf908-bdce-414b-b847-b40d88d8b5d5.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "66",
+          "68",
+          "60",
+          "67"
+        ],
+        [
+          "M",
+          "68",
+          "70",
+          "61",
+          "68"
+        ],
+        [
+          "L",
+          "70",
+          "72",
+          "62",
+          "69"
+        ],
+        [
+          "XL",
+          "72",
+          "74",
+          "63",
+          "71"
+        ],
+        [
+          "XXL",
+          "74",
+          "76",
+          "64",
+          "73"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hooded-zip.jpg",
+      "details": [
+        "Corte amplo e ligeiramente curto, com zíper frontal",
+        "Logo no peito e bolso canguru",
+        "Acabamento desgastado no capuz, nos punhos e junto ao zíper",
+        "Punhos e barra em ribana",
+        "65% algodão e 35% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "basic-hooded-zip-9",
+      "name": "Basic Hooded Zip",
+      "color": "washed grey",
+      "sku": "LF2505-18028",
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "model": "Modelo de 185 cm e 73 kg veste L.",
+      "images": [
+        "NB-25-5-0252.png",
+        "NB-25-5-0252_1.png",
+        "07_LFDY-003.png",
+        "07_LFDY-005_801b8082-31c4-413b-8845-1331d8bdd425.png",
+        "07_LFDY-009_f74d2776-2f3a-4718-90a2-f0ba30626862.png",
+        "07_LFDY-011_f228f20b-7198-4447-9c7e-cdef8b07bd02.png",
+        "07_LFDY-022.png",
+        "07_LFDY-022_1.png",
+        "07_LFDY-040_73dbb58e-dcf6-4db2-a5d0-0cab2a930a95.png",
+        "0011_01_FITTING-472.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "66",
+          "68",
+          "60",
+          "67"
+        ],
+        [
+          "M",
+          "68",
+          "70",
+          "61",
+          "68"
+        ],
+        [
+          "L",
+          "70",
+          "72",
+          "62",
+          "69"
+        ],
+        [
+          "XL",
+          "72",
+          "74",
+          "63",
+          "71"
+        ],
+        [
+          "XXL",
+          "74",
+          "76",
+          "64",
+          "73"
+        ]
+      ],
+      "guide": "size_guide.size-guide-hooded-zip.jpg",
+      "details": [
+        "Corte amplo e ligeiramente curto, com zíper frontal",
+        "Logo no peito e bolso canguru",
+        "Acabamento desgastado no capuz, nos punhos e junto ao zíper",
+        "Punhos e barra em ribana",
+        "65% algodão e 35% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "live-fast-down-jacket",
+      "name": "Live Fast Down Jacket",
+      "color": "Black",
+      "sku": "LF2509-17667",
+      "price": 249,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 190 cm e 73 kg veste M.",
+      "images": [
+        "NB-25-8-1818.jpg",
+        "NB-25-8-1823.jpg",
+        "16_LFDY-004_c0bbc137-acfe-4ff8-9bbd-2869753529a0.jpg",
+        "16_LFDY-006_fec18aaf-20f6-45b1-8a0b-2a296f75018f.jpg",
+        "16_LFDY-011.jpg",
+        "16_LFDY-013_bb8a70f7-03b2-43ee-a4c9-712e316b2365.jpg",
+        "16_LFDY-056.jpg",
+        "16_LFDY-008_5624e3d8-f9ea-4a1c-8f97-30efea41ece3.jpg",
+        "16_LFDY-022.jpg",
+        "16_LFDY-035.jpg",
+        "NV-25-9-0920.jpg",
+        "NV-25-9-0898_6a142677-a48c-4458-b5f2-6139ea2a7a76.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "52",
+          "64",
+          "66",
+          "69"
+        ],
+        [
+          "M",
+          "54",
+          "66",
+          "67",
+          "71"
+        ],
+        [
+          "L",
+          "56",
+          "68",
+          "68",
+          "73"
+        ],
+        [
+          "XL",
+          "58",
+          "70",
+          "69",
+          "75"
+        ]
+      ],
+      "guide": "size_guide.size-guide-puffer-jacket.jpg",
+      "details": [
+        "Jaqueta ampla repelente à água com ajuste interno na barra",
+        "Punhos com debrum e puxador personalizado",
+        "Exterior em náilon, forros em náilon e poliéster",
+        "Enchimento de pluma de pato (90%) e penas (10%), poder de expansão 600"
+      ],
+      "care": "Lave do avesso a 30 °C com cores semelhantes, sem amaciante. Use secadora com bolas de tênis. Não passe.",
+      "category": "Jackets & Vests",
+      "video": ""
+    },
+    {
+      "slug": "rib-knit-beanie-2",
+      "name": "Rib Knit Beanie",
+      "color": "black",
+      "sku": "LF2103-11862",
+      "price": 25,
+      "sizes": [
+        "One Size"
+      ],
+      "model": "",
+      "images": [
+        "60551.jpg",
+        "60554.jpg"
+      ],
+      "details": [
+        "Gorro canelado com etiqueta externa",
+        "Tamanho único, 100% acrílico"
+      ],
+      "care": "Lave à mão. Evite ferro, alvejante e secadora.",
+      "category": "Accessories",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-fleece-halfzip-1",
+      "name": "LFDY Fleece Halfzip",
+      "color": "Black",
+      "sku": "LF2608-21083",
+      "price": 79,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 180 cm e 70 kg veste M.",
+      "images": [
+        "NB-26-7-5041.jpg",
+        "NB-26-7-5042.jpg",
+        "08_LFDY-003_84ea4911-78d6-4b54-a840-8c368c2eba87.jpg",
+        "08_LFDY-005_7f73e142-53b2-4611-b8bb-80f2bc35b429.jpg",
+        "08_LFDY-009_dff7d2a8-e377-4087-996e-55c4f99eb2e1.jpg",
+        "08_LFDY-007_ccde7a7f-c908-4215-bc5a-dadf52d59f82.jpg",
+        "08_LFDY-026.jpg",
+        "08_LFDY-011_66d40f7a-03be-4073-8c67-cd71eb426da8.jpg",
+        "08_LFDY-013_56e621bc-08ad-46eb-a2e8-7f22d9239f47.jpg",
+        "08_LFDY-028_1957f489-df55-416a-8245-bb1d56fbd80d.jpg",
+        "08_LFDY-021_a1a9a5c4-5cfa-4f6c-a69a-912bc3eb020d.jpg",
+        "08_LFDY-034_857112fb-f084-406e-a78c-32f18138aaca.jpg",
+        "0020_01_FITTING-400.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "64",
+          "58",
+          "58",
+          "68"
+        ],
+        [
+          "M",
+          "66",
+          "60",
+          "59",
+          "70"
+        ],
+        [
+          "L",
+          "68",
+          "62",
+          "60",
+          "72"
+        ],
+        [
+          "XL",
+          "70",
+          "64",
+          "61",
+          "74"
+        ]
+      ],
+      "guide": "Half-Zip_Fall.png",
+      "details": [
+        "Fleece de corte regular com gola alta e meio zíper",
+        "Patch removível e bordado na manga",
+        "Bolsos laterais, bolso no peito com zíper, punhos elásticos e barra ajustável",
+        "100% poliéster"
+      ],
+      "care": "Lave do avesso a 30 °C no ciclo suave, com cores semelhantes e sem amaciante. Passe pelo avesso e seque sem secadora.",
+      "category": "Tops",
+      "video": ""
+    },
+    {
+      "slug": "lfdy-fleece-jacket-1",
+      "name": "LFDY Fleece Jacket",
+      "color": "black",
+      "sku": "LF2610-20795",
+      "price": 99,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "model": "Modelo de 180 cm e 75 kg veste M.",
+      "images": [
+        "NB-26-9-6535.jpg",
+        "NB-26-9-6539.jpg",
+        "29_LFDY-003_12c04e56-a6f2-405f-8d2f-fffe6bb94719.jpg",
+        "29_LFDY-005_acca2953-eb66-48a2-a4c6-c7c602022dfe.jpg",
+        "29_LFDY-013_11f9c642-4a28-4d0b-8a0a-6e8737fef6fb.jpg",
+        "29_LFDY-009_80644044-4fec-49f6-b6fd-6171a31de106.jpg",
+        "29_LFDY-011_a3b28f16-e718-47f9-be04-67137a5593f8.jpg",
+        "29_LFDY-015_39c30722-4db9-47e3-be8b-f05d2436e2ee.jpg",
+        "29_LFDY-017_c8769655-93f3-4a30-8354-08a52f786b0f.jpg",
+        "29_LFDY-007_e53b6e30-d4a0-4046-bb7b-868099ec589e.jpg",
+        "29_LFDY-019.jpg",
+        "29_LFDY-036_2fe7ffbb-829e-4bba-b498-5cd2b64995dc.jpg",
+        "LFDYWINTER26DAY2-SKYLERWAGONER-772.jpg"
+      ],
+      "measure": [
+        [
+          "Tam.",
+          "Ombros",
+          "Peito",
+          "Manga",
+          "Compr."
+        ],
+        [
+          "S",
+          "48",
+          "55",
+          "63",
+          "65"
+        ],
+        [
+          "M",
+          "50",
+          "57",
+          "64",
+          "67"
+        ],
+        [
+          "L",
+          "52",
+          "59",
+          "65",
+          "69"
+        ],
+        [
+          "XL",
+          "54",
+          "61",
+          "66",
+          "71"
+        ]
+      ],
+      "guide": "Fleecejacket_TZ.png",
+      "details": [
+        "Jaqueta regular com bordado, bolso no peito e bolsos laterais com zíper",
+        "Cordão na barra",
+        "Tecido principal em poliéster puro. Segundo tecido com 60% poliéster e 40% elastomultiéster"
+      ],
+      "care": "Não lave com água nem a seco. Não use alvejante, secadora ou ferro.",
+      "category": "Jackets & Vests",
+      "video": ""
+    }
+  ],
+  "banners": [
+    [
+      "Money_Wipe_Hero_Desktop_2f2d05c2-f32e-4620-b657-f06f28431aa3.png",
+      "Money_Wipe_Hero_Mobile_7e3e0adb-face-4546-8d9a-f279b6ce86cf.png"
+    ],
+    [
+      "Bestsellers_Desktop_ddad3458-9f99-47ec-bd79-f379b8012035.png",
+      "Bestsellers_Mobile_789b6404-a3fb-4107-be7b-9d5f71da7422.png"
+    ],
+    [
+      "Hero_Desktop_v1.png",
+      "Hero_Mobile_v2.png"
+    ],
+    [
+      "Hoodies_Desktop.png",
+      "Hoodies_Mobile_8c0ab335-66b3-4814-8302-e0b05e792fb6.png"
+    ],
+    [
+      "Winter_Selection_Desktop.png",
+      "Winter_Selection_Mobile.png"
+    ],
+    [
+      "Bottoms_Desktop_v2.png",
+      "Bottoms_Mobile_v2_f429a3ad-81a8-47ca-afbc-ea22f2e29c83.png"
+    ]
+  ],
+  "rows": [
+    [
+      "live-fast-money-wipe-hooded",
+      "lfdy-money-wipe-tee",
+      "lfdy-money-wipe-tee-1",
+      "basic-wide-jogger-17",
+      "lfdy-puffer-jacket-4"
+    ],
+    [
+      "boxy-knit-zip-jacket-2",
+      "basic-heavy-tee-2",
+      "basic-510-hooded-zip-3",
+      "camouflage-lounge-pants",
+      "lined-split-zip-hooded"
+    ],
+    [
+      "lfdy-active-fleece-hooded-zip-6",
+      "lfdy-active-fleece-jogger-5",
+      "lined-split-zip-hooded",
+      "lfdy-split-jogger-2",
+      "live-fast-boucle-sweater-8"
+    ],
+    [
+      "live-fast-money-wipe-hooded",
+      "live-fast-college-hooded-8",
+      "basic-hooded-zip-15",
+      "lined-split-zip-hooded",
+      "basic-hooded-zip-9"
+    ],
+    [
+      "live-fast-down-jacket",
+      "rib-knit-beanie-2",
+      "lfdy-fleece-halfzip-1",
+      "lfdy-fleece-jacket-1",
+      "live-fast-boucle-sweater-8"
+    ]
+  ],
+  "more": [
+    [
+      "Denims",
+      "NB-26-8-5769.jpg"
+    ],
+    [
+      "Wide Joggers",
+      "NB-26-9-6620_9e64838e-d1a7-44d1-8617-bdd7e9f37fcb.jpg"
+    ],
+    [
+      "Cuffed Joggers",
+      "NB-26-8-5877.jpg"
+    ],
+    [
+      "Boucle Pants",
+      "NB-25-11-2963.jpg"
+    ]
+  ],
+  "urls": {
+    "Money_Wipe_Hero_Desktop_2f2d05c2-f32e-4620-b657-f06f28431aa3.png": "https://livefastdieyoung.com/cdn/shop/files/Money_Wipe_Hero_Desktop_2f2d05c2-f32e-4620-b657-f06f28431aa3.png?v=1797352736",
+    "Money_Wipe_Hero_Mobile_7e3e0adb-face-4546-8d9a-f279b6ce86cf.png": "https://livefastdieyoung.com/cdn/shop/files/Money_Wipe_Hero_Mobile_7e3e0adb-face-4546-8d9a-f279b6ce86cf.png?v=1797352738",
+    "Bestsellers_Desktop_ddad3458-9f99-47ec-bd79-f379b8012035.png": "https://livefastdieyoung.com/cdn/shop/files/Bestsellers_Desktop_ddad3458-9f99-47ec-bd79-f379b8012035.png?v=1796056199",
+    "Bestsellers_Mobile_789b6404-a3fb-4107-be7b-9d5f71da7422.png": "https://livefastdieyoung.com/cdn/shop/files/Bestsellers_Mobile_789b6404-a3fb-4107-be7b-9d5f71da7422.png?v=1796056219",
+    "Hero_Desktop_v1.png": "https://livefastdieyoung.com/cdn/shop/files/Hero_Desktop_v1.png?v=1796657327",
+    "Hero_Mobile_v2.png": "https://livefastdieyoung.com/cdn/shop/files/Hero_Mobile_v2.png?v=1796657398",
+    "Hoodies_Desktop.png": "https://livefastdieyoung.com/cdn/shop/files/Hoodies_Desktop.png?v=1796114402",
+    "Hoodies_Mobile_8c0ab335-66b3-4814-8302-e0b05e792fb6.png": "https://livefastdieyoung.com/cdn/shop/files/Hoodies_Mobile_8c0ab335-66b3-4814-8302-e0b05e792fb6.png?v=1796114405",
+    "Winter_Selection_Desktop.png": "https://livefastdieyoung.com/cdn/shop/files/Winter_Selection_Desktop.png?v=1796114650",
+    "Winter_Selection_Mobile.png": "https://livefastdieyoung.com/cdn/shop/files/Winter_Selection_Mobile.png?v=1796114653",
+    "Bottoms_Desktop_v2.png": "https://livefastdieyoung.com/cdn/shop/files/Bottoms_Desktop_v2.png?v=1796115427",
+    "Bottoms_Mobile_v2_f429a3ad-81a8-47ca-afbc-ea22f2e29c83.png": "https://livefastdieyoung.com/cdn/shop/files/Bottoms_Mobile_v2_f429a3ad-81a8-47ca-afbc-ea22f2e29c83.png?v=1796663101",
+    "NB-26-8-5769.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-5769.jpg?v=1788531745",
+    "NB-26-9-6620_9e64838e-d1a7-44d1-8617-bdd7e9f37fcb.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6620_9e64838e-d1a7-44d1-8617-bdd7e9f37fcb.jpg?v=1791382561",
+    "NB-26-8-5877.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-5877.jpg?v=1787754878",
+    "NB-25-11-2963.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-11-2963.jpg?v=1771579624",
+    "TT-26-11-6709.jpg": "https://livefastdieyoung.com/cdn/shop/files/TT-26-11-6709.jpg?v=1796994875",
+    "TT-26-11-6717.jpg": "https://livefastdieyoung.com/cdn/shop/files/TT-26-11-6717.jpg?v=1796994875",
+    "15_LFDY-002_5230096b-5150-4a50-833e-c73126037a32.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-002_5230096b-5150-4a50-833e-c73126037a32.jpg?v=1796397743",
+    "15_LFDY-004_3229c8e3-3a7a-4082-8076-999fec03947c.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-004_3229c8e3-3a7a-4082-8076-999fec03947c.jpg?v=1796397743",
+    "15_LFDY-006_89b3f6fd-5991-4c67-9b32-e9c633584ee8.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-006_89b3f6fd-5991-4c67-9b32-e9c633584ee8.jpg?v=1796397743",
+    "15_LFDY-008_0e8e64df-54d5-40ee-972b-9f6832f56c52.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-008_0e8e64df-54d5-40ee-972b-9f6832f56c52.jpg?v=1796397743",
+    "15_LFDY-013_3c798c20-a71c-460c-bb15-497679694985.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-013_3c798c20-a71c-460c-bb15-497679694985.jpg?v=1796397743",
+    "15_LFDY-032_5f9a4519-d7cc-41cd-a955-4c35c0f20e23.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-032_5f9a4519-d7cc-41cd-a955-4c35c0f20e23.jpg?v=1796397743",
+    "15_LFDY-046_7b5e5ca2-85f8-4dfa-8701-d7da97226fec.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-046_7b5e5ca2-85f8-4dfa-8701-d7da97226fec.jpg?v=1796397743",
+    "NB-26-5-3682Kopie_ae517b93-6a31-42ad-8c4e-563bcbcb158d.png": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3682Kopie_ae517b93-6a31-42ad-8c4e-563bcbcb158d.png?v=1785320556",
+    "NB-26-5-3685Kopie_fa079b8a-060e-4c83-8245-d7745839cbce.png": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3685Kopie_fa079b8a-060e-4c83-8245-d7745839cbce.png?v=1785320556",
+    "16_LFDY-002_2493f85a-b578-49bd-be5a-793f5e17f6ee.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-002_2493f85a-b578-49bd-be5a-793f5e17f6ee.jpg?v=1780326653",
+    "16_LFDY-004_8198e476-b32b-49ef-ac0a-69541b0f7073.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-004_8198e476-b32b-49ef-ac0a-69541b0f7073.jpg?v=1780326653",
+    "16_LFDY-008_18b2b1eb-fdad-40e8-bb1c-248a3e07b040.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-008_18b2b1eb-fdad-40e8-bb1c-248a3e07b040.jpg?v=1780326654",
+    "16_LFDY-010_46a86218-e018-4311-afd0-75d2cd41a36e.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-010_46a86218-e018-4311-afd0-75d2cd41a36e.jpg?v=1780326652",
+    "16_LFDY-006_3fb71834-aa07-43a2-99c9-1b30b5869b98.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-006_3fb71834-aa07-43a2-99c9-1b30b5869b98.jpg?v=1780326653",
+    "16_LFDY-012.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-012.jpg?v=1780326655",
+    "16_LFDY-029_b952b91a-0f0c-4561-ac10-dfc038dbbd62.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-029_b952b91a-0f0c-4561-ac10-dfc038dbbd62.jpg?v=1780326654",
+    "NB-26-5-3748Kopie.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3748Kopie.jpg?v=1780390763",
+    "NB-26-5-3749Kopie.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3749Kopie.jpg?v=1780390764",
+    "21_LFDY-002_fd988776-0489-4e7f-86cf-7fd0b7a0360f.jpg": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-002_fd988776-0489-4e7f-86cf-7fd0b7a0360f.jpg?v=1780394680",
+    "21_LFDY-004.png": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-004.png?v=1780394679",
+    "21_LFDY-008_71b601be-27b2-4290-aac5-d2c23da54c1f.jpg": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-008_71b601be-27b2-4290-aac5-d2c23da54c1f.jpg?v=1780394679",
+    "21_LFDY-012_083a3853-9ccf-44c7-9e3c-d752ed685005.jpg": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-012_083a3853-9ccf-44c7-9e3c-d752ed685005.jpg?v=1780394679",
+    "21_LFDY-006_66dc11f6-bd69-445e-9e9e-95c8de5c9c8b.jpg": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-006_66dc11f6-bd69-445e-9e9e-95c8de5c9c8b.jpg?v=1780394679",
+    "21_LFDY-017.png": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-017.png?v=1780394680",
+    "21_LFDY-032_8ffba8f0-b9ca-42a3-a883-88a6debcb8a4.jpg": "https://livefastdieyoung.com/cdn/shop/files/21_LFDY-032_8ffba8f0-b9ca-42a3-a883-88a6debcb8a4.jpg?v=1780394680",
+    "NB-26-8-6109.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6109.jpg?v=1787670823",
+    "NB-26-8-6111.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6111.jpg?v=1787670823",
+    "14_LFDY-010_eacefa73-443a-4634-833f-225c95fa0549.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-010_eacefa73-443a-4634-833f-225c95fa0549.jpg?v=1756733377",
+    "14_LFDY-026.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-026.jpg?v=1756733377",
+    "14_LFDY-004.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-004.jpg?v=1756733377",
+    "14_LFDY-013.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-013.jpg?v=1756733377",
+    "14_LFDY-015.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-015.jpg?v=1756733377",
+    "14_LFDY-018.jpg": "https://livefastdieyoung.com/cdn/shop/files/14_LFDY-018.jpg?v=1756733377",
+    "13_LFDY-050_ba45a786-79e2-47f6-8b1a-9670afd1c05d.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-050_ba45a786-79e2-47f6-8b1a-9670afd1c05d.jpg?v=1756733377",
+    "0002_01_FITTING-520.jpg": "https://livefastdieyoung.com/cdn/shop/files/0002_01_FITTING-520.jpg?v=1789744988",
+    "NB-26-7-5123.png": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5123.png?v=1790858943",
+    "NB-26-7-5123.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5123.jpg?v=1790858942",
+    "43_LFDY-004_f69fbaa0-565e-4b5e-ac7a-7776d2914c64.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-004_f69fbaa0-565e-4b5e-ac7a-7776d2914c64.jpg?v=1791297841",
+    "43_LFDY-006_91f0c8d7-c05d-4cec-b1bf-3ba43616ea43.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-006_91f0c8d7-c05d-4cec-b1bf-3ba43616ea43.jpg?v=1791297842",
+    "43_LFDY-010_38c58b4f-6304-473f-9058-cc52abf66bba.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-010_38c58b4f-6304-473f-9058-cc52abf66bba.jpg?v=1791297841",
+    "43_LFDY-012_45abad3a-7470-40bd-a642-73211f3c0f4c.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-012_45abad3a-7470-40bd-a642-73211f3c0f4c.jpg?v=1791297841",
+    "43_LFDY-014_04fe3562-6ff2-40c3-b72b-238af1d789b2.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-014_04fe3562-6ff2-40c3-b72b-238af1d789b2.jpg?v=1791297841",
+    "43_LFDY-021.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-021.jpg?v=1791297841",
+    "43_LFDY-008_eedfa154-a566-48a2-8294-64d6f41f269a.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-008_eedfa154-a566-48a2-8294-64d6f41f269a.jpg?v=1791297842",
+    "43_LFDY-016_87d1cc95-94f5-456e-8477-96b4bb2a26f6.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-016_87d1cc95-94f5-456e-8477-96b4bb2a26f6.jpg?v=1791297841",
+    "43_LFDY-018_bae4d2a7-e597-4952-9b28-6a374093c7c4.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-018_bae4d2a7-e597-4952-9b28-6a374093c7c4.jpg?v=1791297841",
+    "43_LFDY-024_7d27f20a-9fc6-469e-ad51-74722d2c86c9.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-024_7d27f20a-9fc6-469e-ad51-74722d2c86c9.jpg?v=1791297841",
+    "43_LFDY-053.jpg": "https://livefastdieyoung.com/cdn/shop/files/43_LFDY-053.jpg?v=1791297841",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-173.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-173.jpg?v=1791280521",
+    "TT-26-2-16358.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16358.png?v=1771933013",
+    "TT-26-2-16359.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16359.png?v=1771933012",
+    "01_LFDY-015_5d71f884-258a-40b5-88a6-3185593372b4.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-015_5d71f884-258a-40b5-88a6-3185593372b4.jpg?v=1771926072",
+    "01_LFDY-086.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-086.jpg?v=1771926072",
+    "01_LFDY-012_c03c981a-c580-4dde-ac56-0f0950d2b5a5.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-012_c03c981a-c580-4dde-ac56-0f0950d2b5a5.jpg?v=1771926072",
+    "01_LFDY-009_4a4ddbd0-3ec3-4301-81f4-d0eeae44a707.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-009_4a4ddbd0-3ec3-4301-81f4-d0eeae44a707.jpg?v=1771926072",
+    "01_LFDY-018_b67934fb-b83b-4b96-bdbf-06c069afb6bb.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-018_b67934fb-b83b-4b96-bdbf-06c069afb6bb.jpg?v=1771926072",
+    "01_LFDY-019_adf3083c-97f9-48f5-a20f-eb03f0735ddc.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-019_adf3083c-97f9-48f5-a20f-eb03f0735ddc.jpg?v=1771926072",
+    "01_LFDY-032_f98ad381-888d-442e-80ef-9e9f3566705e.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-032_f98ad381-888d-442e-80ef-9e9f3566705e.jpg?v=1771926072",
+    "01_LFDY-076_8a4cfe7e-5538-472e-b227-253fa44d7a99.jpg": "https://livefastdieyoung.com/cdn/shop/files/01_LFDY-076_8a4cfe7e-5538-472e-b227-253fa44d7a99.jpg?v=1771926072",
+    "0037_25_LFDY-001.jpg": "https://livefastdieyoung.com/cdn/shop/files/0037_25_LFDY-001.jpg?v=1795534431",
+    "TT-26-2-16798_e9e31db4-553c-43e2-8850-fc144ef63938.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16798_e9e31db4-553c-43e2-8850-fc144ef63938.png?v=1792676399",
+    "TT-26-2-16800_1_d347a52d-e765-4566-bd7a-f2add4e17001.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16800_1_d347a52d-e765-4566-bd7a-f2add4e17001.png?v=1792676399",
+    "67_LFDY-002.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-002.jpg?v=1749736853",
+    "67_LFDY-007.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-007.jpg?v=1749736853",
+    "67_LFDY-010.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-010.jpg?v=1749736853",
+    "67_LFDY-012.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-012.jpg?v=1749736853",
+    "67_LFDY-016.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-016.jpg?v=1749736853",
+    "67_LFDY-031.jpg": "https://livefastdieyoung.com/cdn/shop/files/67_LFDY-031.jpg?v=1749736853",
+    "NB_56420_df287a90-2281-43dc-8c4b-e8654eb21f23.png": "https://livefastdieyoung.com/cdn/shop/files/NB_56420_df287a90-2281-43dc-8c4b-e8654eb21f23.png?v=1776330466",
+    "NB_56415_3aa46af9-c10f-40d4-8898-3e70afeb4c16.png": "https://livefastdieyoung.com/cdn/shop/files/NB_56415_3aa46af9-c10f-40d4-8898-3e70afeb4c16.png?v=1776330466",
+    "33_LFDY-010_4ec4056d-5195-4c32-add1-e85a7b83b40e_1.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-010_4ec4056d-5195-4c32-add1-e85a7b83b40e_1.png?v=1776330466",
+    "33_LFDY-004_5159864e-0acf-416b-9de6-dc19f56055f2.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-004_5159864e-0acf-416b-9de6-dc19f56055f2.png?v=1776330466",
+    "33_LFDY-012_b83ddde7-72b6-4764-86f8-8795627b8822.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-012_b83ddde7-72b6-4764-86f8-8795627b8822.png?v=1776330466",
+    "33_LFDY-006_02b40172-133a-4daa-a9de-949d8de36e7c_1.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-006_02b40172-133a-4daa-a9de-949d8de36e7c_1.png?v=1776330466",
+    "33_LFDY-008_b3a9072a-dcb9-4044-9755-d129c6700380.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-008_b3a9072a-dcb9-4044-9755-d129c6700380.png?v=1776330466",
+    "33_LFDY-019_ebafb518-9e4a-4b2d-b29c-4778370c6206.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-019_ebafb518-9e4a-4b2d-b29c-4778370c6206.png?v=1776330466",
+    "33_LFDY-069_cc3d32d9-ce38-485e-afdb-33d1c8ee7d06.png": "https://livefastdieyoung.com/cdn/shop/files/33_LFDY-069_cc3d32d9-ce38-485e-afdb-33d1c8ee7d06.png?v=1776330466",
+    "NB-26-5-3917Kopie.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3917Kopie.jpg?v=1780393741",
+    "NB-26-5-3920Kopie.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-3920Kopie.jpg?v=1780393741",
+    "72_LFDY-004_b2353347-6f36-49ab-8d66-383a05230d46.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-004_b2353347-6f36-49ab-8d66-383a05230d46.jpg?v=1780394099",
+    "72_LFDY-014_b06819de-28ce-427c-a112-ebfde3fb560f.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-014_b06819de-28ce-427c-a112-ebfde3fb560f.jpg?v=1780394100",
+    "72_LFDY-002.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-002.jpg?v=1780394099",
+    "72_LFDY-008_7c772e3d-1055-4b94-8101-d0248ec65276.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-008_7c772e3d-1055-4b94-8101-d0248ec65276.jpg?v=1780394099",
+    "72_LFDY-012.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-012.jpg?v=1780394100",
+    "72_LFDY-016.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-016.jpg?v=1780394100",
+    "72_LFDY-026.jpg": "https://livefastdieyoung.com/cdn/shop/files/72_LFDY-026.jpg?v=1780394099",
+    "15_LFDY-046.jpg": "https://livefastdieyoung.com/cdn/shop/files/15_LFDY-046.jpg?v=1780394144",
+    "NB-26-9-6392.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6392.jpg?v=1790859600",
+    "NB-26-9-6395.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6395.jpg?v=1790859600",
+    "22_LFDY-002_d49f8c7f-aef4-4f88-8cc5-9573c3fa2988.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-002_d49f8c7f-aef4-4f88-8cc5-9573c3fa2988.jpg?v=1791367852",
+    "22_LFDY-006_be68e57b-7188-4554-9836-a45c0176b79d.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-006_be68e57b-7188-4554-9836-a45c0176b79d.jpg?v=1791367852",
+    "22_LFDY-004_d3fe8b34-83c9-4f84-8055-2a380a4da35e.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-004_d3fe8b34-83c9-4f84-8055-2a380a4da35e.jpg?v=1791367853",
+    "22_LFDY-008_2332d02d-c650-463e-bc72-141a468a48e9.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-008_2332d02d-c650-463e-bc72-141a468a48e9.jpg?v=1791367852",
+    "22_LFDY-010_0ec23f3c-3e13-4e7b-8ea1-d83e8ca7a198.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-010_0ec23f3c-3e13-4e7b-8ea1-d83e8ca7a198.jpg?v=1791367852",
+    "22_LFDY-013_44ac976e-bf59-4cd4-9c88-062b5f03fdbd.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-013_44ac976e-bf59-4cd4-9c88-062b5f03fdbd.jpg?v=1791367852",
+    "22_LFDY-045_375cb28a-e9f8-40ca-93ce-652d3b645f63.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-045_375cb28a-e9f8-40ca-93ce-652d3b645f63.jpg?v=1791367852",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-370.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-370.jpg?v=1791376583",
+    "NB-26-9-6508.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6508.jpg?v=1790851354",
+    "NB-26-9-6512.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6512.jpg?v=1790851354",
+    "20_LFDY-002_29284276-c533-4d9c-b0c4-f6da038e4cd1.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-002_29284276-c533-4d9c-b0c4-f6da038e4cd1.jpg?v=1791367565",
+    "20_LFDY-014_5e55f705-2f41-48bc-90e8-305f90843086.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-014_5e55f705-2f41-48bc-90e8-305f90843086.jpg?v=1791367564",
+    "20_LFDY-011_3c9aca84-a22a-41b8-8f12-7a366de82a7f.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-011_3c9aca84-a22a-41b8-8f12-7a366de82a7f.jpg?v=1791367565",
+    "20_LFDY-007_fb694fd2-410e-40b8-bb71-65a6a3f62ec9.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-007_fb694fd2-410e-40b8-bb71-65a6a3f62ec9.jpg?v=1791367565",
+    "20_LFDY-003.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-003.jpg?v=1791367565",
+    "20_LFDY-016_12820f58-5077-4968-ba0b-5c6056ae1012.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-016_12820f58-5077-4968-ba0b-5c6056ae1012.jpg?v=1791367565",
+    "20_LFDY-009_ff236322-8c03-4d58-ab73-d74ed5b9f6d0.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-009_ff236322-8c03-4d58-ab73-d74ed5b9f6d0.jpg?v=1791367565",
+    "20_LFDY-018_133bb5a3-2e75-48c2-9981-d485c617c7bf.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-018_133bb5a3-2e75-48c2-9981-d485c617c7bf.jpg?v=1791367564",
+    "20_LFDY-048.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-048.jpg?v=1791367565",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-611_b5ab333d-4020-4f50-ac50-00cc52ba2e17.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-611_b5ab333d-4020-4f50-ac50-00cc52ba2e17.jpg?v=1791282349",
+    "NB-26-9-6627.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6627.jpg?v=1790851474",
+    "NB-26-9-6633.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6633.jpg?v=1790851474",
+    "61_LFDY-005_43c35d98-8a3b-4c54-9960-07b711d2e35b.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-005_43c35d98-8a3b-4c54-9960-07b711d2e35b.jpg?v=1791373938",
+    "61_LFDY-011_875a14dc-e2f0-40a1-8c67-8135871c2eee.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-011_875a14dc-e2f0-40a1-8c67-8135871c2eee.jpg?v=1791373938",
+    "61_LFDY-002_a8cddc97-a0c1-4497-9d39-c54d87e4abd3.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-002_a8cddc97-a0c1-4497-9d39-c54d87e4abd3.jpg?v=1791373938",
+    "61_LFDY-007_538c292e-c400-45c8-a264-d45bbe30fcf3.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-007_538c292e-c400-45c8-a264-d45bbe30fcf3.jpg?v=1791373938",
+    "61_LFDY-009_0b575745-9e38-44c4-b89c-6ad0c41789bb.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-009_0b575745-9e38-44c4-b89c-6ad0c41789bb.jpg?v=1791373938",
+    "61_LFDY-013_bea2fbbd-2cf4-4698-b8c7-581da6918da4.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-013_bea2fbbd-2cf4-4698-b8c7-581da6918da4.jpg?v=1791373938",
+    "61_LFDY-014_3c010d51-1a18-4f14-9963-2d9a0d4ca386.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-014_3c010d51-1a18-4f14-9963-2d9a0d4ca386.jpg?v=1791373938",
+    "61_LFDY-018_275e9385-165b-49a8-847a-de76ca80abe1.jpg": "https://livefastdieyoung.com/cdn/shop/files/61_LFDY-018_275e9385-165b-49a8-847a-de76ca80abe1.jpg?v=1791373938",
+    "20_LFDY-066.jpg": "https://livefastdieyoung.com/cdn/shop/files/20_LFDY-066.jpg?v=1791373916",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-611.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-611.jpg?v=1791282333",
+    "NB-26-9-6401.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6401.jpg?v=1790859262",
+    "NB-26-9-6404.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6404.jpg?v=1790859262",
+    "62_LFDY-006_588efbc6-d257-4c18-bbc8-d9a189dfca8f.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-006_588efbc6-d257-4c18-bbc8-d9a189dfca8f.jpg?v=1791374153",
+    "62_LFDY-004_44e38b11-24c8-434f-b9d5-f985a167b321.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-004_44e38b11-24c8-434f-b9d5-f985a167b321.jpg?v=1791374153",
+    "62_LFDY-002_d0a8dd21-75ba-4600-bf5e-ddd0acf0fed6.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-002_d0a8dd21-75ba-4600-bf5e-ddd0acf0fed6.jpg?v=1791374153",
+    "62_LFDY-008_4e510f29-b1a3-4c02-80bc-cfa86a869fd7.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-008_4e510f29-b1a3-4c02-80bc-cfa86a869fd7.jpg?v=1791374153",
+    "62_LFDY-010_abd3c24d-e1a0-4fa3-9217-c60630ef7f08.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-010_abd3c24d-e1a0-4fa3-9217-c60630ef7f08.jpg?v=1791374153",
+    "62_LFDY-023_2abd0cbf-f475-4f9f-bfca-721c2eb4d57e.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-023_2abd0cbf-f475-4f9f-bfca-721c2eb4d57e.jpg?v=1791374153",
+    "62_LFDY-024.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-024.jpg?v=1791374153",
+    "62_LFDY-013_ef47e2b0-5605-4418-9c08-90aa9d9b828a.jpg": "https://livefastdieyoung.com/cdn/shop/files/62_LFDY-013_ef47e2b0-5605-4418-9c08-90aa9d9b828a.jpg?v=1791374153",
+    "22_LFDY-036.jpg": "https://livefastdieyoung.com/cdn/shop/files/22_LFDY-036.jpg?v=1791374165",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-207.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-207.jpg?v=1791280666",
+    "NB-26-9-6442.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6442.jpg?v=1790852013",
+    "NB-26-9-6444.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6444.jpg?v=1790852013",
+    "48_LFDY-002_87328fe3-1be5-4c54-a9d9-6cf5537fd8b0.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-002_87328fe3-1be5-4c54-a9d9-6cf5537fd8b0.jpg?v=1791298308",
+    "48_LFDY-008_dfa2923b-75fd-4650-a1bd-94f87b85121c.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-008_dfa2923b-75fd-4650-a1bd-94f87b85121c.jpg?v=1791298308",
+    "48_LFDY-004_d1a0f7ea-9031-4951-999f-fad886160bdf.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-004_d1a0f7ea-9031-4951-999f-fad886160bdf.jpg?v=1791298308",
+    "48_LFDY-027_1702952a-796e-436a-92e9-cfcb137bc707.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-027_1702952a-796e-436a-92e9-cfcb137bc707.jpg?v=1791298308",
+    "48_LFDY-006_83602f7e-cba8-4222-bb5a-4cf51e0edb8b.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-006_83602f7e-cba8-4222-bb5a-4cf51e0edb8b.jpg?v=1791298308",
+    "48_LFDY-017_2e745fd1-a696-455e-9503-29edd01a9eb8.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-017_2e745fd1-a696-455e-9503-29edd01a9eb8.jpg?v=1791298308",
+    "48_LFDY-033_297055da-bcc2-43b9-836e-11e419890a5d.jpg": "https://livefastdieyoung.com/cdn/shop/files/48_LFDY-033_297055da-bcc2-43b9-836e-11e419890a5d.jpg?v=1791298308",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-657.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-657.jpg?v=1791282448",
+    "NB-26-5-4057Kopie_d0c40619-56d9-4e01-abf6-c06753726680.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-4057Kopie_d0c40619-56d9-4e01-abf6-c06753726680.jpg?v=1788527867",
+    "NB-26-5-4061Kopie_d3f01968-c561-4c85-83a1-e52d98922713.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-4061Kopie_d3f01968-c561-4c85-83a1-e52d98922713.jpg?v=1788527867",
+    "09_LFDY-005_9a4e3b2a-15eb-417c-8833-018dc5ee6a39.jpg": "https://livefastdieyoung.com/cdn/shop/files/09_LFDY-005_9a4e3b2a-15eb-417c-8833-018dc5ee6a39.jpg?v=1789573826",
+    "09_LFDY-007_84091461-2c45-4d95-a6d9-313b7911cc16.jpg": "https://livefastdieyoung.com/cdn/shop/files/09_LFDY-007_84091461-2c45-4d95-a6d9-313b7911cc16.jpg?v=1789573827",
+    "25_LFDY-017_39346d80-2243-4fa0-85cf-d8cefb779fed.jpg": "https://livefastdieyoung.com/cdn/shop/files/25_LFDY-017_39346d80-2243-4fa0-85cf-d8cefb779fed.jpg?v=1789573910",
+    "09_LFDY-010_513530a3-bd82-4e71-a6f5-1e57acf51a8f.jpg": "https://livefastdieyoung.com/cdn/shop/files/09_LFDY-010_513530a3-bd82-4e71-a6f5-1e57acf51a8f.jpg?v=1789573826",
+    "09_LFDY-035_7b1be380-36f4-4230-a09e-6a79a77d0032.jpg": "https://livefastdieyoung.com/cdn/shop/files/09_LFDY-035_7b1be380-36f4-4230-a09e-6a79a77d0032.jpg?v=1789573826",
+    "0014_01_FITTING-444.jpg": "https://livefastdieyoung.com/cdn/shop/files/0014_01_FITTING-444.jpg?v=1789744229",
+    "NB-25-8-1940.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-8-1940.jpg?v=1772116633",
+    "NB-25-8-1942.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-8-1942.jpg?v=1772116633",
+    "13_LFDY-007_28c36bec-897f-4d01-a9ba-5a025fcc8ae7.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-007_28c36bec-897f-4d01-a9ba-5a025fcc8ae7.jpg?v=1756732982",
+    "13_LFDY-009_862ec746-704d-4658-a160-23ab92c57e55.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-009_862ec746-704d-4658-a160-23ab92c57e55.jpg?v=1756732982",
+    "13_LFDY-011_fb89b62f-26fe-43c4-8df8-aae5f385e655.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-011_fb89b62f-26fe-43c4-8df8-aae5f385e655.jpg?v=1756732982",
+    "13_LFDY-016_c1adfab0-e88a-4e20-8c6d-923b192e8e4b.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-016_c1adfab0-e88a-4e20-8c6d-923b192e8e4b.jpg?v=1756732982",
+    "13_LFDY-019_09bf448e-5b16-477d-b46a-47c0942196f2.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-019_09bf448e-5b16-477d-b46a-47c0942196f2.jpg?v=1756732982",
+    "13_LFDY-050_8355b5ef-eef8-4ca5-9422-52ec91441b6e.jpg": "https://livefastdieyoung.com/cdn/shop/files/13_LFDY-050_8355b5ef-eef8-4ca5-9422-52ec91441b6e.jpg?v=1756732982",
+    "0005_01_FITTING-510_20cdf908-bdce-414b-b847-b40d88d8b5d5.jpg": "https://livefastdieyoung.com/cdn/shop/files/0005_01_FITTING-510_20cdf908-bdce-414b-b847-b40d88d8b5d5.jpg?v=1789746035",
+    "NB-25-5-0252.png": "https://livefastdieyoung.com/cdn/shop/files/NB-25-5-0252.png?v=1776328455",
+    "NB-25-5-0252_1.png": "https://livefastdieyoung.com/cdn/shop/files/NB-25-5-0252_1.png?v=1776328455",
+    "07_LFDY-003.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-003.png?v=1776328455",
+    "07_LFDY-005_801b8082-31c4-413b-8845-1331d8bdd425.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-005_801b8082-31c4-413b-8845-1331d8bdd425.png?v=1776328455",
+    "07_LFDY-009_f74d2776-2f3a-4718-90a2-f0ba30626862.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-009_f74d2776-2f3a-4718-90a2-f0ba30626862.png?v=1776328455",
+    "07_LFDY-011_f228f20b-7198-4447-9c7e-cdef8b07bd02.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-011_f228f20b-7198-4447-9c7e-cdef8b07bd02.png?v=1776328455",
+    "07_LFDY-022.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-022.png?v=1776328536",
+    "07_LFDY-022_1.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-022_1.png?v=1776328536",
+    "07_LFDY-040_73dbb58e-dcf6-4db2-a5d0-0cab2a930a95.png": "https://livefastdieyoung.com/cdn/shop/files/07_LFDY-040_73dbb58e-dcf6-4db2-a5d0-0cab2a930a95.png?v=1776328455",
+    "0011_01_FITTING-472.jpg": "https://livefastdieyoung.com/cdn/shop/files/0011_01_FITTING-472.jpg?v=1789745113",
+    "NB-25-8-1818.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-8-1818.jpg?v=1771942783",
+    "NB-25-8-1823.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-8-1823.jpg?v=1771942783",
+    "16_LFDY-004_c0bbc137-acfe-4ff8-9bbd-2869753529a0.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-004_c0bbc137-acfe-4ff8-9bbd-2869753529a0.jpg?v=1757064699",
+    "16_LFDY-006_fec18aaf-20f6-45b1-8a0b-2a296f75018f.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-006_fec18aaf-20f6-45b1-8a0b-2a296f75018f.jpg?v=1757064699",
+    "16_LFDY-011.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-011.jpg?v=1757064699",
+    "16_LFDY-013_bb8a70f7-03b2-43ee-a4c9-712e316b2365.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-013_bb8a70f7-03b2-43ee-a4c9-712e316b2365.jpg?v=1757064699",
+    "16_LFDY-056.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-056.jpg?v=1757064699",
+    "16_LFDY-008_5624e3d8-f9ea-4a1c-8f97-30efea41ece3.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-008_5624e3d8-f9ea-4a1c-8f97-30efea41ece3.jpg?v=1757064699",
+    "16_LFDY-022.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-022.jpg?v=1757064699",
+    "16_LFDY-035.jpg": "https://livefastdieyoung.com/cdn/shop/files/16_LFDY-035.jpg?v=1757064699",
+    "NV-25-9-0920.jpg": "https://livefastdieyoung.com/cdn/shop/files/NV-25-9-0920.jpg?v=1757596429",
+    "NV-25-9-0898_6a142677-a48c-4458-b5f2-6139ea2a7a76.jpg": "https://livefastdieyoung.com/cdn/shop/files/NV-25-9-0898_6a142677-a48c-4458-b5f2-6139ea2a7a76.jpg?v=1757596433",
+    "60551.jpg": "https://livefastdieyoung.com/cdn/shop/files/60551.jpg?v=1775746059",
+    "60554.jpg": "https://livefastdieyoung.com/cdn/shop/files/60554.jpg?v=1775746059",
+    "NB-26-7-5041.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5041.jpg?v=1788529741",
+    "NB-26-7-5042.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5042.jpg?v=1788529742",
+    "08_LFDY-003_84ea4911-78d6-4b54-a840-8c368c2eba87.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-003_84ea4911-78d6-4b54-a840-8c368c2eba87.jpg?v=1789733454",
+    "08_LFDY-005_7f73e142-53b2-4611-b8bb-80f2bc35b429.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-005_7f73e142-53b2-4611-b8bb-80f2bc35b429.jpg?v=1789573206",
+    "08_LFDY-009_dff7d2a8-e377-4087-996e-55c4f99eb2e1.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-009_dff7d2a8-e377-4087-996e-55c4f99eb2e1.jpg?v=1789573206",
+    "08_LFDY-007_ccde7a7f-c908-4215-bc5a-dadf52d59f82.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-007_ccde7a7f-c908-4215-bc5a-dadf52d59f82.jpg?v=1789573207",
+    "08_LFDY-026.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-026.jpg?v=1789573132",
+    "08_LFDY-011_66d40f7a-03be-4073-8c67-cd71eb426da8.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-011_66d40f7a-03be-4073-8c67-cd71eb426da8.jpg?v=1789573206",
+    "08_LFDY-013_56e621bc-08ad-46eb-a2e8-7f22d9239f47.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-013_56e621bc-08ad-46eb-a2e8-7f22d9239f47.jpg?v=1789573206",
+    "08_LFDY-028_1957f489-df55-416a-8245-bb1d56fbd80d.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-028_1957f489-df55-416a-8245-bb1d56fbd80d.jpg?v=1789573132",
+    "08_LFDY-021_a1a9a5c4-5cfa-4f6c-a69a-912bc3eb020d.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-021_a1a9a5c4-5cfa-4f6c-a69a-912bc3eb020d.jpg?v=1789573206",
+    "08_LFDY-034_857112fb-f084-406e-a78c-32f18138aaca.jpg": "https://livefastdieyoung.com/cdn/shop/files/08_LFDY-034_857112fb-f084-406e-a78c-32f18138aaca.jpg?v=1789573131",
+    "0020_01_FITTING-400.jpg": "https://livefastdieyoung.com/cdn/shop/files/0020_01_FITTING-400.jpg?v=1789742025",
+    "NB-26-9-6535.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6535.jpg?v=1790851575",
+    "NB-26-9-6539.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-9-6539.jpg?v=1790851575",
+    "29_LFDY-003_12c04e56-a6f2-405f-8d2f-fffe6bb94719.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-003_12c04e56-a6f2-405f-8d2f-fffe6bb94719.jpg?v=1791558608",
+    "29_LFDY-005_acca2953-eb66-48a2-a4c6-c7c602022dfe.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-005_acca2953-eb66-48a2-a4c6-c7c602022dfe.jpg?v=1791368580",
+    "29_LFDY-013_11f9c642-4a28-4d0b-8a0a-6e8737fef6fb.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-013_11f9c642-4a28-4d0b-8a0a-6e8737fef6fb.jpg?v=1791368580",
+    "29_LFDY-009_80644044-4fec-49f6-b6fd-6171a31de106.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-009_80644044-4fec-49f6-b6fd-6171a31de106.jpg?v=1791368580",
+    "29_LFDY-011_a3b28f16-e718-47f9-be04-67137a5593f8.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-011_a3b28f16-e718-47f9-be04-67137a5593f8.jpg?v=1791368580",
+    "29_LFDY-015_39c30722-4db9-47e3-be8b-f05d2436e2ee.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-015_39c30722-4db9-47e3-be8b-f05d2436e2ee.jpg?v=1791368581",
+    "29_LFDY-017_c8769655-93f3-4a30-8354-08a52f786b0f.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-017_c8769655-93f3-4a30-8354-08a52f786b0f.jpg?v=1791368581",
+    "29_LFDY-007_e53b6e30-d4a0-4046-bb7b-868099ec589e.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-007_e53b6e30-d4a0-4046-bb7b-868099ec589e.jpg?v=1791368580",
+    "29_LFDY-019.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-019.jpg?v=1791368580",
+    "29_LFDY-036_2fe7ffbb-829e-4bba-b498-5cd2b64995dc.jpg": "https://livefastdieyoung.com/cdn/shop/files/29_LFDY-036_2fe7ffbb-829e-4bba-b498-5cd2b64995dc.jpg?v=1791368580",
+    "LFDYWINTER26DAY2-SKYLERWAGONER-772.jpg": "https://livefastdieyoung.com/cdn/shop/files/LFDYWINTER26DAY2-SKYLERWAGONER-772.jpg?v=1791282644",
+    "NB-26-5-4050Kopie.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-5-4050Kopie.jpg?v=1780395169",
+    "TT_2026_10_09570.jpg": "https://livefastdieyoung.com/cdn/shop/files/TT_2026_10_09570.jpg?v=1794479428",
+    "NB-26-8-6087.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6087.jpg?v=1787737733",
+    "NB-26-8-6093.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6093.jpg?v=1787739104",
+    "NB-26-8-6100.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6100.jpg?v=1787738988",
+    "NB-26-8-6286.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6286.jpg?v=1787736667",
+    "NB-26-8-6049.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6049.jpg?v=1787738283",
+    "NB-26-8-6355-front.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6355-front.jpg?v=1789734762",
+    "NB-26-8-6109_b7001965-fe12-42c6-907d-7e8c5749d543.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6109_b7001965-fe12-42c6-907d-7e8c5749d543.jpg?v=1787755952",
+    "NB-26-8-6065.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-6065.jpg?v=1787739073",
+    "NB-26-8-63552-front.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-63552-front.jpg?v=1789734709",
+    "NB-26-7-5137.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5137.jpg?v=1790858969",
+    "NB-26-7-5174.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5174.jpg?v=1790859005",
+    "NB-26-7-5165.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5165.jpg?v=1790859041",
+    "NB-26-7-5153.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-7-5153.jpg?v=1790858873",
+    "TT-26-10-6088.jpg": "https://livefastdieyoung.com/cdn/shop/files/TT-26-10-6088.jpg?v=1791278163",
+    "TT-26-2-16872_1.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16872_1.png?v=1781260296",
+    "TT-26-3-3365.jpg": "https://livefastdieyoung.com/cdn/shop/files/TT-26-3-3365.jpg?v=1775054802",
+    "NB-25-9-2360.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-9-2360.jpg?v=1771585170",
+    "NB-25-9-2349_4ab8857e-92eb-44cd-8265-f1004f5e2325.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-9-2349_4ab8857e-92eb-44cd-8265-f1004f5e2325.jpg?v=1771585148",
+    "NB-25-9-2334.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-9-2334.jpg?v=1771585130",
+    "NB-26-8-5703_d95baa59-7648-45b5-9b2b-819139fd32cf.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-26-8-5703_d95baa59-7648-45b5-9b2b-819139fd32cf.jpg?v=1789732956",
+    "NB-25-9-2176_dceacd02-5379-4b3f-b323-0882a4570625.jpg": "https://livefastdieyoung.com/cdn/shop/files/NB-25-9-2176_dceacd02-5379-4b3f-b323-0882a4570625.jpg?v=1771584030",
+    "TT-26-2-16363.png": "https://livefastdieyoung.com/cdn/shop/files/TT-26-2-16363.png?v=1771933036",
+    "size_guide.size-guide-hoodie_size_guide.size-guide-basic-5-hoodie.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-hoodie_size_guide.size-guide-basic-5-hoodie.jpg?v=1764237498",
+    "size_guide.size-guide-regular-tee-short.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-regular-tee-short.jpg?v=1764237795",
+    "size_guide.size-guide-wide-jogger.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-wide-jogger.jpg?v=1764237851",
+    "size_guide.size-guide-puffer-jacket.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-puffer-jacket.jpg?v=1764237740",
+    "Jacket_Raglan_928fa910-2846-450c-a219-a4a82e685540.jpg": "https://livefastdieyoung.com/cdn/shop/files/Jacket_Raglan_928fa910-2846-450c-a219-a4a82e685540.jpg?v=1759159507",
+    "size_guide.size-guide-oversize-tee_size_guide.size-guide-oversize-tee-Long.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-oversize-tee_size_guide.size-guide-oversize-tee-Long.jpg?v=1764237673",
+    "size_guide.size-guide-hooded-zip.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-hooded-zip.jpg?v=1764237430",
+    "Pants_Wide_Legs.jpg": "https://livefastdieyoung.com/cdn/shop/files/Pants_Wide_Legs.jpg?v=1758547821",
+    "Hooded_Zip_bcda8147-84d3-4254-8bb3-f9e518aa2f16.jpg": "https://livefastdieyoung.com/cdn/shop/files/Hooded_Zip_bcda8147-84d3-4254-8bb3-f9e518aa2f16.jpg?v=1751979362",
+    "Pants_0e92a259-e8b6-41fe-8757-317271fe1d1d.jpg": "https://livefastdieyoung.com/cdn/shop/files/Pants_0e92a259-e8b6-41fe-8757-317271fe1d1d.jpg?v=1751980726",
+    "Loose_Jogger.jpg": "https://livefastdieyoung.com/cdn/shop/files/Loose_Jogger.jpg?v=1751980536",
+    "size_guide.size-guide-boucle-sweater.jpg": "https://livefastdieyoung.com/cdn/shop/files/size_guide.size-guide-boucle-sweater.jpg?v=1764237170",
+    "Half-Zip_Fall.png": "https://livefastdieyoung.com/cdn/shop/files/Half-Zip_Fall.png?v=1788766411",
+    "Fleecejacket_TZ.png": "https://livefastdieyoung.com/cdn/shop/files/Fleecejacket_TZ.png?v=1791298861"
+  },
+  "shop": [
+    "live-fast-money-wipe-hooded",
+    "lfdy-money-wipe-tee",
+    "basic-wide-jogger-17",
+    "lfdy-puffer-jacket-4",
+    "boxy-knit-zip-jacket-2"
+  ]
+}

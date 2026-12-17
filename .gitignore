@@ -31,3 +31,6 @@ dist-ssr
 *.sln
 *.sw?
 /work/
+
+# Local reference photography
+/public/lookbook/
